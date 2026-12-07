@@ -33,3 +33,15 @@ PYTHONPATH=src python -m unittest discover -s tests
 ```
 
 Replace `DEMO_KEY` with your own NASA API key when needed. Never commit credentials or raw bulk datasets. The initial script fetches one date window only; the scientific model is not implemented yet.
+
+## Reproducible multi-window ingestion (SPEC-001)
+
+```bash
+PYTHONPATH=src python -m asteroid_dynamics.ingest 2025-01-01 2025-01-31 --output data/neows-2025-01
+# Resume after an interruption using the same dates and directory:
+PYTHONPATH=src python -m asteroid_dynamics.ingest 2025-01-01 2025-01-31 --output data/neows-2025-01 --resume
+```
+
+The output includes sanitized raw window snapshots, a deduplicated Earth encounter CSV and a manifest with SHA-256 digests and retrieval timestamps. Use a new directory for a fresh snapshot. Do not treat currently calculated historical encounters as historical prediction snapshots.
+
+Development follows [SDD](AGENTS.md). See [SPEC-001](specs/001-neows-ingestion/spec.md) for acceptance criteria. Live API validation remains pending.
