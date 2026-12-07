@@ -1,0 +1,42 @@
+name: NASA integration smoke
+on:
+  workflow_dispatch:
+  push:
+    branches: [feature/001-neows-ingestion]
+    paths:
+      - ".github/workflows/nasa-smoke.yml"
+      - "src/asteroid_dynamics/ingest.py"
+      - "src/asteroid_dynamics/neows.py"
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fetch and inspect one historical day
+        env:
+          NASA_API_KEY: DEMO_KEY
+          PYTHONPATH: src
+        run: |
+          python -m asteroid_dynamics.ingest 2025-01-01 2025-01-01 --output data/live-smoke
+          python - <<'PY'
+          import csv
+          import json
+          from pathlib import Path
+          from asteroid_dynamics.ingest import digest
+          root = Path("data/live-smoke")
+          manifest = json.loads((root / "manifest.json").read_text())
+          with (root / "encounters.csv").open(newline="") as stream:
+              rows = list(csv.DictReader(stream))
+          assert len(rows) == manifest["row_count"] > 0
+          assert manifest["csv_sha256"] == digest(root / "encounters.csv")
+          for snapshot in manifest["snapshots"]:
+              assert snapshot["sha256"] == digest(root / snapshot["path"])
+          assert all(row["orbiting_body"] == "Earth" and row["approach_date"] == "2025-01-01" for row in rows)
+          print("Validated Earth encounters:", len(rows))
+          PY
