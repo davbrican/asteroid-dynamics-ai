@@ -1,0 +1,3 @@
+# Technical plan
+
+Implement a Python standard-library CLI asteroid_dynamics.eda consuming SPEC-001 datasets. Validate manifests and hashes before reading rows. Use csv.DictReader, finite numeric parsing, explicit missing-value counts, UTC date validation and statistics.quantiles(method="inclusive") with documented singleton and empty behavior. Keep per-encounter and per-object counts separate. Write reports outside the source snapshot, using atomic output writes. Establish fixture tests first, then execute a bounded 30-day NASA experiment via GitHub Actions if direct API access is unavailable. Never commit raw bulk data or credentials. Reports must state the selection effects of catalog coverage and encounter filtering.
