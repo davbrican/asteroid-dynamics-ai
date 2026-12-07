@@ -5,8 +5,8 @@
 - [x] Implement sanitized snapshot storage and resume.
 - [x] Implement encounter normalization and CSV.
 - [x] Add offline acceptance tests.
-- [ ] Execute offline tests and record results.
+- [x] Execute offline tests and record results.
 - [ ] Perform live NASA sample ingestion and inspect output.
 - [ ] Review and merge.
 
-Offline execution: GitHub Actions configured; local clone blocked by DNS. Live validation remains pending.
+Offline CI: GitHub Actions run 47939923464 passed on Python 3.10 and 3.12. Live validation remains pending; local NASA access is blocked by DNS.
