@@ -6,7 +6,7 @@
 - [x] Implement encounter normalization and CSV.
 - [x] Add offline acceptance tests.
 - [x] Execute offline tests and record results.
-- [ ] Perform live NASA sample ingestion and inspect output.
+- [x] Perform live NASA sample ingestion and inspect output.
 - [ ] Review and merge.
 
-Offline CI: GitHub Actions run 47939923464 passed on Python 3.10 and 3.12. Live validation remains pending; local NASA access is blocked by DNS.
+Offline CI: GitHub Actions run 47939923464 passed on Python 3.10 and 3.12. Live smoke run 47940206524 succeeded: 1 Earth encounter for 2025-01-01; CSV row count, date, and SHA-256 integrity verified. Local DNS access remains blocked; live validation used GitHub Actions.
