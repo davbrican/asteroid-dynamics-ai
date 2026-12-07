@@ -1,6 +1,6 @@
 # SPEC-001: Reproducible NeoWs ingestion
 
-Status: implementation in progress. Issue #1.
+Status: acceptance smoke and offline CI passed; awaiting final integration. Issue #1.
 
 ## Goal
 As a researcher, I can collect dated public NeoWs encounter data and produce a repeatable, auditable dataset for exploratory analysis.
@@ -23,3 +23,6 @@ As a researcher, I can collect dated public NeoWs encounter data and produce a r
 
 ## Non-goals
 No orbital prediction, impact probability, discovery of new asteroids, frontend or ML training yet. NeoWs encounter data are catalog-derived predictions, not independent observations. A historical date query is not a historical snapshot of what was known at that time.
+
+## Evidence
+Offline CI: run 47939923464 (Python 3.10/3.12). Live smoke: run 47940206524 (one historical day, one Earth encounter, digest checks passed). This is a bounded integration test, not validation of a bulk scientific dataset.
