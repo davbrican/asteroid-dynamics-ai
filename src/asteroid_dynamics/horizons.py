@@ -61,8 +61,9 @@ def parse_response(payload, target, start, end):
     validate_inputs([target], start, end)
     if not isinstance(payload, dict) or payload.get("error"):
         raise ValueError("Horizons returned an API error.")
-    if payload.get("signature", {}).get("version") != "1.3":
-        raise ValueError("Unsupported Horizons API signature version.")
+    version = payload.get("signature", {}).get("version")
+    if version not in {"1.2", "1.3"}:
+        raise ValueError(f"Unsupported Horizons API signature version: {version!r}.")
     result = payload.get("result")
     if not isinstance(result, str) or result.count("$$SOE") != 1 or result.count("$$EOE") != 1:
         raise ValueError("Missing or ambiguous Horizons ephemeris.")
