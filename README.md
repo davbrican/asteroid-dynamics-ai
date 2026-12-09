@@ -10,7 +10,7 @@ NASA NeoWs is the initial data source, not a discovery image archive. Use JPL Ho
 
 ## Roadmap
 - [x] Collect and version a sample of NeoWs close-approach data (bounded live smoke test).
-- [ ] Inspect units, orbital epochs, missing values and selection biases.
+- [x] Inspect encounter units, dates and epochs, missing values and selection biases (SPEC-002; orbital-state epochs remain in SPEC-003).
 - [ ] Obtain reference states from JPL Horizons in a consistent frame and time scale.
 - [ ] Implement and test a two-body baseline, followed by N-body numerical propagation.
 - [ ] Generate training trajectories and separate test sets by asteroid and time.
@@ -45,3 +45,12 @@ PYTHONPATH=src python -m asteroid_dynamics.ingest 2025-01-01 2025-01-31 --output
 The output includes sanitized raw window snapshots, a deduplicated Earth encounter CSV and a manifest with SHA-256 digests and retrieval timestamps. Use a new directory for a fresh snapshot. Do not treat currently calculated historical encounters as historical prediction snapshots.
 
 Development follows [SDD](AGENTS.md). See [SPEC-001](specs/001-neows-ingestion/spec.md) for acceptance criteria. Offline tests and a bounded live NASA smoke test passed in GitHub Actions. A representative bulk dataset is still required for scientific analysis.
+
+## Exploratory analysis (SPEC-002)
+
+```bash
+PYTHONPATH=src python -m asteroid_dynamics.ingest 2025-01-01 2025-01-30 --output data/live-eda
+PYTHONPATH=src python -m asteroid_dynamics.eda data/live-eda --output data/live-report
+```
+
+Produces JSON, Markdown and SVG histogram reports after verifying manifest and snapshot integrity. See [validation results](specs/002-neows-eda/validation.md) for the real 30-day experiment and limitations. Invalid or duplicate rows withhold scientific statistics and cause a nonzero exit code.

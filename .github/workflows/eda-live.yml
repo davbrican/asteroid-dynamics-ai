@@ -1,0 +1,43 @@
+name: NeoWs EDA live validation
+on:
+  workflow_dispatch:
+  push:
+    branches: [feature/002-neows-eda]
+    paths:
+      - ".github/workflows/eda-live.yml"
+permissions:
+  contents: read
+jobs:
+  sample:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fetch and analyze 30 days
+        env:
+          NASA_API_KEY: DEMO_KEY
+          PYTHONPATH: src
+        run: |
+          python -m asteroid_dynamics.ingest 2025-01-01 2025-01-30 --output data/live-eda
+          python -m asteroid_dynamics.eda data/live-eda --output data/live-report
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          report = json.loads(Path("data/live-report/report.json").read_text())
+          assert report["status"] == "valid"
+          assert len(report["provenance"]["snapshots"]) == 5
+          assert report["counts"]["encounters"] > 0
+          assert report["counts"]["invalid_records"] == 0
+          assert report["counts"]["duplicate_keys"] == 0
+          print("LIVE_REPORT", json.dumps(report, sort_keys=True))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: neows-eda-report
+          path: data/live-report/
+          if-no-files-found: warn
+          retention-days: 7
