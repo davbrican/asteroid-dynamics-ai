@@ -11,7 +11,7 @@ NASA NeoWs is the initial data source, not a discovery image archive. Use JPL Ho
 ## Roadmap
 - [x] Collect and version a sample of NeoWs close-approach data (bounded live smoke test).
 - [x] Inspect encounter units, dates and epochs, missing values and selection biases (SPEC-002; orbital-state epochs remain in SPEC-003).
-- [ ] Obtain reference states from JPL Horizons in a consistent frame and time scale.
+- [x] Obtain reference states from JPL Horizons in a consistent frame and time scale (SPEC-003).
 - [ ] Implement and test a two-body baseline, followed by N-body numerical propagation.
 - [ ] Generate training trajectories and separate test sets by asteroid and time.
 - [ ] Train a surrogate and compare against classical numerical baselines.
@@ -54,3 +54,11 @@ PYTHONPATH=src python -m asteroid_dynamics.eda data/live-eda --output data/live-
 ```
 
 Produces JSON, Markdown and SVG histogram reports after verifying manifest and snapshot integrity. See [validation results](specs/002-neows-eda/validation.md) for the real 30-day experiment and limitations. Invalid or duplicate rows withhold scientific statistics and cause a nonzero exit code.
+
+## Reference trajectories (SPEC-003)
+
+```bash
+PYTHONPATH=src python -m asteroid_dynamics.horizons 2025-01-01 2025-01-08 --targets 433 99942 101955 --output data/horizons-sample
+```
+
+Produces validated heliocentric geometric Cartesian states with ICRF axes, TDB Julian epochs, km and km/s. Use a new empty directory; daily sampling accepts 2–31 days and up to 10 numbered minor planets per run. See [validation results](specs/003-horizons-states/validation.md) for the real 24-state sample, provenance and limitations. Reference ephemerides are computed, not independent observations.
