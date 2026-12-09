@@ -7,7 +7,7 @@
 - [x] Verify offline tests.
 - [x] Download and analyze representative multi-window NASA sample.
 - [x] Document results and limitations.
-- [ ] Review and integrate.
+- [x] Review and integrate.
 
 
-Validation evidence: [validation.md](validation.md). Review completed; merge tracked by PR #10.
+Validation evidence: [validation.md](validation.md). Review and merge completed in PR #10 (merge commit 569979a80165635497df64a89fad22ae30ceba7e); issue #2 closed.
