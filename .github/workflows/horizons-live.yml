@@ -1,0 +1,56 @@
+name: Horizons live validation
+on:
+  workflow_dispatch:
+  push:
+    branches: [feature/003-horizons-states]
+    paths:
+      - ".github/workflows/horizons-live.yml"
+      - "src/asteroid_dynamics/horizons.py"
+permissions:
+  contents: read
+jobs:
+  sample:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Acquire and audit 24 reference states
+        env:
+          PYTHONPATH: src
+        run: |
+          python -m asteroid_dynamics.horizons 2025-01-01 2025-01-08 --targets 433 99942 101955 --output data/horizons-live
+          python - <<'PY'
+          import csv
+          import json
+          import math
+          from collections import Counter
+          from pathlib import Path
+          from asteroid_dynamics.ingest import digest
+          root = Path("data/horizons-live")
+          manifest = json.loads((root / "manifest.json").read_text())
+          with (root / "states.csv").open(newline="") as stream:
+              rows = list(csv.DictReader(stream))
+          assert len(rows) == manifest["row_count"] == 24
+          assert Counter(row["target_number"] for row in rows) == {"433": 8, "99942": 8, "101955": 8}
+          assert digest(root / "states.csv") == manifest["csv_sha256"]
+          for snapshot in manifest["snapshots"]:
+              assert digest(root / snapshot["path"]) == snapshot["sha256"]
+          stats = {}
+          for target in manifest["targets"]:
+              subset = [row for row in rows if row["target_number"] == target]
+              assert [float(row["jd_tdb"]) for row in subset] == [2460676.5 + i for i in range(8)]
+              distances = [math.hypot(*(float(row[f"{a}_km"]) for a in "xyz")) for row in subset]
+              speeds = [math.hypot(*(float(row[f"v{a}_km_s"]) for a in "xyz")) for row in subset]
+              stats[target] = {"min_distance_km": min(distances), "max_distance_km": max(distances),
+                               "min_speed_km_s": min(speeds), "max_speed_km_s": max(speeds)}
+          print("LIVE_HORIZONS", json.dumps({"manifest": manifest, "manifest_sha256": digest(root / "manifest.json"), "summary": stats}, sort_keys=True))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: horizons-states
+          path: data/horizons-live/
+          retention-days: 7
