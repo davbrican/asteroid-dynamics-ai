@@ -1,6 +1,6 @@
 # SPEC-002: Reproducible exploratory analysis
 
-Status: specified. Issue #2.
+Status: implemented and validated (see validation.md). Issue #2.
 
 ## Goal
 Produce a deterministic data-quality and descriptive-statistics report for a completed SPEC-001 dataset, before using it for any scientific model.
