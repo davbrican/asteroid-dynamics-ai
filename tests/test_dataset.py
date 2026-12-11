@@ -1,4 +1,3 @@
-import copy
 import csv
 import json
 import math
@@ -9,7 +8,8 @@ from pathlib import Path
 from unittest.mock import Mock
 
 from asteroid_dynamics.dataset import (acquire, build, verify, validate_config,
-                                       FEATURES, FIELDS, TEACHER, REFERENCE, batches)
+                                       FEATURES, FIELDS, TEACHER, REFERENCE, batches, examples)
+from asteroid_dynamics.benchmark import load_reference
 from asteroid_dynamics.horizons import collect, julian_day, MONTHS
 from asteroid_dynamics.ingest import digest
 
@@ -123,3 +123,42 @@ class DatasetTests(unittest.TestCase):
             mp.write_text(json.dumps(manifest))
             with self.assertRaisesRegex(ValueError, "duplicate"):
                 verify(root/"data")
+
+    def test_future_states_do_not_enter_features_or_teacher(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            config = configuration()
+            acquire(config, root/"source", fake_collect)
+            _, groups, _ = load_reference(root/"source/train/asteroids-0000", "asteroid")
+            _, planets, _ = load_reference(root/"source/train/planets", "planetary_barycenter")
+            split = config["splits"]["train"]
+            original = list(examples(groups, planets, split, 99, 2))
+            epoch, _, _ = groups["433"][1]
+            groups["433"][1] = (epoch, (7.,8.,9.), (1.,2.,3.))
+            for rows in planets.values():
+                for i in range(1, len(rows)):
+                    rows[i] = (rows[i][0], (7.,8.,9.), (1.,2.,3.))
+            changed = list(examples(groups, planets, split, 99, 2))
+            self.assertEqual(len(original), 1)
+            self.assertEqual(original[0][:-6], changed[0][:-6])
+            self.assertNotEqual(original[0][-6:], changed[0][-6:])
+
+    def test_normalized_csv_must_match_raw_even_after_rehash(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            config = configuration()
+            acquire(config, root/"source", fake_collect)
+            batch = root/"source/train/asteroids-0000"
+            path = batch/"states.csv"
+            with path.open(newline="") as stream:
+                rows = list(csv.reader(stream))
+            rows[1][2] = "123456789"
+            with path.open("w", newline="") as stream:
+                csv.writer(stream).writerows(rows)
+            mp = batch/"manifest.json"
+            manifest = json.loads(mp.read_text())
+            manifest["csv_sha256"] = digest(path)
+            mp.write_text(json.dumps(manifest))
+            with self.assertRaisesRegex(ValueError, "disagree"):
+                build(config, root/"source", root/"failed")
+            self.assertFalse((root/"failed").exists())
