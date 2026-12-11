@@ -7,6 +7,7 @@ import numpy as np
 
 from asteroid_dynamics.benchmark import SUN_GM
 from asteroid_dynamics.propagation import propagate
+from asteroid_dynamics.replay import compare_checkpoints
 from asteroid_dynamics.surrogate import (SETTINGS, fit, predictor, sun_only, metrics,
                                          load_split, standardize_fit, full_teacher)
 
@@ -85,3 +86,14 @@ class SurrogateTests(unittest.TestCase):
         args = spy.call_args.args
         self.assertTrue(all(type(q) is float for state in args[:2] for row in state for q in row))
         self.assertTrue(np.isfinite(result).all())
+
+    def test_cross_cpu_replay_tolerance(self):
+        x = inputs(8)
+        y = sun_only(x)
+        c,_ = fit("direct",x[:6],y[:6],x[6:],y[6:],{**SETTINGS,"epochs":2})
+        d = json.loads(json.dumps(c))
+        d["params"][0][0][0] += 1e-12
+        compare_checkpoints(c,d)
+        d["params"][0][0][0] += 0.1
+        with self.assertRaises(AssertionError):
+            compare_checkpoints(c,d)

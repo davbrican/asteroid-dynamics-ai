@@ -11,6 +11,7 @@ on:
     paths:
       - ".github/workflows/surrogate-live.yml"
       - "src/asteroid_dynamics/surrogate.py"
+      - "src/asteroid_dynamics/replay.py"
       - "specs/006-ml-surrogate/corpus.json"
       - "requirements-ml.txt"
 permissions:
@@ -56,10 +57,7 @@ jobs:
           fi
           python -m asteroid_dynamics.surrogate data/ml-dataset --output data/ml-models-current
           if [ -n "$FROZEN_RUN_ID" ]; then
-            for file in direct.json residual.json direct-history.json residual-history.json; do
-              cmp "data/ml-models/$file" "data/ml-models-current/$file"
-            done
-            echo "FROZEN_REPLAY_CHECKPOINTS_IDENTICAL"
+            python -m asteroid_dynamics.replay data/ml-models data/ml-models-current
           fi
           python - <<'PY'
           import json
