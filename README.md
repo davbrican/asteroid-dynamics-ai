@@ -13,7 +13,7 @@ NASA NeoWs is the initial data source, not a discovery image archive. Use JPL Ho
 - [x] Inspect encounter units, dates and epochs, missing values and selection biases (SPEC-002; orbital-state epochs remain in SPEC-003).
 - [x] Obtain reference states from JPL Horizons in a consistent frame and time scale (SPEC-003).
 - [x] Implement and test a two-body baseline, followed by N-body numerical propagation (SPEC-004; bounded live comparison).
-- [ ] Generate training trajectories and separate test sets by asteroid and time.
+- [x] Generate training trajectories and separate test sets by asteroid and time (SPEC-005; bounded pilot and deterministic replay).
 - [ ] Train a surrogate and compare against classical numerical baselines.
 - [ ] Report position and velocity error, close-approach error and runtime, including failure cases.
 - [ ] Publish reproducible experiments and document limitations.
@@ -72,3 +72,14 @@ PYTHONPATH=src python -m asteroid_dynamics.benchmark data/horizons-sample --plan
 ```
 
 Compare Sun-only and eight-planet Newtonian propagation using RK4 and velocity Verlet. Only initial ephemeris states seed the integrators. See [validation](specs/004-orbital-propagation/validation.md) for the 252 comparisons, errors, runtime and limitations. The ML surrogate is not implemented yet.
+
+## Orbital learning dataset (SPEC-005)
+
+```bash
+config=specs/005-training-dataset/pilot.json
+PYTHONPATH=src python -m asteroid_dynamics.dataset acquire "$config" --output data/dataset-source
+PYTHONPATH=src python -m asteroid_dynamics.dataset build "$config" --source data/dataset-source --output data/dataset-pilot
+PYTHONPATH=src python -m asteroid_dynamics.dataset verify data/dataset-pilot
+```
+
+Separate train/validation/test CSVs have explicit feature, teacher, reference and metadata roles. Use only declared features, fit any transformations on train only, and reserve test for final evaluation. Build runs entirely offline from frozen source snapshots; use a new output directory. The pilot has 195 examples from 12 asteroids, three disjoint windows and eight distinct forecast horizons. See [validation](specs/005-training-dataset/validation.md) for hashes, discrepancy metrics and limitations. The pilot is insufficient for generalizable ML training; scale the corpus before drawing scientific conclusions. Archive frozen sources outside Git for reproducibility after CI artifact expiration.

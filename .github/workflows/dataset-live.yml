@@ -1,0 +1,45 @@
+name: Dataset live validation
+on:
+  workflow_dispatch:
+  push:
+    branches: [feature/005-training-dataset]
+    paths:
+      - ".github/workflows/dataset-live.yml"
+      - "src/asteroid_dynamics/dataset.py"
+      - "specs/005-training-dataset/pilot.json"
+permissions:
+  contents: read
+jobs:
+  dataset:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Acquire, generate and verify frozen pilot
+        env:
+          PYTHONPATH: src
+        run: |
+          config=specs/005-training-dataset/pilot.json
+          python -m asteroid_dynamics.dataset acquire "$config" --output data/dataset-source
+          python -m asteroid_dynamics.dataset build "$config" --source data/dataset-source --output data/dataset-pilot
+          python -m asteroid_dynamics.dataset verify data/dataset-pilot
+          python -m asteroid_dynamics.dataset build "$config" --source data/dataset-source --output data/dataset-replay
+          diff -r data/dataset-pilot data/dataset-replay
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          m = json.loads(Path("data/dataset-pilot/manifest.json").read_text())
+          assert sum(s["row_count"] for s in m["splits"].values()) >= 100
+          for name, info in m["splits"].items():
+              print("DATASET", name, json.dumps(info, sort_keys=True))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: orbital-dataset-pilot-and-source
+          path: |
+            data/dataset-source/
+            data/dataset-pilot/
+          retention-days: 30
