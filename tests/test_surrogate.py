@@ -1,10 +1,12 @@
 import json
 import math
 import unittest
+from unittest.mock import patch
 
 import numpy as np
 
 from asteroid_dynamics.benchmark import SUN_GM
+from asteroid_dynamics.propagation import propagate
 from asteroid_dynamics.surrogate import (SETTINGS, fit, predictor, sun_only, metrics,
                                          load_split, standardize_fit, full_teacher)
 
@@ -75,3 +77,11 @@ class SurrogateTests(unittest.TestCase):
         x = inputs(1)
         self.assertTrue(np.isfinite(full_teacher(x,4)).all())
         self.assertEqual(full_teacher(x,4).shape,(1,6))
+
+    def test_timing_baseline_uses_native_float_arithmetic(self):
+        x = inputs(1)
+        with patch("asteroid_dynamics.surrogate.propagate", wraps=propagate) as spy:
+            result = full_teacher(x,4)
+        args = spy.call_args.args
+        self.assertTrue(all(type(q) is float for state in args[:2] for row in state for q in row))
+        self.assertTrue(np.isfinite(result).all())

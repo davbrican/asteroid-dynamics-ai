@@ -178,9 +178,10 @@ def full_teacher(x, steps_per_day=TEACHER_STEP_PER_DAY):
     """Classical reference timing baseline; no cached outputs."""
     outputs = []
     for row in checked_features(x):
+        # Match SPEC-004 native Python float arithmetic rather than slower NumPy scalars.
         planets = row[7:].reshape(8,6)
-        p = ((0,0,0),)+tuple(tuple(q) for q in planets[:,:3])+(tuple(row[1:4]),)
-        v = ((0,0,0),)+tuple(tuple(q) for q in planets[:,3:])+(tuple(row[4:7]),)
+        p = ((0.,0.,0.),)+tuple(tuple(map(float,q)) for q in planets[:,:3])+(tuple(map(float,row[1:4])),)
+        v = ((0.,0.,0.),)+tuple(tuple(map(float,q)) for q in planets[:,3:])+(tuple(map(float,row[4:7])),)
         p,v = propagate(p,v,(SUN_GM,)+tuple(PLANET_GM.values())+(0,),
                         86400/steps_per_day,int(row[0])*steps_per_day,"rk4")
         rp,rv = relative_state(p,v)
