@@ -1,15 +1,18 @@
 """Local-first HTTP interface for the orbital prediction MVP."""
 from datetime import date
 from threading import Lock
+from pathlib import Path
 from typing import Annotated, Literal
 
 from fastapi import FastAPI, HTTPException
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, Field, StrictInt, StringConstraints, field_validator
 
 from .prediction import (PLANETS, UpstreamError, known_initial_states,
                          predict_trajectory, validate_epoch, validate_vector)
 
-app = FastAPI(title="Asteroid Dynamics AI",version="0.8.0",
+app = FastAPI(title="Asteroid Dynamics AI",version="0.9.0",
               description="Experimental asteroid trajectory prediction; not an impact-risk service.")
 _job_lock = Lock()
 Number = Annotated[str,StringConstraints(pattern=r"^[1-9][0-9]{0,8}$")]
@@ -138,3 +141,12 @@ def propagate_known(request:KnownRequest):
 def propagate_manual(request:ManualRequest):
     return bounded_job(request,lambda:(request.asteroid.model_dump(),
         {k:v.model_dump() for k,v in request.planets.items()},{"kind":"user_supplied"}))
+
+
+_WEB_ROOT = Path(__file__).with_name("web")
+app.mount("/assets", StaticFiles(directory=_WEB_ROOT), name="assets")
+
+
+@app.get("/", include_in_schema=False)
+def web_app():
+    return FileResponse(_WEB_ROOT/"index.html", media_type="text/html")
