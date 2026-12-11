@@ -48,6 +48,12 @@ jobs:
             python -m asteroid_dynamics.dataset acquire "$config" --output data/ml-source
             python -m asteroid_dynamics.dataset build "$config" --source data/ml-source --output data/ml-dataset
           fi
+          if [ -n "$FROZEN_RUN_ID" ]; then
+            if [ -d data/ml-models-current ]; then
+              mv data/ml-models-current data/ml-models
+            fi
+            python -c 'import json; from pathlib import Path; assert json.loads(Path("specs/006-ml-surrogate/corpus.json").read_text()) == json.loads(Path("data/ml-dataset/manifest.json").read_text())["config"]'
+          fi
           python -m asteroid_dynamics.surrogate data/ml-dataset --output data/ml-models-current
           if [ -n "$FROZEN_RUN_ID" ]; then
             for file in direct.json residual.json direct-history.json residual-history.json; do

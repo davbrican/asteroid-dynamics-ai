@@ -19,3 +19,6 @@ Issue #6. Compare a direct neural surrogate with a physics-guided residual neura
 
 ## Limitations
 Bounded object sample and narrow calendar windows; correlated rows, combined distribution shifts; no claims about operational accuracy or impact risk. Full held-out test evaluation and close-approach metrics belong to SPEC-007.
+
+## Acceptance status
+Implementation and experiments completed; [validation.md](validation.md) documents mixed scientific outcomes. The residual MLP meets preregistered exploratory thresholds on validation but does not outperform the coarse Sun-only baseline. Test scoring remains reserved for SPEC-007.

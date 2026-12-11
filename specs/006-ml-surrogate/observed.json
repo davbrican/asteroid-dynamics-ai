@@ -1,0 +1,257 @@
+{
+  "corpus": {
+    "test": {
+      "csv_sha256": "e1320fe775e7aff59a2f29057ca26e6a90309902426d7c5aabb8663f2e921966",
+      "rows": 216
+    },
+    "train": {
+      "csv_sha256": "da7332b80f9296881da5cbde08e03299c4d1748f3bd1f1dfb51e62acbc54eda0",
+      "rows": 880
+    },
+    "validation": {
+      "csv_sha256": "ba7e89f433ed7072168b8de2aaa2c749fab3c942874f124b1696ea2e903ff91e",
+      "rows": 208
+    }
+  },
+  "report": {
+    "dataset_manifest_sha256": "cab42738b693de5fcb1ae603a6fd6b6dd9ee433a094c31f551ec25132248a0d4",
+    "models": {
+      "coarse_sun": {
+        "against_horizons": {
+          "position_max_km": 28.61611683576746,
+          "position_median_km": 3.3885012424898253,
+          "position_rmse_km": 10.657155960103905,
+          "rows": 208,
+          "velocity_max_km_s": 0.0001323935236512219,
+          "velocity_median_km_s": 0.000030246757549722037,
+          "velocity_rmse_km_s": 0.000052497140614281255
+        },
+        "against_teacher": {
+          "position_max_km": 28.61645109747988,
+          "position_median_km": 3.396569611606701,
+          "position_rmse_km": 10.656972874626863,
+          "rows": 208,
+          "velocity_max_km_s": 0.00013239505859274057,
+          "velocity_median_km_s": 0.00003024686002281177,
+          "velocity_rmse_km_s": 0.00005249630311943593
+        },
+        "by_horizon": {
+          "2": {
+            "position_max_km": 4.58164347204745,
+            "position_median_km": 1.5743930017141903,
+            "position_rmse_km": 2.3796784055984253,
+            "rows": 104,
+            "velocity_max_km_s": 0.00005301960585208804,
+            "velocity_median_km_s": 0.000018156108006034557,
+            "velocity_rmse_km_s": 0.000027547901138170332
+          },
+          "5": {
+            "position_max_km": 28.61645109747988,
+            "position_median_km": 9.736048248136985,
+            "position_rmse_km": 14.88217969206776,
+            "rows": 104,
+            "velocity_max_km_s": 0.00013239505859274057,
+            "velocity_median_km_s": 0.00004481879552781627,
+            "velocity_rmse_km_s": 0.00006894082118235169
+          }
+        },
+        "median_inference_ms": 2.1540735,
+        "meets_objectives": true,
+        "speedup": 112.39248405404923
+      },
+      "direct": {
+        "against_horizons": {
+          "position_max_km": 18332037.62563527,
+          "position_median_km": 6854223.2143481225,
+          "position_rmse_km": 8920952.120943587,
+          "rows": 208,
+          "velocity_max_km_s": 3.3462561791514465,
+          "velocity_median_km_s": 0.9411008440436344,
+          "velocity_rmse_km_s": 1.3634657884373922
+        },
+        "against_teacher": {
+          "position_max_km": 18332037.618725725,
+          "position_median_km": 6854223.214857351,
+          "position_rmse_km": 8920952.118953116,
+          "rows": 208,
+          "velocity_max_km_s": 3.3462562956347752,
+          "velocity_median_km_s": 0.941100847173817,
+          "velocity_rmse_km_s": 1.3634658226878347
+        },
+        "best_epoch": 121,
+        "best_validation_loss": 0.467467918168003,
+        "by_horizon": {
+          "2": {
+            "position_max_km": 9495878.52303929,
+            "position_median_km": 5519072.118474663,
+            "position_rmse_km": 6018113.363953483,
+            "rows": 104,
+            "velocity_max_km_s": 1.382002804594556,
+            "velocity_median_km_s": 0.86639294571847,
+            "velocity_rmse_km_s": 0.9262650343994823
+          },
+          "5": {
+            "position_max_km": 18332037.618725725,
+            "position_median_km": 9985161.273935787,
+            "position_rmse_km": 11088240.841355888,
+            "rows": 104,
+            "velocity_max_km_s": 3.3462562956347752,
+            "velocity_median_km_s": 1.1243220722326654,
+            "velocity_rmse_km_s": 1.6911863248396235
+          }
+        },
+        "checkpoint_sha256": "1474bdcc20dc51ec295a224216c0d2aa53c26aa3c9a30a1da645a4087994175a",
+        "median_inference_ms": 0.043306,
+        "meets_objectives": false,
+        "speedup": 5590.48795778876
+      },
+      "persistence": {
+        "against_horizons": {
+          "position_max_km": 14797226.77550832,
+          "position_median_km": 4940883.608467599,
+          "position_rmse_km": 7161439.764674486,
+          "rows": 208,
+          "velocity_max_km_s": 3.558787917705039,
+          "velocity_median_km_s": 0.43676609513953013,
+          "velocity_rmse_km_s": 1.2403333243199397
+        },
+        "against_teacher": {
+          "position_max_km": 14797226.767046189,
+          "position_median_km": 4940883.609891535,
+          "position_rmse_km": 7161439.762456709,
+          "rows": 208,
+          "velocity_max_km_s": 3.5587880408383983,
+          "velocity_median_km_s": 0.43676611061770276,
+          "velocity_rmse_km_s": 1.2403333679187925
+        },
+        "by_horizon": {
+          "2": {
+            "position_max_km": 5946218.915833774,
+            "position_median_km": 3044460.5468896003,
+            "position_rmse_km": 3772040.3806584603,
+            "rows": 104,
+            "velocity_max_km_s": 1.4377681851087754,
+            "velocity_median_km_s": 0.2743741786551085,
+            "velocity_rmse_km_s": 0.6579290341533738
+          },
+          "5": {
+            "position_max_km": 14797226.767046189,
+            "position_median_km": 7574321.356503146,
+            "position_rmse_km": 9399156.893534334,
+            "rows": 104,
+            "velocity_max_km_s": 3.5587880408383983,
+            "velocity_median_km_s": 0.6804272131831517,
+            "velocity_rmse_km_s": 1.626032937293571
+          }
+        },
+        "median_inference_ms": 0.000601,
+        "meets_objectives": false,
+        "speedup": 402831.40016638936
+      },
+      "residual": {
+        "against_horizons": {
+          "position_max_km": 26.617051425939085,
+          "position_median_km": 9.72296308384066,
+          "position_rmse_km": 13.681968399915633,
+          "rows": 208,
+          "velocity_max_km_s": 0.00015359149448351732,
+          "velocity_median_km_s": 0.000045863873072681565,
+          "velocity_rmse_km_s": 0.00006582750774041805
+        },
+        "against_teacher": {
+          "position_max_km": 26.617590894906773,
+          "position_median_km": 9.719520388995104,
+          "position_rmse_km": 13.681639223971732,
+          "rows": 208,
+          "velocity_max_km_s": 0.0001535935313151128,
+          "velocity_median_km_s": 0.00004585920943606537,
+          "velocity_rmse_km_s": 0.00006582498979132133
+        },
+        "best_epoch": 14,
+        "best_validation_loss": 0.41317424577490247,
+        "by_horizon": {
+          "2": {
+            "position_max_km": 10.986394749388461,
+            "position_median_km": 8.67248862984269,
+            "position_rmse_km": 8.661083409246254,
+            "rows": 104,
+            "velocity_max_km_s": 0.0000758995278057782,
+            "velocity_median_km_s": 0.000039043624112465944,
+            "velocity_rmse_km_s": 0.000045103277716558726
+          },
+          "5": {
+            "position_max_km": 26.617590894906773,
+            "position_median_km": 16.081343943198853,
+            "position_rmse_km": 17.3020269878394,
+            "rows": 104,
+            "velocity_max_km_s": 0.0001535935313151128,
+            "velocity_median_km_s": 0.00006079072954800482,
+            "velocity_rmse_km_s": 0.0000814343471839622
+          }
+        },
+        "checkpoint_sha256": "fdf5c5ad36cd3ad45c9e9941258e6929947a1c7871f0a912afca4d9588ed1ff1",
+        "median_inference_ms": 2.2064105,
+        "meets_objectives": true,
+        "speedup": 109.72648629980687
+      },
+      "teacher": {
+        "against_horizons": {
+          "position_max_km": 0.030880197364306743,
+          "position_median_km": 0.001436335494402108,
+          "position_rmse_km": 0.00938795257369276,
+          "rows": 208,
+          "velocity_max_km_s": 1.4001285105203997e-7,
+          "velocity_median_km_s": 9.479581672179959e-9,
+          "velocity_rmse_km_s": 4.5914664950959545e-8
+        },
+        "against_teacher": {
+          "position_max_km": 0,
+          "position_median_km": 0,
+          "position_rmse_km": 0,
+          "rows": 208,
+          "velocity_max_km_s": 0,
+          "velocity_median_km_s": 0,
+          "velocity_rmse_km_s": 0
+        }
+      }
+    },
+    "numpy_version": "1.26.4",
+    "objectives": {
+      "position_rmse_km": 100,
+      "speedup": 2,
+      "velocity_rmse_km_s": 0.001
+    },
+    "schema_version": 1,
+    "settings": {
+      "batch_size": 64,
+      "coarse_steps_per_day": 4,
+      "epochs": 160,
+      "hidden": [
+        64,
+        64
+      ],
+      "learning_rate": 0.001,
+      "seed": 20261211
+    },
+    "timing": {
+      "full_teacher_median_ms": 242.1016715,
+      "repeats": 3,
+      "validation_indices": [
+        0,
+        29,
+        59,
+        88,
+        118,
+        147,
+        177,
+        207
+      ]
+    },
+    "train_csv_sha256": "da7332b80f9296881da5cbde08e03299c4d1748f3bd1f1dfb51e62acbc54eda0",
+    "train_rows": 880,
+    "validation_csv_sha256": "ba7e89f433ed7072168b8de2aaa2c749fab3c942874f124b1696ea2e903ff91e",
+    "validation_rows": 208
+  },
+  "initial_run": 48754590899,
+  "audit_run": 48755333800
+}
