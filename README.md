@@ -14,7 +14,7 @@ NASA NeoWs is the initial data source, not a discovery image archive. Use JPL Ho
 - [x] Obtain reference states from JPL Horizons in a consistent frame and time scale (SPEC-003).
 - [x] Implement and test a two-body baseline, followed by N-body numerical propagation (SPEC-004; bounded live comparison).
 - [x] Generate training trajectories and separate test sets by asteroid and time (SPEC-005; bounded pilot and deterministic replay).
-- [ ] Train a surrogate and compare against classical numerical baselines.
+- [x] Train a surrogate and compare against classical numerical baselines (SPEC-006; validation only, mixed results).
 - [ ] Report position and velocity error, close-approach error and runtime, including failure cases.
 - [ ] Publish reproducible experiments and document limitations.
 
@@ -83,3 +83,16 @@ PYTHONPATH=src python -m asteroid_dynamics.dataset verify data/dataset-pilot
 ```
 
 Separate train/validation/test CSVs have explicit feature, teacher, reference and metadata roles. Use only declared features, fit any transformations on train only, and reserve test for final evaluation. Build runs entirely offline from frozen source snapshots; use a new output directory. The pilot has 195 examples from 12 asteroids, three disjoint windows and eight distinct forecast horizons. See [validation](specs/005-training-dataset/validation.md) for hashes, discrepancy metrics and limitations. The pilot is insufficient for generalizable ML training; scale the corpus before drawing scientific conclusions. Archive frozen sources outside Git for reproducibility after CI artifact expiration.
+
+## Neural orbital surrogates (SPEC-006)
+
+```bash
+pip install -r requirements-ml.txt
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+config=specs/006-ml-surrogate/corpus.json
+PYTHONPATH=src python -m asteroid_dynamics.dataset acquire "$config" --output data/ml-source
+PYTHONPATH=src python -m asteroid_dynamics.dataset build "$config" --source data/ml-source --output data/ml-dataset
+PYTHONPATH=src python -m asteroid_dynamics.surrogate data/ml-dataset --output data/ml-models
+```
+
+Train two deterministic 55-64-64-6 NumPy MLPs on 880 training rows and select epochs on 208 validation rows; 216 test examples remain unscored. The residual model meets exploratory validation objectives against full RK4, but is less accurate than the cheap Sun-only baseline. See [validation](specs/006-ml-surrogate/validation.md) and [observed metrics](specs/006-ml-surrogate/observed.json). Archive the frozen corpus and checkpoints outside Git. The manual surrogate workflow optionally accepts an earlier workflow run ID to reproduce checkpoints from its frozen artifact.

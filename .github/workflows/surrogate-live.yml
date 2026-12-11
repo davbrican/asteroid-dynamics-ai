@@ -1,0 +1,79 @@
+name: Surrogate training validation
+on:
+  workflow_dispatch:
+    inputs:
+      frozen_run_id:
+        description: Optional prior workflow run ID to replay frozen corpus
+        required: false
+        type: string
+  push:
+    branches: [feature/006-ml-surrogate]
+    paths:
+      - ".github/workflows/surrogate-live.yml"
+      - "src/asteroid_dynamics/surrogate.py"
+      - "src/asteroid_dynamics/replay.py"
+      - "specs/006-ml-surrogate/corpus.json"
+      - "requirements-ml.txt"
+permissions:
+  contents: read
+  actions: read
+jobs:
+  train:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    env:
+      PYTHONPATH: src
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+      # The SPEC-006 timing audit reuses the initial run; manual runs default to fresh acquisition.
+      FROZEN_RUN_ID: ${{ github.event_name == 'push' && '48754590899' || inputs.frozen_run_id }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements-ml.txt
+      - name: Download frozen corpus for timing audit
+        if: env.FROZEN_RUN_ID != ''
+        uses: actions/download-artifact@v4
+        with:
+          name: expanded-corpus-and-model-checkpoints
+          path: data
+          github-token: ${{ github.token }}
+          run-id: ${{ env.FROZEN_RUN_ID }}
+      - name: Acquire expanded corpus, train and validate
+        run: |
+          config=specs/006-ml-surrogate/corpus.json
+          if [ -z "$FROZEN_RUN_ID" ]; then
+            python -m asteroid_dynamics.dataset acquire "$config" --output data/ml-source
+            python -m asteroid_dynamics.dataset build "$config" --source data/ml-source --output data/ml-dataset
+          fi
+          if [ -n "$FROZEN_RUN_ID" ]; then
+            if [ -d data/ml-models-current ]; then
+              mv data/ml-models-current data/ml-models
+            fi
+            python -c 'import json; from pathlib import Path; assert json.loads(Path("specs/006-ml-surrogate/corpus.json").read_text()) == json.loads(Path("data/ml-dataset/manifest.json").read_text())["config"]'
+          fi
+          python -m asteroid_dynamics.surrogate data/ml-dataset --output data/ml-models-current
+          if [ -n "$FROZEN_RUN_ID" ]; then
+            python -m asteroid_dynamics.replay data/ml-models data/ml-models-current
+          fi
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          m=json.loads(Path("data/ml-dataset/manifest.json").read_text())
+          assert sum(s["row_count"] for s in m["splits"].values()) >= 1000
+          assert sum(len(s["targets"]) for s in m["config"]["splits"].values()) >= 30
+          print("CORPUS", json.dumps({k:{"rows":v["row_count"],"csv_sha256":v["csv_sha256"]} for k,v in m["splits"].items()},sort_keys=True))
+          report=json.loads(Path("data/ml-models-current/report.json").read_text())
+          print("MLREPORT",json.dumps(report,sort_keys=True))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: expanded-corpus-and-model-checkpoints
+          path: |
+            data/ml-source/
+            data/ml-dataset/
+            data/ml-models-current/
+          retention-days: 30
