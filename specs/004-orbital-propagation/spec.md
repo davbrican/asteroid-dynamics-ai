@@ -19,3 +19,10 @@ Relativistic corrections, operational risk estimates, ML training.
 - [ ] Implement reference comparison and document frame conversion and limitations.
 - [ ] Run offline CI and bounded external validation; report actual results.
 - [ ] Update README and issue #4 after acceptance.
+
+## Planetary reference comparison plan
+- Acquire planetary barycenter IDs 1–8 separately from numbered minor planets, with strict target identity, common ICRF/TDB heliocentric epochs and checksummed snapshots.
+- Initialize the Sun at the origin with zero velocity in an inertial frame translated and boosted at the initial epoch; integrate the Sun, eight barycenters and a massless asteroid together. Subtract the moving Sun's state at each comparison epoch.
+- Use JPL DE440 gravitational parameters (https://ssd.jpl.nasa.gov/astro_par.html), with Earth and Moon GM combined at their barycenter.
+- Verify relative circular orbit under translation and boost, target identity, epoch and provenance checks, and initial-only reference usage. Compare Sun-only and planetary models with identical initial asteroid states, three step sizes, position/velocity errors and runtime.
+- Treat point-mass barycenters, omitted relativity and other small-body perturbations as approximations; report results without assuming planetary perturbations eliminate every discrepancy.

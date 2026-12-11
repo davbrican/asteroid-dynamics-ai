@@ -5,6 +5,9 @@ on:
     branches: [feature/004-orbital-propagation]
     paths:
       - ".github/workflows/propagation-live.yml"
+      - "src/asteroid_dynamics/benchmark.py"
+      - "src/asteroid_dynamics/horizons.py"
+      - "src/asteroid_dynamics/propagation.py"
 permissions:
   contents: read
 jobs:
@@ -21,8 +24,10 @@ jobs:
           PYTHONPATH: src
         run: |
           python -m asteroid_dynamics.horizons 2025-01-01 2025-01-08 --targets 433 99942 101955 --output data/propagation-live
+          python -m asteroid_dynamics.horizons 2025-01-01 2025-01-08 --targets 1 2 3 4 5 6 7 8 --kind planetary_barycenter --output data/planets-live
           for steps in 48 96 192; do
-            python -m asteroid_dynamics.benchmark data/propagation-live --steps-per-day "$steps" > "data/propagation-live/report-$steps.json"
+            python -m asteroid_dynamics.benchmark data/propagation-live --steps-per-day "$steps" > "data/propagation-live/report-sun-$steps.json"
+            python -m asteroid_dynamics.benchmark data/propagation-live --planetary-directory data/planets-live --steps-per-day "$steps" > "data/propagation-live/report-planets-$steps.json"
           done
           python - <<'PY'
           import json
@@ -30,10 +35,17 @@ jobs:
           for path in sorted(Path("data/propagation-live").glob("report-*.json")):
               report = json.loads(path.read_text())
               assert len(report["results"]) == 42
-              print("BENCHMARK", json.dumps(report, sort_keys=True))
+              assert all(row["position_error_km"] >= 0 and row["velocity_error_km_s"] >= 0 for row in report["results"])
+              final_epoch = max(row["jd_tdb"] for row in report["results"])
+              print("BENCHMARK", path.name, report["model"], report["reference_csv_sha256"], report["planetary_csv_sha256"])
+              for row in report["results"]:
+                  if row["jd_tdb"] == final_epoch:
+                      print(json.dumps(row, sort_keys=True))
           PY
       - uses: actions/upload-artifact@v4
         with:
           name: propagation-reference-and-results
-          path: data/propagation-live/
+          path: |
+            data/propagation-live/
+            data/planets-live/
           retention-days: 7

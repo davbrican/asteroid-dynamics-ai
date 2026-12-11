@@ -21,19 +21,26 @@ FIELDS = ("target_number", "jd_tdb", "x_km", "y_km", "z_km",
 MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 
 
-def validate_inputs(targets, start, end):
+PLANET_TARGETS = tuple(str(i) for i in range(1, 9))
+
+
+def validate_inputs(targets, start, end, kind="asteroid"):
     if not 1 <= len(targets) <= 10 or len(set(targets)) != len(targets):
         raise ValueError("Supply one to ten unique numbered minor planets.")
     if any(not isinstance(t, str) or not re.fullmatch(r"[1-9][0-9]{0,8}", t) for t in targets):
         raise ValueError("Targets must be canonical positive asteroid numbers.")
+    if kind not in ("asteroid", "planetary_barycenter"):
+        raise ValueError("Unknown target kind.")
+    if kind == "planetary_barycenter" and any(t not in PLANET_TARGETS for t in targets):
+        raise ValueError("Expected planetary barycenter IDs 1 through 8.")
     if start < date(1583, 1, 1) or not 1 <= (end - start).days <= 30:
         raise ValueError("Use Gregorian dates from 1583 and two to 31 inclusive days.")
 
 
-def parameters(target, start, end):
-    validate_inputs([target], start, end)
+def parameters(target, start, end, kind="asteroid"):
+    validate_inputs([target], start, end, kind)
     settings = {
-        "COMMAND": target + ";", "CENTER": "500@10",
+        "COMMAND": target + (";" if kind == "asteroid" else ""), "CENTER": "500@10",
         "MAKE_EPHEM": "YES", "OBJ_DATA": "NO",
         "EPHEM_TYPE": "VECTORS", "REF_PLANE": "FRAME",
         "REF_SYSTEM": "ICRF", "TIME_TYPE": "TDB",
@@ -57,8 +64,8 @@ def julian_day(day):
     return Decimal(day.toordinal()) + Decimal("1721424.5")
 
 
-def parse_response(payload, target, start, end):
-    validate_inputs([target], start, end)
+def parse_response(payload, target, start, end, kind="asteroid"):
+    validate_inputs([target], start, end, kind)
     if not isinstance(payload, dict) or payload.get("error"):
         raise ValueError("Horizons returned an API error.")
     version = payload.get("signature", {}).get("version")
@@ -77,8 +84,12 @@ def parse_response(payload, target, start, end):
         return matches[0].strip()
 
     target_name = header_value("Target body name").split("{", 1)[0].strip()
-    if not (re.match(r"^" + re.escape(target) + r"(?:\s|$)", target_name)
-            or re.search(r"\(" + re.escape(target) + r"\)$", target_name)):
+    if kind == "planetary_barycenter":
+        matches_target = re.search(r"\(" + re.escape(target) + r"\)$", target_name)
+    else:
+        matches_target = (re.match(r"^" + re.escape(target) + r"(?:\s|$)", target_name)
+                          or re.search(r"\(" + re.escape(target) + r"\)$", target_name))
+    if not matches_target:
         raise ValueError("Target number mismatch.")
     if not re.match(r"^Sun \(10\)(?:\s|$)", header_value("Center body name")):
         raise ValueError("Expected Sun center.")
@@ -129,9 +140,9 @@ def parse_response(payload, target, start, end):
     return records
 
 
-def collect(targets, start, end, output, fetch=fetch_response):
+def collect(targets, start, end, output, fetch=fetch_response, kind="asteroid"):
     targets = list(targets)
-    validate_inputs(targets, start, end)
+    validate_inputs(targets, start, end, kind)
     targets.sort(key=int)
     output = Path(output)
     if output.exists() and any(output.iterdir()):
@@ -141,10 +152,10 @@ def collect(targets, start, end, output, fetch=fetch_response):
     raw.mkdir()
     records, snapshots = [], []
     for target in targets:
-        params = parameters(target, start, end)
+        params = parameters(target, start, end, kind)
         payload = fetch(params)
         retrieved = datetime.now(timezone.utc).isoformat()
-        records.extend(parse_response(payload, target, start, end))
+        records.extend(parse_response(payload, target, start, end, kind))
         path = raw / f"{target}.json"
         json_write(path, payload)
         snapshots.append({"target_number": target, "path": f"raw/{target}.json",
@@ -156,7 +167,7 @@ def collect(targets, start, end, output, fetch=fetch_response):
     writer.writerows(records)
     csv_path = output / "states.csv"
     atomic_write(csv_path, stream.getvalue().encode())
-    manifest = {"schema_version": 1, "source": SOURCE, "targets": targets,
+    manifest = {"schema_version": 1, "source": SOURCE, "targets": targets, "target_kind": kind,
                 "start_tdb": str(start), "end_tdb": str(end), "step_days": 1,
                 "center": "Sun (10)", "frame": "ICRF", "time_scale": "TDB",
                 "correction": "geometric", "position_unit": "km", "velocity_unit": "km/s",
@@ -171,10 +182,11 @@ def main():
     parser.add_argument("start", type=date.fromisoformat)
     parser.add_argument("end", type=date.fromisoformat)
     parser.add_argument("--targets", nargs="+", required=True)
+    parser.add_argument("--kind", choices=("asteroid", "planetary_barycenter"), default="asteroid")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     try:
-        manifest = collect(args.targets, args.start, args.end, args.output)
+        manifest = collect(args.targets, args.start, args.end, args.output, kind=args.kind)
     except (ValueError, KeyError, TypeError, OSError, RuntimeError) as error:
         parser.exit(1, f"Horizons acquisition failed: {error}\n")
     print(f"Saved {manifest['row_count']} heliocentric state vectors.")
