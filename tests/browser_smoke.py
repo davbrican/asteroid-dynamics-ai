@@ -89,6 +89,12 @@ def offline(browser):
     page.keyboard.press("ArrowRight")
     after=page.locator("#orbit").evaluate("el=>el.toDataURL()")
     assert before!=after
+    bounds=page.locator("#orbit").bounding_box()
+    page.mouse.move(bounds["x"]+bounds["width"]*.45,bounds["y"]+bounds["height"]*.45)
+    page.mouse.down()
+    page.mouse.move(bounds["x"]+bounds["width"]*.65,bounds["y"]+bounds["height"]*.55,steps=5)
+    page.mouse.up()
+    assert after!=page.locator("#orbit").evaluate("el=>el.toDataURL()")
     scale=page.locator("#view-scale").inner_text()
     page.locator("#zoom-in").click()
     assert page.locator("#view-scale").inner_text()!=scale
@@ -113,6 +119,9 @@ def offline(browser):
     expect(page.locator("#error")).to_contain_text("JPL Horizons")
     expect(page.locator("#export-json")).to_be_disabled()
     assert requests[-1]["target_number"]=="123456"
+    failure[0]=422
+    page.locator("#run").click()
+    expect(page.locator("#error")).to_contain_text("Invalid date")
     failure[0]=429
     page.locator("#run").click()
     expect(page.locator("#error")).to_contain_text("busy")

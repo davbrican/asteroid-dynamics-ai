@@ -210,7 +210,7 @@ $("prediction-form").addEventListener("submit",async e=>{
   e.preventDefault();if(state.busy)return;
   $("error").hidden=true;
   const id=targetNumber($("asteroid").value);
-  if(!id){$("error").textContent="Choose a known catalog name or enter a positive numbered asteroid (up to 9 digits).";$("error").hidden=false;return;}
+  if(!id){resetResult();$("status").textContent="No prediction loaded. Check the asteroid and retry.";$("error").textContent="Choose a known catalog name or enter a positive numbered asteroid (up to 9 digits).";$("error").hidden=false;return;}
   const request={target_number:id,initial_date_tdb:$("epoch").value,horizon_days:Number($("horizon").value),steps_per_day:Number($("resolution").value)};
   resetResult();state.busy=true;$("run").disabled=true;$("run").textContent="Computing prediction…";
   $("status").textContent="Requesting validated initial states and propagating "+targetLabel(id)+"…";
