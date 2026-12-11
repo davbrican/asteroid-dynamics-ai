@@ -1,8 +1,8 @@
 # Asteroid Dynamics AI
 
-Independent research project exploring physics-based and machine-learning approaches to near-Earth asteroid orbital dynamics using public NASA/JPL data.
+Software platform for asteroid detection and orbital trajectory prediction using astronomical observations, public NASA/JPL data, numerical physics and machine learning where validated. The first seven specifications form the research and prediction-engine foundation; product development is now the priority.
 
-## Research question
+## Supporting research question
 Can a learned surrogate accelerate numerical orbital propagation while maintaining a quantified level of accuracy on held-out asteroids and time horizons?
 
 ## Scope and limitations
@@ -16,7 +16,12 @@ NASA NeoWs is the initial data source, not a discovery image archive. Use JPL Ho
 - [x] Generate training trajectories and separate test sets by asteroid and time (SPEC-005; bounded pilot and deterministic replay).
 - [x] Train a surrogate and compare against classical numerical baselines (SPEC-006; validation only, mixed results).
 - [x] Report position and velocity error, close-approach error and runtime, including failure cases (SPEC-007; frozen held-out and supplemental encounter evaluations).
-- [ ] Publish reproducible experiments and document limitations.
+- [x] SPEC-008: Deliver the versioned orbital prediction API (local MVP; live HTTP smoke passed).
+- [ ] SPEC-009: Interactive web app and 3D trajectory visualization.
+- [ ] SPEC-010–014: Image ingestion, candidate detection, orbit determination, integrated workflows and uncertainty.
+- Deferred research publication: original issue #8 remains open; no publication is required for the product.
+
+See the [product roadmap](docs/roadmap.md).
 
 ## Data sources
 - NASA Open APIs: https://api.nasa.gov/
@@ -100,3 +105,14 @@ Train two deterministic 55-64-64-6 NumPy MLPs on 880 training rows and select ep
 ## Frozen held-out scientific evaluation (SPEC-007)
 
 Use the exact SPEC-006 frozen dataset and checkpoints from workflow run 48755333800. The [evaluation workflow](.github/workflows/evaluation-live.yml) verifies hashes, fetches Earth-center reference states, scores 216 test forecasts without training and archives row-level errors. The [supplemental workflow](.github/workflows/encounter-live.yml) evaluates six separately selected JPL CAD encounter windows without changing models. See [validation](specs/007-heldout-evaluation/validation.md) and [observed metrics](specs/007-heldout-evaluation/observed.json). The coarse full N-body RK4 implementation is ~24x faster than the fine teacher with similar errors against Horizons in the primary cohort. Neither learned model demonstrates incremental benefit over the cheap Sun-only baseline. Daily-grid encounter metrics are not continuous-time predictions or impact-risk estimates. Archive frozen inputs and artifacts outside Git; no model weights or raw bulk data are committed.
+
+## Local prediction API (SPEC-008)
+
+```bash
+pip install -r requirements-api.txt
+PYTHONPATH=src python -m uvicorn asteroid_dynamics.api:app --host 127.0.0.1 --port 8000
+```
+
+Open http://127.0.0.1:8000/docs for interactive OpenAPI documentation. POST /v1/propagate accepts a numbered asteroid, initial TDB date and 1–30 days; POST /v1/propagate/state accepts manually supplied geometric heliocentric ICRF vectors. The default 4-step/day N-body RK4 engine returns daily states and sampled Earth-Moon barycenter distances. It does not detect unknown objects or calculate impact risk. Keep the service local until authentication, quotas and deployment controls are implemented.
+
+See [API validation](specs/008-prediction-api/validation.md) for the actual smoke result, endpoint example and limits.
