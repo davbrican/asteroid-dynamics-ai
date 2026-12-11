@@ -1,0 +1,57 @@
+name: Live prediction API smoke test
+on:
+  workflow_dispatch:
+  push:
+    branches: [feature/008-prediction-api]
+    paths:
+      - ".github/workflows/api-live.yml"
+      - "src/asteroid_dynamics/api.py"
+      - "src/asteroid_dynamics/prediction.py"
+      - "requirements-api.txt"
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      PYTHONPATH: src
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements-api.txt
+      - name: Run real HTTP prediction and compare separately with Horizons
+        run: |
+          python -m uvicorn asteroid_dynamics.api:app --host 127.0.0.1 --port 8000 >api-server.log 2>&1 &
+          trap 'kill $! 2>/dev/null || true' EXIT
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:8000/health; then break; fi
+            sleep 1
+          done
+          mkdir -p data/api-smoke
+          curl --fail-with-body --max-time 240 -sS -X POST http://127.0.0.1:8000/v1/propagate -H 'Content-Type: application/json' -d '{"target_number":"433","initial_date_tdb":"2025-01-01","horizon_days":2}' > data/api-smoke/prediction.json
+          python - <<'PY'
+          import json,math
+          from datetime import date
+          from pathlib import Path
+          from asteroid_dynamics.horizons import parameters,fetch_response,parse_response
+          p=Path("data/api-smoke")
+          result=json.loads((p/"prediction.json").read_text())
+          start,end=date(2025,1,3),date(2025,1,4)
+          raw=fetch_response(parameters("433",start,end))
+          (p/"future-reference.json").write_text(json.dumps(raw))
+          ref=parse_response(raw,"433",start,end)[0]
+          error=math.dist(result["samples"][-1]["position_km"],[ref[k] for k in ("x_km","y_km","z_km")])
+          assert len(result["samples"])==3 and len(result["source"]["snapshots"])==9
+          assert result["samples"][-1]["date_tdb"]=="2025-01-03" and error<=100
+          print("API_SMOKE",json.dumps({"target":"433","horizon_days":2,"position_error_km":error,"samples":3,"initial_sources":9}))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: prediction-api-smoke
+          path: |
+            data/api-smoke/
+            api-server.log
+          retention-days: 30

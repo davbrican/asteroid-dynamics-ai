@@ -1,6 +1,6 @@
 # SPEC-008: Product MVP — orbital prediction API
 
-Issue #undefined. Product-first pivot, preserving SPEC-001–007 and research publication issue #8 as deferred work.
+Issue #16. Product-first pivot, preserving SPEC-001–007 and research publication issue #8 as deferred work.
 
 ## Acceptance criteria
 - Versioned HTTP API with OpenAPI documentation and health endpoint. Predict for a canonical numbered known asteroid using a specified Gregorian TDB date and 1–30 days. Return initial plus daily geometric heliocentric ICRF Cartesian position and velocity in km and km/s, eight planetary barycenter positions, and sampled distance to Earth-Moon barycenter (not Earth center).
