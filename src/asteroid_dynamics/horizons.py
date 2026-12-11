@@ -29,10 +29,12 @@ def validate_inputs(targets, start, end, kind="asteroid"):
         raise ValueError("Supply one to ten unique numbered minor planets.")
     if any(not isinstance(t, str) or not re.fullmatch(r"[1-9][0-9]{0,8}", t) for t in targets):
         raise ValueError("Targets must be canonical positive asteroid numbers.")
-    if kind not in ("asteroid", "planetary_barycenter"):
+    if kind not in ("asteroid", "planetary_barycenter", "earth_center"):
         raise ValueError("Unknown target kind.")
     if kind == "planetary_barycenter" and any(t not in PLANET_TARGETS for t in targets):
         raise ValueError("Expected planetary barycenter IDs 1 through 8.")
+    if kind == "earth_center" and targets != ["399"]:
+        raise ValueError("Expected Earth center ID 399.")
     if start < date(1583, 1, 1) or not 1 <= (end - start).days <= 30:
         raise ValueError("Use Gregorian dates from 1583 and two to 31 inclusive days.")
 
@@ -84,7 +86,9 @@ def parse_response(payload, target, start, end, kind="asteroid"):
         return matches[0].strip()
 
     target_name = header_value("Target body name").split("{", 1)[0].strip()
-    if kind == "planetary_barycenter":
+    if kind == "earth_center":
+        matches_target = re.search(r"^Earth\s+\(399\)$", target_name)
+    elif kind == "planetary_barycenter":
         # Horizons treats Mercury and Venus centers as their barycenters.
         # https://ssd.jpl.nasa.gov/horizons/manual.html
         aliases = {"1": ("1", "199"), "2": ("2", "299")}.get(target, (target,))
@@ -186,7 +190,7 @@ def main():
     parser.add_argument("start", type=date.fromisoformat)
     parser.add_argument("end", type=date.fromisoformat)
     parser.add_argument("--targets", nargs="+", required=True)
-    parser.add_argument("--kind", choices=("asteroid", "planetary_barycenter"), default="asteroid")
+    parser.add_argument("--kind", choices=("asteroid", "planetary_barycenter", "earth_center"), default="asteroid")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     try:
