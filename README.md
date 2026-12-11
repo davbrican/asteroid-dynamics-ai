@@ -17,7 +17,7 @@ NASA NeoWs is the initial data source, not a discovery image archive. Use JPL Ho
 - [x] Train a surrogate and compare against classical numerical baselines (SPEC-006; validation only, mixed results).
 - [x] Report position and velocity error, close-approach error and runtime, including failure cases (SPEC-007; frozen held-out and supplemental encounter evaluations).
 - [x] SPEC-008: Deliver the versioned orbital prediction API (local MVP; live HTTP smoke passed).
-- [ ] SPEC-009: Interactive web app and 3D trajectory visualization.
+- [x] SPEC-009: Interactive web app and 3D trajectory visualization (local MVP; browser validation passed).
 - [ ] SPEC-010–014: Image ingestion, candidate detection, orbit determination, integrated workflows and uncertainty.
 - Deferred research publication: original issue #8 remains open; no publication is required for the product.
 
@@ -116,3 +116,7 @@ PYTHONPATH=src python -m uvicorn asteroid_dynamics.api:app --host 127.0.0.1 --po
 Open http://127.0.0.1:8000/docs for interactive OpenAPI documentation. POST /v1/propagate accepts a numbered asteroid, initial TDB date and 1–30 days; POST /v1/propagate/state accepts manually supplied geometric heliocentric ICRF vectors. The default 4-step/day N-body RK4 engine returns daily states and sampled Earth-Moon barycenter distances. It does not detect unknown objects or calculate impact risk. Keep the service local until authentication, quotas and deployment controls are implemented.
 
 See [API validation](specs/008-prediction-api/validation.md) for the actual smoke result, endpoint example and limits.
+
+## Interactive web workspace (SPEC-009)
+
+Start the same local API command above and open http://127.0.0.1:8000. Search the curated known-asteroid catalog or enter any canonical numbered asteroid, choose a TDB date, 1–30 days and RK4 resolution, and run a real prediction. Rotate/zoom the equal-scale 3D projection, inspect daily state vectors and Earth–Moon barycenter distances, and export JSON or CSV. The UI is served locally, with no external frontend dependencies. See [browser validation](specs/009-web-app/validation.md), including real Eros smoke evidence, screenshots and limitations. The app does not discover unknown asteroids yet; image ingestion begins in SPEC-010.

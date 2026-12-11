@@ -18,3 +18,6 @@ Issue #18. Deliver the local-first user interface on top of SPEC-008, without re
 
 ## Non-goals
 Full catalog search, sky-image detection, orbit determination, uncertainty, complete orbital paths, continuous closest approach, deployment/authentication, scientific publication. These remain later work.
+
+## Acceptance status
+Implemented and validated on Chromium, including live backend/JPL smoke. See [validation.md](validation.md). No public deployment or discovery claims.
