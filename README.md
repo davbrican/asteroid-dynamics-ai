@@ -12,7 +12,7 @@ NASA NeoWs is the initial data source, not a discovery image archive. Use JPL Ho
 - [x] Collect and version a sample of NeoWs close-approach data (bounded live smoke test).
 - [x] Inspect encounter units, dates and epochs, missing values and selection biases (SPEC-002; orbital-state epochs remain in SPEC-003).
 - [x] Obtain reference states from JPL Horizons in a consistent frame and time scale (SPEC-003).
-- [ ] Implement and test a two-body baseline, followed by N-body numerical propagation.
+- [x] Implement and test a two-body baseline, followed by N-body numerical propagation (SPEC-004; bounded live comparison).
 - [ ] Generate training trajectories and separate test sets by asteroid and time.
 - [ ] Train a surrogate and compare against classical numerical baselines.
 - [ ] Report position and velocity error, close-approach error and runtime, including failure cases.
@@ -62,3 +62,13 @@ PYTHONPATH=src python -m asteroid_dynamics.horizons 2025-01-01 2025-01-08 --targ
 ```
 
 Produces validated heliocentric geometric Cartesian states with ICRF axes, TDB Julian epochs, km and km/s. Use a new empty directory; daily sampling accepts 2–31 days and up to 10 numbered minor planets per run. See [validation results](specs/003-horizons-states/validation.md) for the real 24-state sample, provenance and limitations. Reference ephemerides are computed, not independent observations.
+
+## Classical orbital propagation (SPEC-004)
+
+```bash
+PYTHONPATH=src python -m asteroid_dynamics.horizons 2025-01-01 2025-01-08 --targets 1 2 3 4 5 6 7 8 --kind planetary_barycenter --output data/planets-sample
+PYTHONPATH=src python -m asteroid_dynamics.benchmark data/horizons-sample --steps-per-day 96
+PYTHONPATH=src python -m asteroid_dynamics.benchmark data/horizons-sample --planetary-directory data/planets-sample --steps-per-day 96
+```
+
+Compare Sun-only and eight-planet Newtonian propagation using RK4 and velocity Verlet. Only initial ephemeris states seed the integrators. See [validation](specs/004-orbital-propagation/validation.md) for the 252 comparisons, errors, runtime and limitations. The ML surrogate is not implemented yet.
