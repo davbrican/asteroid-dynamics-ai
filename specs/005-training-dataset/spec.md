@@ -19,3 +19,6 @@ Issue #5. Generate supervised trajectories using the SPEC-004 Newtonian model an
 
 ## Non-goals and limits
 No model training, no operational risk estimation. The pilot is deliberately small and hand-picked; not representative of the NEO population. Disjoint object/date/horizon splits jointly test distribution shift and cannot identify each effect independently. Modern Horizons ephemerides are calculated, not historical information snapshots or independent observations. A larger corpus and factorial evaluation are future research work.
+
+## Acceptance status
+All criteria verified: see [validation.md](validation.md) and [pilot-observed.json](pilot-observed.json). Issue #5 closure linked in PR #13.
