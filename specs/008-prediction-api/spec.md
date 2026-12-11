@@ -18,3 +18,6 @@ Issue #16. Product-first pivot, preserving SPEC-001–007 and research publicati
 
 ## Non-goals
 Image detection, orbit determination from observations, continuous encounter timing, probabilistic risk, arbitrary Horizons targets, public deployment or frontend. Those are later specifications.
+
+## Acceptance status
+Implemented and validated. See [validation.md](validation.md). Original research issue #8 remains deferred. No publication or deployment.

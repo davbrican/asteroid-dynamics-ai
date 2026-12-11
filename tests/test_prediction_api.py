@@ -75,6 +75,11 @@ class PredictionTests(unittest.TestCase):
         self.assertEqual(prov["target"],"433")
         self.assertEqual(len(prov["canonical_payload_sha256"]),64)
         self.assertEqual(len(state["position_km"]),3)
+        changed=fixture()
+        changed["result"]=changed["result"].replace("1.51E8, 2.2E7", "9.51E8, 8.2E7")
+        other,other_prov=initial_state("433",date(2025,1,1),"asteroid",lambda q:changed)
+        self.assertEqual(other,state)
+        self.assertNotEqual(prov["canonical_payload_sha256"],other_prov["canonical_payload_sha256"])
         with self.assertRaises(UpstreamError):
             initial_state("433",date(2025,1,1),"asteroid",lambda q:{"error":"unknown"})
 

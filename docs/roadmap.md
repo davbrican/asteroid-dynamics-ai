@@ -5,7 +5,7 @@ The primary goal is a usable asteroid detection and trajectory prediction applic
 | Spec | Product deliverable | Status |
 |---|---|---|
 | 001–007 | Validated research prototype: data, propagation, ML, evaluation | Complete; research retained |
-| 008 | Versioned known-asteroid prediction API | In progress |
+| 008 | Versioned known-asteroid prediction API | Complete (local MVP) |
 | 009 | Interactive web app, asteroid search and 3D orbital visualization | Planned |
 | 010 | Astronomical image ingestion and calibration | Planned |
 | 011 | Moving-object candidate detection and association | Planned |
