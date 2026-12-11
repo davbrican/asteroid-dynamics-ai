@@ -1,0 +1,45 @@
+name: Frozen held-out scientific evaluation
+on:
+  workflow_dispatch:
+  push:
+    branches: [feature/007-heldout-evaluation]
+    paths:
+      - ".github/workflows/evaluation-live.yml"
+      - "src/asteroid_dynamics/evaluation.py"
+      - "src/asteroid_dynamics/horizons.py"
+permissions:
+  contents: read
+  actions: read
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      PYTHONPATH: src
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements-ml.txt
+      - name: Download exact SPEC-006 frozen artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: expanded-corpus-and-model-checkpoints
+          path: data
+          github-token: ${{ github.token }}
+          run-id: 48755333800
+      - name: Acquire Earth center and evaluate frozen models
+        run: |
+          python -m asteroid_dynamics.horizons 2025-01-01 2025-01-31 --targets 399 --kind earth_center --output data/earth-center
+          python -m asteroid_dynamics.evaluation --dataset data/ml-dataset --models data/ml-models-current --source data/ml-source --earth data/earth-center --observed specs/006-ml-surrogate/observed.json --output data/heldout
+      - uses: actions/upload-artifact@v4
+        with:
+          name: frozen-heldout-results
+          path: |
+            data/earth-center/
+            data/heldout/
+          retention-days: 30

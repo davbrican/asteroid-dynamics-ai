@@ -1,0 +1,40 @@
+name: Supplemental frozen encounter evaluation
+on:
+  workflow_dispatch:
+  push:
+    branches: [feature/007-heldout-evaluation]
+    paths:
+      - ".github/workflows/encounter-live.yml"
+      - "src/asteroid_dynamics/encounters.py"
+permissions:
+  contents: read
+  actions: read
+jobs:
+  encounters:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      PYTHONPATH: src
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements-ml.txt
+      - name: Download exact SPEC-006 frozen artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: expanded-corpus-and-model-checkpoints
+          path: data
+          github-token: ${{ github.token }}
+          run-id: 48755333800
+      - name: Acquire separate encounter cohort and evaluate
+        run: python -m asteroid_dynamics.encounters --dataset data/ml-dataset --models data/ml-models-current --observed specs/006-ml-surrogate/observed.json --output data/encounters
+      - uses: actions/upload-artifact@v4
+        with:
+          name: supplemental-encounter-results
+          path: data/encounters/
+          retention-days: 30

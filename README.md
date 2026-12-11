@@ -15,7 +15,7 @@ NASA NeoWs is the initial data source, not a discovery image archive. Use JPL Ho
 - [x] Implement and test a two-body baseline, followed by N-body numerical propagation (SPEC-004; bounded live comparison).
 - [x] Generate training trajectories and separate test sets by asteroid and time (SPEC-005; bounded pilot and deterministic replay).
 - [x] Train a surrogate and compare against classical numerical baselines (SPEC-006; validation only, mixed results).
-- [ ] Report position and velocity error, close-approach error and runtime, including failure cases.
+- [x] Report position and velocity error, close-approach error and runtime, including failure cases (SPEC-007; frozen held-out and supplemental encounter evaluations).
 - [ ] Publish reproducible experiments and document limitations.
 
 ## Data sources
@@ -95,4 +95,8 @@ PYTHONPATH=src python -m asteroid_dynamics.dataset build "$config" --source data
 PYTHONPATH=src python -m asteroid_dynamics.surrogate data/ml-dataset --output data/ml-models
 ```
 
-Train two deterministic 55-64-64-6 NumPy MLPs on 880 training rows and select epochs on 208 validation rows; 216 test examples remain unscored. The residual model meets exploratory validation objectives against full RK4, but is less accurate than the cheap Sun-only baseline. See [validation](specs/006-ml-surrogate/validation.md) and [observed metrics](specs/006-ml-surrogate/observed.json). Archive the frozen corpus and checkpoints outside Git. The manual surrogate workflow optionally accepts an earlier workflow run ID to reproduce checkpoints from its frozen artifact.
+Train two deterministic 55-64-64-6 NumPy MLPs on 880 training rows and select epochs on 208 validation rows; 216 test examples were reserved for SPEC-007. The residual model meets exploratory validation objectives against full RK4, but is less accurate than the cheap Sun-only baseline. See [validation](specs/006-ml-surrogate/validation.md) and [observed metrics](specs/006-ml-surrogate/observed.json). Archive the frozen corpus and checkpoints outside Git. The manual surrogate workflow optionally accepts an earlier workflow run ID to reproduce checkpoints from its frozen artifact.
+
+## Frozen held-out scientific evaluation (SPEC-007)
+
+Use the exact SPEC-006 frozen dataset and checkpoints from workflow run 48755333800. The [evaluation workflow](.github/workflows/evaluation-live.yml) verifies hashes, fetches Earth-center reference states, scores 216 test forecasts without training and archives row-level errors. The [supplemental workflow](.github/workflows/encounter-live.yml) evaluates six separately selected JPL CAD encounter windows without changing models. See [validation](specs/007-heldout-evaluation/validation.md) and [observed metrics](specs/007-heldout-evaluation/observed.json). The coarse full N-body RK4 implementation is ~24x faster than the fine teacher with similar errors against Horizons in the primary cohort. Neither learned model demonstrates incremental benefit over the cheap Sun-only baseline. Daily-grid encounter metrics are not continuous-time predictions or impact-risk estimates. Archive frozen inputs and artifacts outside Git; no model weights or raw bulk data are committed.

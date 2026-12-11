@@ -1,0 +1,2726 @@
+{
+  "schema_version": 1,
+  "primary_run": 48766794841,
+  "supplemental_run": 48767180107,
+  "offline_run": 48767179791,
+  "primary": {
+    "models": {
+      "persistence": {
+        "against_horizons": {
+          "either_threshold_exceeded": 216,
+          "position_max_km": 46878212.10872343,
+          "position_median_km": 23510967.972758885,
+          "position_over_100_km": 216,
+          "position_p95_km": 43972592.376280405,
+          "position_rmse_km": 26120907.279552646,
+          "rows": 216,
+          "velocity_max_km_s": 12.150074415224669,
+          "velocity_median_km_s": 3.414068842943536,
+          "velocity_over_0_001_km_s": 216,
+          "velocity_p95_km_s": 8.792446260279982,
+          "velocity_rmse_km_s": 5.202435381602207
+        },
+        "against_teacher": {
+          "either_threshold_exceeded": 216,
+          "position_max_km": 46878212.1238164,
+          "position_median_km": 23510967.981253494,
+          "position_over_100_km": 216,
+          "position_p95_km": 43972592.46609478,
+          "position_rmse_km": 26120907.293379933,
+          "rows": 216,
+          "velocity_max_km_s": 12.15007490298681,
+          "velocity_median_km_s": 3.414068956757702,
+          "velocity_over_0_001_km_s": 216,
+          "velocity_p95_km_s": 8.792446559415811,
+          "velocity_rmse_km_s": 5.2024355548133485
+        },
+        "by_horizon": {
+          "4": {
+            "against_horizons": {
+              "either_threshold_exceeded": 72,
+              "position_max_km": 13428109.444623103,
+              "position_median_km": 10807091.101840872,
+              "position_over_100_km": 72,
+              "position_p95_km": 13413859.395401603,
+              "position_rmse_km": 10228851.244868223,
+              "rows": 72,
+              "velocity_max_km_s": 3.403423454020467,
+              "velocity_median_km_s": 2.0038363185966133,
+              "velocity_over_0_001_km_s": 72,
+              "velocity_p95_km_s": 3.253200567059795,
+              "velocity_rmse_km_s": 2.0251576098040007
+            },
+            "against_teacher": {
+              "either_threshold_exceeded": 72,
+              "position_max_km": 13428109.444819985,
+              "position_median_km": 10807091.105290499,
+              "position_over_100_km": 72,
+              "position_p95_km": 13413859.395469237,
+              "position_rmse_km": 10228851.246498534,
+              "rows": 72,
+              "velocity_max_km_s": 3.403423585615986,
+              "velocity_median_km_s": 2.0038363815551854,
+              "velocity_over_0_001_km_s": 72,
+              "velocity_p95_km_s": 3.2532006919354592,
+              "velocity_rmse_km_s": 2.0251576753631424
+            }
+          },
+          "10": {
+            "against_horizons": {
+              "either_threshold_exceeded": 72,
+              "position_max_km": 33529775.95355629,
+              "position_median_km": 26997741.704312995,
+              "position_over_100_km": 72,
+              "position_p95_km": 33485612.6675594,
+              "position_rmse_km": 25610406.83024668,
+              "rows": 72,
+              "velocity_max_km_s": 8.624039616902321,
+              "velocity_median_km_s": 5.005127571880266,
+              "velocity_over_0_001_km_s": 72,
+              "velocity_p95_km_s": 8.27376866132826,
+              "velocity_rmse_km_s": 5.093712070804039
+            },
+            "against_teacher": {
+              "either_threshold_exceeded": 72,
+              "position_max_km": 33529775.959514346,
+              "position_median_km": 26997741.686053276,
+              "position_over_100_km": 72,
+              "position_p95_km": 33485612.663472895,
+              "position_rmse_km": 25610406.841072913,
+              "rows": 72,
+              "velocity_max_km_s": 8.624039956571725,
+              "velocity_median_km_s": 5.005127715714293,
+              "velocity_over_0_001_km_s": 72,
+              "velocity_p95_km_s": 8.273768984923633,
+              "velocity_rmse_km_s": 5.093712238704166
+            }
+          },
+          "14": {
+            "against_horizons": {
+              "either_threshold_exceeded": 72,
+              "position_max_km": 46878212.10872343,
+              "position_median_km": 37758118.55796182,
+              "position_over_100_km": 72,
+              "position_p95_km": 46752417.60996023,
+              "position_rmse_km": 35866182.61706382,
+              "rows": 72,
+              "velocity_max_km_s": 12.150074415224669,
+              "velocity_median_km_s": 6.996683699241861,
+              "velocity_over_0_001_km_s": 72,
+              "velocity_p95_km_s": 11.690100491150979,
+              "velocity_rmse_km_s": 7.151841419832914
+            },
+            "against_teacher": {
+              "either_threshold_exceeded": 72,
+              "position_max_km": 46878212.1238164,
+              "position_median_km": 37758118.523615114,
+              "position_over_100_km": 72,
+              "position_p95_km": 46752417.597953916,
+              "position_rmse_km": 35866182.63907908,
+              "rows": 72,
+              "velocity_max_km_s": 12.15007490298681,
+              "velocity_median_km_s": 6.9966839020589084,
+              "velocity_over_0_001_km_s": 72,
+              "velocity_p95_km_s": 11.690100957116922,
+              "velocity_rmse_km_s": 7.151841659681186
+            }
+          }
+        },
+        "daily_minimum": {
+          "distance_mae_km": 6373135.368162186,
+          "distance_max_abs_km": 35168975.19982448,
+          "distance_median_abs_km": 3016761.817789018,
+          "distance_p95_abs_km": 25067148.85425751,
+          "mean_absolute_day_error": 4.166666666666667,
+          "mean_bias_km": 264583.1985992033,
+          "mismatched_days": 108,
+          "reference_boundary_count": 216,
+          "rows": 216
+        },
+        "daily_minimum_by_horizon": {
+          "4": {
+            "distance_mae_km": 3312993.782183429,
+            "distance_max_abs_km": 10081848.55407776,
+            "distance_median_abs_km": 2460439.8599497974,
+            "distance_p95_abs_km": 10065984.472654516,
+            "mean_absolute_day_error": 1.5,
+            "mean_bias_km": 779626.5531960337,
+            "mismatched_days": 36,
+            "reference_boundary_count": 72,
+            "rows": 72
+          },
+          "10": {
+            "distance_mae_km": 6744690.946332144,
+            "distance_max_abs_km": 25100216.88184142,
+            "distance_median_abs_km": 3809621.1318558156,
+            "distance_p95_abs_km": 25038455.32655893,
+            "mean_absolute_day_error": 4.5,
+            "mean_bias_km": 244376.77625715142,
+            "mismatched_days": 36,
+            "reference_boundary_count": 72,
+            "rows": 72
+          },
+          "14": {
+            "distance_mae_km": 9061721.375970986,
+            "distance_max_abs_km": 35168975.19982448,
+            "distance_median_abs_km": 4770797.144732758,
+            "distance_p95_abs_km": 35069046.97213448,
+            "mean_absolute_day_error": 6.5,
+            "mean_bias_km": -230253.73365557566,
+            "mismatched_days": 36,
+            "reference_boundary_count": 72,
+            "rows": 72
+          }
+        },
+        "daily_minimum_interior": {
+          "rows": 0
+        },
+        "meets_objectives": false,
+        "position_rmse_cluster_interval_against_horizons": {
+          "clusters": 8,
+          "lower_km": 21812943.511341617,
+          "replicates": 1000,
+          "seed": 707,
+          "upper_km": 29954290.946299765
+        },
+        "position_rmse_cluster_interval_against_teacher": {
+          "clusters": 8,
+          "lower_km": 21812943.515073165,
+          "replicates": 1000,
+          "seed": 707,
+          "upper_km": 29954290.965663612
+        },
+        "speedup_vs_teacher": 603409.7951959545,
+        "timing": {
+          "by_horizon_median_ms": {
+            "4": 0.0004605,
+            "10": 0.0003905,
+            "14": 0.00040050000000000003
+          },
+          "indices": {
+            "4": [
+              0,
+              213
+            ],
+            "10": [
+              1,
+              214
+            ],
+            "14": [
+              2,
+              215
+            ]
+          },
+          "pooled_median_ms": 0.0003955,
+          "repeats": 3
+        },
+        "worst_horizons_position_cases": [
+          {
+            "horizon_days": 14,
+            "initial_jd_tdb": "2460676.5",
+            "position_error_km": 46878212.10872343,
+            "target": "4179",
+            "velocity_error_km_s": 7.813034501794587
+          },
+          {
+            "horizon_days": 14,
+            "initial_jd_tdb": "2460678.5",
+            "position_error_km": 46873931.236648284,
+            "target": "4179",
+            "velocity_error_km_s": 7.81070122246093
+          },
+          {
+            "horizon_days": 14,
+            "initial_jd_tdb": "2460680.5",
+            "position_error_km": 46845732.89621674,
+            "target": "4179",
+            "velocity_error_km_s": 7.79549668830789
+          },
+          {
+            "horizon_days": 14,
+            "initial_jd_tdb": "2460682.5",
+            "position_error_km": 46793816.39654306,
+            "target": "4179",
+            "velocity_error_km_s": 7.767587190739153
+          },
+          {
+            "horizon_days": 14,
+            "initial_jd_tdb": "2460684.5",
+            "position_error_km": 46718545.875483364,
+            "target": "4179",
+            "velocity_error_km_s": 7.727275267517018
+          }
+        ]
+      },
+      "linear": {
+        "against_horizons": {
+          "either_threshold_exceeded": 216,
+          "position_max_km": 7280165.875220419,
+          "position_median_km": 1523322.1145909224,
+          "position_over_100_km": 216,
+          "position_p95_km": 5346526.761756148,
+          "position_rmse_km": 2797124.9880258413,
+          "rows": 216,
+          "velocity_max_km_s": 12.150074415224669,
+          "velocity_median_km_s": 3.414068842943536,
+          "velocity_over_0_001_km_s": 216,
+          "velocity_p95_km_s": 8.792446260279982,
+          "velocity_rmse_km_s": 5.202435381602207
+        },
+        "against_teacher": {
+          "either_threshold_exceeded": 216,
+          "position_max_km": 7280166.1616141135,
+          "position_median_km": 1523322.1511084042,
+          "position_over_100_km": 216,
+          "position_p95_km": 5346526.941581513,
+          "position_rmse_km": 2797125.07991646,
+          "rows": 216,
+          "velocity_max_km_s": 12.15007490298681,
+          "velocity_median_km_s": 3.414068956757702,
+          "velocity_over_0_001_km_s": 216,
+          "velocity_p95_km_s": 8.792446559415811,
+          "velocity_rmse_km_s": 5.2024355548133485
+        },
+        "by_horizon": {
+          "4": {
+            "against_horizons": {
+              "either_threshold_exceeded": 72,
+              "position_max_km": 585922.7753324799,
+              "position_median_km": 345941.12332822726,
+              "position_over_100_km": 72,
+              "position_p95_km": 559673.8099401132,
+              "position_rmse_km": 349349.2068071901,
+              "rows": 72,
+              "velocity_max_km_s": 3.403423454020467,
+              "velocity_median_km_s": 2.0038363185966133,
+              "velocity_over_0_001_km_s": 72,
+              "velocity_p95_km_s": 3.253200567059795,
+              "velocity_rmse_km_s": 2.0251576098040007
+            },
+            "against_teacher": {
+              "either_threshold_exceeded": 72,
+              "position_max_km": 585922.7979386131,
+              "position_median_km": 345941.13318421145,
+              "position_over_100_km": 72,
+              "position_p95_km": 559673.8313739569,
+              "position_rmse_km": 349349.2180893406,
+              "rows": 72,
+              "velocity_max_km_s": 3.403423585615986,
+              "velocity_median_km_s": 2.0038363815551854,
+              "velocity_over_0_001_km_s": 72,
+              "velocity_p95_km_s": 3.2532006919354592,
+              "velocity_rmse_km_s": 2.0251576753631424
+            }
+          },
+          "10": {
+            "against_horizons": {
+              "either_threshold_exceeded": 72,
+              "position_max_km": 3696709.3219001438,
+              "position_median_km": 2160280.2409166466,
+              "position_over_100_km": 72,
+              "position_p95_km": 3539373.524698447,
+              "position_rmse_km": 2192517.438726388,
+              "rows": 72,
+              "velocity_max_km_s": 8.624039616902321,
+              "velocity_median_km_s": 5.005127571880266,
+              "velocity_over_0_001_km_s": 72,
+              "velocity_p95_km_s": 8.27376866132826,
+              "velocity_rmse_km_s": 5.093712070804039
+            },
+            "against_teacher": {
+              "either_threshold_exceeded": 72,
+              "position_max_km": 3696709.4659029497,
+              "position_median_km": 2160280.3026946513,
+              "position_over_100_km": 72,
+              "position_p95_km": 3539373.661602082,
+              "position_rmse_km": 2192517.5102349124,
+              "rows": 72,
+              "velocity_max_km_s": 8.624039956571725,
+              "velocity_median_km_s": 5.005127715714293,
+              "velocity_over_0_001_km_s": 72,
+              "velocity_p95_km_s": 8.273768984923633,
+              "velocity_rmse_km_s": 5.093712238704166
+            }
+          },
+          "14": {
+            "against_horizons": {
+              "either_threshold_exceeded": 72,
+              "position_max_km": 7280165.875220419,
+              "position_median_km": 4242085.023007992,
+              "position_over_100_km": 72,
+              "position_p95_km": 6982810.919206001,
+              "position_rmse_km": 4306105.782316496,
+              "rows": 72,
+              "velocity_max_km_s": 12.150074415224669,
+              "velocity_median_km_s": 6.996683699241861,
+              "velocity_over_0_001_km_s": 72,
+              "velocity_p95_km_s": 11.690100491150979,
+              "velocity_rmse_km_s": 7.151841419832914
+            },
+            "against_teacher": {
+              "either_threshold_exceeded": 72,
+              "position_max_km": 7280166.1616141135,
+              "position_median_km": 4242085.144891523,
+              "position_over_100_km": 72,
+              "position_p95_km": 6982811.191998556,
+              "position_rmse_km": 4306105.924060236,
+              "rows": 72,
+              "velocity_max_km_s": 12.15007490298681,
+              "velocity_median_km_s": 6.9966839020589084,
+              "velocity_over_0_001_km_s": 72,
+              "velocity_p95_km_s": 11.690100957116922,
+              "velocity_rmse_km_s": 7.151841659681186
+            }
+          }
+        },
+        "daily_minimum": {
+          "distance_mae_km": 823922.9556901008,
+          "distance_max_abs_km": 4921082.593887836,
+          "distance_median_abs_km": 35741.32323695719,
+          "distance_p95_abs_km": 3278558.2347110435,
+          "mean_absolute_day_error": 0.75,
+          "mean_bias_km": 823922.9556901008,
+          "mismatched_days": 27,
+          "reference_boundary_count": 216,
+          "rows": 216
+        },
+        "daily_minimum_by_horizon": {
+          "4": {
+            "distance_mae_km": 149474.3492788544,
+            "distance_max_abs_km": 563511.6902525425,
+            "distance_median_abs_km": 35741.32323695719,
+            "distance_p95_abs_km": 547998.786286521,
+            "mean_absolute_day_error": 0.027777777777777776,
+            "mean_bias_km": 149474.3492788544,
+            "mismatched_days": 2,
+            "reference_boundary_count": 72,
+            "rows": 72
+          },
+          "10": {
+            "distance_mae_km": 813240.9861502657,
+            "distance_max_abs_km": 2443487.1804230213,
+            "distance_median_abs_km": 332023.8420517184,
+            "distance_p95_abs_km": 2308198.0648700534,
+            "mean_absolute_day_error": 0.75,
+            "mean_bias_km": 813240.9861502657,
+            "mismatched_days": 10,
+            "reference_boundary_count": 72,
+            "rows": 72
+          },
+          "14": {
+            "distance_mae_km": 1509053.5316411825,
+            "distance_max_abs_km": 4921082.593887836,
+            "distance_median_abs_km": 839263.6992116347,
+            "distance_p95_abs_km": 4477337.251558889,
+            "mean_absolute_day_error": 1.4722222222222223,
+            "mean_bias_km": 1509053.5316411825,
+            "mismatched_days": 15,
+            "reference_boundary_count": 72,
+            "rows": 72
+          }
+        },
+        "daily_minimum_interior": {
+          "rows": 0
+        },
+        "meets_objectives": false,
+        "position_rmse_cluster_interval_against_horizons": {
+          "clusters": 8,
+          "lower_km": 2065348.8170541036,
+          "replicates": 1000,
+          "seed": 707,
+          "upper_km": 3528005.698238227
+        },
+        "position_rmse_cluster_interval_against_teacher": {
+          "clusters": 8,
+          "lower_km": 2065348.8725684478,
+          "replicates": 1000,
+          "seed": 707,
+          "upper_km": 3528005.819899251
+        },
+        "speedup_vs_teacher": 15891.36500749126,
+        "timing": {
+          "by_horizon_median_ms": {
+            "4": 0.0124635,
+            "10": 0.019609500000000002,
+            "14": 0.0124585
+          },
+          "indices": {
+            "4": [
+              0,
+              213
+            ],
+            "10": [
+              1,
+              214
+            ],
+            "14": [
+              2,
+              215
+            ]
+          },
+          "pooled_median_ms": 0.0150175,
+          "repeats": 3
+        },
+        "worst_horizons_position_cases": [
+          {
+            "horizon_days": 14,
+            "initial_jd_tdb": "2460692.5",
+            "position_error_km": 7280165.875220419,
+            "target": "99942",
+            "velocity_error_km_s": 12.150074415224669
+          },
+          {
+            "horizon_days": 14,
+            "initial_jd_tdb": "2460690.5",
+            "position_error_km": 7201255.157921499,
+            "target": "99942",
+            "velocity_error_km_s": 12.029846841178394
+          },
+          {
+            "horizon_days": 14,
+            "initial_jd_tdb": "2460688.5",
+            "position_error_km": 7118339.971819688,
+            "target": "99942",
+            "velocity_error_km_s": 11.901995188045513
+          },
+          {
+            "horizon_days": 14,
+            "initial_jd_tdb": "2460686.5",
+            "position_error_km": 7031949.97010506,
+            "target": "99942",
+            "velocity_error_km_s": 11.767382023455704
+          },
+          {
+            "horizon_days": 14,
+            "initial_jd_tdb": "2460684.5",
+            "position_error_km": 6942606.241197678,
+            "target": "99942",
+            "velocity_error_km_s": 11.626870146538021
+          }
+        ]
+      },
+      "coarse_sun": {
+        "against_horizons": {
+          "either_threshold_exceeded": 18,
+          "position_max_km": 140.71399673833483,
+          "position_median_km": 34.04342391166809,
+          "position_over_100_km": 18,
+          "position_p95_km": 120.06007992295392,
+          "position_rmse_km": 55.73773279362481,
+          "rows": 216,
+          "velocity_max_km_s": 0.0002420374540290983,
+          "velocity_median_km_s": 0.00007690653608652593,
+          "velocity_over_0_001_km_s": 0,
+          "velocity_p95_km_s": 0.00021597429344217558,
+          "velocity_rmse_km_s": 0.00010379485410080545
+        },
+        "against_teacher": {
+          "either_threshold_exceeded": 18,
+          "position_max_km": 140.68856731278396,
+          "position_median_km": 34.10176030089805,
+          "position_over_100_km": 18,
+          "position_p95_km": 120.19612941501273,
+          "position_rmse_km": 55.739053968635595,
+          "rows": 216,
+          "velocity_max_km_s": 0.00024228505039432103,
+          "velocity_median_km_s": 0.00007704699391213316,
+          "velocity_over_0_001_km_s": 0,
+          "velocity_p95_km_s": 0.0002161420415944235,
+          "velocity_rmse_km_s": 0.00010379826133318456
+        },
+        "by_horizon": {
+          "4": {
+            "against_horizons": {
+              "either_threshold_exceeded": 0,
+              "position_max_km": 11.367341852207636,
+              "position_median_km": 5.296153785531466,
+              "position_over_100_km": 0,
+              "position_p95_km": 11.190586508727758,
+              "position_rmse_km": 6.9763526821634025,
+              "rows": 72,
+              "velocity_max_km_s": 0.0000659054120810117,
+              "velocity_median_km_s": 0.000030656751555944966,
+              "velocity_over_0_001_km_s": 0,
+              "velocity_p95_km_s": 0.00006484619503328617,
+              "velocity_rmse_km_s": 0.00004038977956723318
+            },
+            "against_teacher": {
+              "either_threshold_exceeded": 0,
+              "position_max_km": 11.36535521449309,
+              "position_median_km": 5.305325156776087,
+              "position_over_100_km": 0,
+              "position_p95_km": 11.188779016810285,
+              "position_rmse_km": 6.976480064663572,
+              "rows": 72,
+              "velocity_max_km_s": 0.0000658938159907847,
+              "velocity_median_km_s": 0.000030710076825910063,
+              "velocity_over_0_001_km_s": 0,
+              "velocity_p95_km_s": 0.00006483563346236703,
+              "velocity_rmse_km_s": 0.000040390504024883385
+            }
+          },
+          "10": {
+            "against_horizons": {
+              "either_threshold_exceeded": 0,
+              "position_max_km": 71.47108601415944,
+              "position_median_km": 34.04342391166809,
+              "position_over_100_km": 0,
+              "position_p95_km": 70.24732745012818,
+              "position_rmse_km": 43.68105259772364,
+              "rows": 72,
+              "velocity_max_km_s": 0.00016635283524217006,
+              "velocity_median_km_s": 0.00008147796756780332,
+              "velocity_over_0_001_km_s": 0,
+              "velocity_p95_km_s": 0.0001632879216610587,
+              "velocity_rmse_km_s": 0.00010143365387367262
+            },
+            "against_teacher": {
+              "either_threshold_exceeded": 0,
+              "position_max_km": 71.45833868236947,
+              "position_median_km": 34.10176030089805,
+              "position_over_100_km": 0,
+              "position_p95_km": 70.23569262320142,
+              "position_rmse_km": 43.68192161040124,
+              "rows": 72,
+              "velocity_max_km_s": 0.00016632268676294805,
+              "velocity_median_km_s": 0.00008153140082909339,
+              "velocity_over_0_001_km_s": 0,
+              "velocity_p95_km_s": 0.00016326032639704815,
+              "velocity_rmse_km_s": 0.00010143618162813856
+            }
+          },
+          "14": {
+            "against_horizons": {
+              "either_threshold_exceeded": 18,
+              "position_max_km": 140.71399673833483,
+              "position_median_km": 68.9294432083193,
+              "position_over_100_km": 18,
+              "position_p95_km": 138.15993228805104,
+              "position_rmse_km": 85.8101434454548,
+              "rows": 72,
+              "velocity_max_km_s": 0.0002420374540290983,
+              "velocity_median_km_s": 0.00010931792469434125,
+              "velocity_over_0_001_km_s": 0,
+              "velocity_p95_km_s": 0.0002311750927287573,
+              "velocity_rmse_km_s": 0.00014282855030339265
+            },
+            "against_teacher": {
+              "either_threshold_exceeded": 18,
+              "position_max_km": 140.68856731278396,
+              "position_median_km": 69.04455203476539,
+              "position_over_100_km": 18,
+              "position_p95_km": 138.13666669203656,
+              "position_rmse_km": 85.81226522057045,
+              "rows": 72,
+              "velocity_max_km_s": 0.00024228505039432103,
+              "velocity_median_km_s": 0.0001093801658766494,
+              "velocity_over_0_001_km_s": 0,
+              "velocity_p95_km_s": 0.00023113428345212085,
+              "velocity_rmse_km_s": 0.00014283397848094615
+            }
+          }
+        },
+        "daily_minimum": {
+          "distance_mae_km": 9.885406897058365,
+          "distance_max_abs_km": 115.62915724515915,
+          "distance_median_abs_km": 0.2850295752286911,
+          "distance_p95_abs_km": 56.76808827370405,
+          "mean_absolute_day_error": 0,
+          "mean_bias_km": 2.574280571709904,
+          "mismatched_days": 0,
+          "reference_boundary_count": 216,
+          "rows": 216
+        },
+        "daily_minimum_by_horizon": {
+          "4": {
+            "distance_mae_km": 1.8984239355971415,
+            "distance_max_abs_km": 10.109389662742615,
+            "distance_median_abs_km": 0.27983418107032776,
+            "distance_p95_abs_km": 8.849097424745562,
+            "mean_absolute_day_error": 0,
+            "mean_bias_km": 0.33014719415869975,
+            "mismatched_days": 0,
+            "reference_boundary_count": 72,
+            "rows": 72
+          },
+          "10": {
+            "distance_mae_km": 10.048885133117437,
+            "distance_max_abs_km": 61.11566913127899,
+            "distance_median_abs_km": 0.28999045491218567,
+            "distance_p95_abs_km": 51.336784742772586,
+            "mean_absolute_day_error": 0,
+            "mean_bias_km": 2.3335720474521318,
+            "mismatched_days": 0,
+            "reference_boundary_count": 72,
+            "rows": 72
+          },
+          "14": {
+            "distance_mae_km": 17.70891162246052,
+            "distance_max_abs_km": 115.62915724515915,
+            "distance_median_abs_km": 0.28999045491218567,
+            "distance_p95_abs_km": 94.11900725066664,
+            "mean_absolute_day_error": 0,
+            "mean_bias_km": 5.059122473518881,
+            "mismatched_days": 0,
+            "reference_boundary_count": 72,
+            "rows": 72
+          }
+        },
+        "daily_minimum_interior": {
+          "rows": 0
+        },
+        "meets_objectives": true,
+        "position_rmse_cluster_interval_against_horizons": {
+          "clusters": 8,
+          "lower_km": 41.959890655500814,
+          "replicates": 1000,
+          "seed": 707,
+          "upper_km": 68.14779378808817
+        },
+        "position_rmse_cluster_interval_against_teacher": {
+          "clusters": 8,
+          "lower_km": 41.92356263865537,
+          "replicates": 1000,
+          "seed": 707,
+          "upper_km": 68.13666563253956
+        },
+        "speedup_vs_teacher": 120.51561397302686,
+        "timing": {
+          "by_horizon_median_ms": {
+            "4": 0.7930755,
+            "10": 1.9802295,
+            "14": 2.7566794999999997
+          },
+          "indices": {
+            "4": [
+              0,
+              213
+            ],
+            "10": [
+              1,
+              214
+            ],
+            "14": [
+              2,
+              215
+            ]
+          },
+          "pooled_median_ms": 1.9802295,
+          "repeats": 3
+        },
+        "worst_horizons_position_cases": [
+          {
+            "horizon_days": 14,
+            "initial_jd_tdb": "2460692.5",
+            "position_error_km": 140.71399673833483,
+            "target": "25143",
+            "velocity_error_km_s": 0.000234641125255829
+          },
+          {
+            "horizon_days": 14,
+            "initial_jd_tdb": "2460690.5",
+            "position_error_km": 139.91877756667336,
+            "target": "25143",
+            "velocity_error_km_s": 0.0002332126428419419
+          },
+          {
+            "horizon_days": 14,
+            "initial_jd_tdb": "2460688.5",
+            "position_error_km": 139.1797471880384,
+            "target": "25143",
+            "velocity_error_km_s": 0.0002318660391489508
+          },
+          {
+            "horizon_days": 14,
+            "initial_jd_tdb": "2460686.5",
+            "position_error_km": 138.50017220221898,
+            "target": "25143",
+            "velocity_error_km_s": 0.00023060977293041718
+          },
+          {
+            "horizon_days": 14,
+            "initial_jd_tdb": "2460684.5",
+            "position_error_km": 137.88155417645908,
+            "target": "25143",
+            "velocity_error_km_s": 0.00022944953494215828
+          }
+        ]
+      },
+      "coarse_nbody": {
+        "against_horizons": {
+          "either_threshold_exceeded": 0,
+          "position_max_km": 0.28926240515488094,
+          "position_median_km": 0.03589498052199515,
+          "position_over_100_km": 0,
+          "position_p95_km": 0.1862179992001165,
+          "position_rmse_km": 0.09536441746566003,
+          "rows": 216,
+          "velocity_max_km_s": 4.915732394866511e-7,
+          "velocity_median_km_s": 1.0959237923011102e-7,
+          "velocity_over_0_001_km_s": 0,
+          "velocity_p95_km_s": 3.4038443557658346e-7,
+          "velocity_rmse_km_s": 1.7990001335187322e-7
+        },
+        "against_teacher": {
+          "either_threshold_exceeded": 0,
+          "position_max_km": 0.0007182252306666008,
+          "position_median_km": 0.00005987985481726488,
+          "position_over_100_km": 0,
+          "position_p95_km": 0.0004398470086147457,
+          "position_rmse_km": 0.0001841560489899777,
+          "rows": 216,
+          "velocity_max_km_s": 2.5096109180870555e-10,
+          "velocity_median_km_s": 1.7935725986905724e-11,
+          "velocity_over_0_001_km_s": 0,
+          "velocity_p95_km_s": 1.4846244430132506e-10,
+          "velocity_rmse_km_s": 5.910260810595607e-11
+        },
+        "by_horizon": {
+          "4": {
+            "against_horizons": {
+              "either_threshold_exceeded": 0,
+              "position_max_km": 0.02289691116558373,
+              "position_median_km": 0.009471950167247407,
+              "position_over_100_km": 0,
+              "position_p95_km": 0.02181699466856944,
+              "position_rmse_km": 0.011694043093475031,
+              "rows": 72,
+              "velocity_max_km_s": 1.3341894384882357e-7,
+              "velocity_median_km_s": 5.476987284693033e-8,
+              "velocity_over_0_001_km_s": 0,
+              "velocity_p95_km_s": 1.2725311523236824e-7,
+              "velocity_rmse_km_s": 6.802700511897205e-8
+            },
+            "against_teacher": {
+              "either_threshold_exceeded": 0,
+              "position_max_km": 0.0001845834855491252,
+              "position_median_km": 0.00002605325462959313,
+              "position_over_100_km": 0,
+              "position_p95_km": 0.0001470461993659402,
+              "position_rmse_km": 0.00006916263820277001,
+              "rows": 72,
+              "velocity_max_km_s": 5.815503575499907e-11,
+              "velocity_median_km_s": 7.620706108379203e-12,
+              "velocity_over_0_001_km_s": 0,
+              "velocity_p95_km_s": 4.6916706790700206e-11,
+              "velocity_rmse_km_s": 2.0341601539696144e-11
+            }
+          },
+          "10": {
+            "against_horizons": {
+              "either_threshold_exceeded": 0,
+              "position_max_km": 0.14567108196732761,
+              "position_median_km": 0.05915197794927285,
+              "position_over_100_km": 0,
+              "position_p95_km": 0.13919220557721326,
+              "position_rmse_km": 0.07419303610943666,
+              "rows": 72,
+              "velocity_max_km_s": 3.4322442174351453e-7,
+              "velocity_median_km_s": 1.371107718034903e-7,
+              "velocity_over_0_001_km_s": 0,
+              "velocity_p95_km_s": 3.2863302624174195e-7,
+              "velocity_rmse_km_s": 1.743523211657049e-7
+            },
+            "against_teacher": {
+              "either_threshold_exceeded": 0,
+              "position_max_km": 0.0004944727760475226,
+              "position_median_km": 0.00006133208599253135,
+              "position_over_100_km": 0,
+              "position_p95_km": 0.00040069041586275963,
+              "position_rmse_km": 0.00017878818910223434,
+              "rows": 72,
+              "velocity_max_km_s": 1.6408434314764801e-10,
+              "velocity_median_km_s": 1.9468721333326357e-11,
+              "velocity_over_0_001_km_s": 0,
+              "velocity_p95_km_s": 1.3369749943276027e-10,
+              "velocity_rmse_km_s": 5.5562578286234046e-11
+            }
+          },
+          "14": {
+            "against_horizons": {
+              "either_threshold_exceeded": 0,
+              "position_max_km": 0.28926240515488094,
+              "position_median_km": 0.11597488463362926,
+              "position_over_100_km": 0,
+              "position_p95_km": 0.2768964402928415,
+              "position_rmse_km": 0.14711138332802745,
+              "rows": 72,
+              "velocity_max_km_s": 4.915732394866511e-7,
+              "velocity_median_km_s": 1.928202308292578e-7,
+              "velocity_over_0_001_km_s": 0,
+              "velocity_p95_km_s": 4.7181559685622713e-7,
+              "velocity_rmse_km_s": 2.4912976355844506e-7
+            },
+            "against_teacher": {
+              "either_threshold_exceeded": 0,
+              "position_max_km": 0.0007182252306666008,
+              "position_median_km": 0.00008316559068603613,
+              "position_over_100_km": 0,
+              "position_p95_km": 0.0005904108367948215,
+              "position_rmse_km": 0.0002549346270187195,
+              "rows": 72,
+              "velocity_max_km_s": 2.5096109180870555e-10,
+              "velocity_median_km_s": 2.835815546961108e-11,
+              "velocity_over_0_001_km_s": 0,
+              "velocity_p95_km_s": 2.0640612916145092e-10,
+              "velocity_rmse_km_s": 8.353666258455037e-11
+            }
+          }
+        },
+        "daily_minimum": {
+          "distance_mae_km": 0.03386326755086581,
+          "distance_max_abs_km": 0.2645617127418518,
+          "distance_median_abs_km": 0.0004828348755836487,
+          "distance_p95_abs_km": 0.18207579106092453,
+          "mean_absolute_day_error": 0,
+          "mean_bias_km": -0.03386326755086581,
+          "mismatched_days": 0,
+          "reference_boundary_count": 216,
+          "rows": 216
+        },
+        "daily_minimum_by_horizon": {
+          "4": {
+            "distance_mae_km": 0.0050210557464096285,
+            "distance_max_abs_km": 0.021831929683685303,
+            "distance_median_abs_km": 0.0004828348755836487,
+            "distance_p95_abs_km": 0.02036857753992081,
+            "mean_absolute_day_error": 0,
+            "mean_bias_km": -0.0050210557464096285,
+            "mismatched_days": 0,
+            "reference_boundary_count": 72,
+            "rows": 72
+          },
+          "10": {
+            "distance_mae_km": 0.032092373300757676,
+            "distance_max_abs_km": 0.13553988933563232,
+            "distance_median_abs_km": 0.005661666393280029,
+            "distance_p95_abs_km": 0.12610502243041993,
+            "mean_absolute_day_error": 0,
+            "mean_bias_km": -0.032092373300757676,
+            "mismatched_days": 0,
+            "reference_boundary_count": 72,
+            "rows": 72
+          },
+          "14": {
+            "distance_mae_km": 0.06447637360543013,
+            "distance_max_abs_km": 0.2645617127418518,
+            "distance_median_abs_km": 0.01572602242231369,
+            "distance_p95_abs_km": 0.24563752561807634,
+            "mean_absolute_day_error": 0,
+            "mean_bias_km": -0.06447637360543013,
+            "mismatched_days": 0,
+            "reference_boundary_count": 72,
+            "rows": 72
+          }
+        },
+        "daily_minimum_interior": {
+          "rows": 0
+        },
+        "meets_objectives": true,
+        "position_rmse_cluster_interval_against_horizons": {
+          "clusters": 8,
+          "lower_km": 0.060439643985008805,
+          "replicates": 1000,
+          "seed": 707,
+          "upper_km": 0.13014749872211007
+        },
+        "position_rmse_cluster_interval_against_teacher": {
+          "clusters": 8,
+          "lower_km": 0.0000766595328921156,
+          "replicates": 1000,
+          "seed": 707,
+          "upper_km": 0.0002765340621822187
+        },
+        "speedup_vs_teacher": 23.8100324193512,
+        "timing": {
+          "by_horizon_median_ms": {
+            "4": 4.1552425,
+            "10": 10.023026000000002,
+            "14": 13.970220000000001
+          },
+          "indices": {
+            "4": [
+              0,
+              213
+            ],
+            "10": [
+              1,
+              214
+            ],
+            "14": [
+              2,
+              215
+            ]
+          },
+          "pooled_median_ms": 10.023026000000002,
+          "repeats": 3
+        },
+        "worst_horizons_position_cases": [
+          {
+            "horizon_days": 14,
+            "initial_jd_tdb": "2460692.5",
+            "position_error_km": 0.28926240515488094,
+            "target": "99942",
+            "velocity_error_km_s": 4.915732394866511e-7
+          },
+          {
+            "horizon_days": 14,
+            "initial_jd_tdb": "2460690.5",
+            "position_error_km": 0.28604709761828867,
+            "target": "99942",
+            "velocity_error_km_s": 4.864925494908089e-7
+          },
+          {
+            "horizon_days": 14,
+            "initial_jd_tdb": "2460688.5",
+            "position_error_km": 0.2826180444922228,
+            "target": "99942",
+            "velocity_error_km_s": 4.810269604774873e-7
+          },
+          {
+            "horizon_days": 14,
+            "initial_jd_tdb": "2460686.5",
+            "position_error_km": 0.2789909147947752,
+            "target": "99942",
+            "velocity_error_km_s": 4.7520197865798e-7
+          },
+          {
+            "horizon_days": 14,
+            "initial_jd_tdb": "2460684.5",
+            "position_error_km": 0.2751827793367139,
+            "target": "99942",
+            "velocity_error_km_s": 4.6904492083661114e-7
+          }
+        ]
+      },
+      "direct": {
+        "against_horizons": {
+          "either_threshold_exceeded": 216,
+          "position_max_km": 59224598.70284929,
+          "position_median_km": 30577441.823135078,
+          "position_over_100_km": 216,
+          "position_p95_km": 54576935.17997429,
+          "position_rmse_km": 34240466.81537689,
+          "rows": 216,
+          "velocity_max_km_s": 12.743843222268481,
+          "velocity_median_km_s": 3.698429728385619,
+          "velocity_over_0_001_km_s": 216,
+          "velocity_p95_km_s": 9.360981662970822,
+          "velocity_rmse_km_s": 5.443343160266456
+        },
+        "against_teacher": {
+          "either_threshold_exceeded": 216,
+          "position_max_km": 59224598.69625944,
+          "position_median_km": 30577441.78155183,
+          "position_over_100_km": 216,
+          "position_p95_km": 54576935.323533654,
+          "position_rmse_km": 34240466.826130845,
+          "rows": 216,
+          "velocity_max_km_s": 12.743843707691145,
+          "velocity_median_km_s": 3.698429819400617,
+          "velocity_over_0_001_km_s": 216,
+          "velocity_p95_km_s": 9.360981961201986,
+          "velocity_rmse_km_s": 5.443343329720415
+        },
+        "by_horizon": {
+          "4": {
+            "against_horizons": {
+              "either_threshold_exceeded": 72,
+              "position_max_km": 27649799.109799992,
+              "position_median_km": 21654924.462579854,
+              "position_over_100_km": 72,
+              "position_p95_km": 26975266.601539556,
+              "position_rmse_km": 21693707.72767687,
+              "rows": 72,
+              "velocity_max_km_s": 4.08795297661912,
+              "velocity_median_km_s": 2.001651511242515,
+              "velocity_over_0_001_km_s": 72,
+              "velocity_p95_km_s": 3.30302720166869,
+              "velocity_rmse_km_s": 2.421656157429159
+            },
+            "against_teacher": {
+              "either_threshold_exceeded": 72,
+              "position_max_km": 27649799.10824619,
+              "position_median_km": 21654924.46655751,
+              "position_over_100_km": 72,
+              "position_p95_km": 26975266.60546002,
+              "position_rmse_km": 21693707.728395995,
+              "rows": 72,
+              "velocity_max_km_s": 4.087953102810337,
+              "velocity_median_km_s": 2.0016515593044093,
+              "velocity_over_0_001_km_s": 72,
+              "velocity_p95_km_s": 3.3030272826648575,
+              "velocity_rmse_km_s": 2.421656216637403
+            }
+          },
+          "10": {
+            "against_horizons": {
+              "either_threshold_exceeded": 72,
+              "position_max_km": 46436236.06348309,
+              "position_median_km": 32242337.282631725,
+              "position_over_100_km": 72,
+              "position_p95_km": 45371656.893362746,
+              "position_rmse_km": 34087533.98787886,
+              "rows": 72,
+              "velocity_max_km_s": 9.247627544241027,
+              "velocity_median_km_s": 4.885270219510685,
+              "velocity_over_0_001_km_s": 72,
+              "velocity_p95_km_s": 8.29250282573578,
+              "velocity_rmse_km_s": 5.354357317596591
+            },
+            "against_teacher": {
+              "either_threshold_exceeded": 72,
+              "position_max_km": 46436236.05952341,
+              "position_median_km": 32242337.25971789,
+              "position_over_100_km": 72,
+              "position_p95_km": 45371656.873877585,
+              "position_rmse_km": 34087533.99610595,
+              "rows": 72,
+              "velocity_max_km_s": 9.24762788064546,
+              "velocity_median_km_s": 4.885270371304205,
+              "velocity_over_0_001_km_s": 72,
+              "velocity_p95_km_s": 8.292503149553028,
+              "velocity_rmse_km_s": 5.354357481689719
+            }
+          },
+          "14": {
+            "against_horizons": {
+              "either_threshold_exceeded": 72,
+              "position_max_km": 59224598.70284929,
+              "position_median_km": 40143138.48398957,
+              "position_over_100_km": 72,
+              "position_p95_km": 58027207.42044454,
+              "position_rmse_km": 43412576.229200155,
+              "rows": 72,
+              "velocity_max_km_s": 12.743843222268481,
+              "velocity_median_km_s": 6.894410606806835,
+              "velocity_over_0_001_km_s": 72,
+              "velocity_p95_km_s": 11.699904269807076,
+              "velocity_rmse_km_s": 7.3726788518112
+            },
+            "against_teacher": {
+              "either_threshold_exceeded": 72,
+              "position_max_km": 59224598.69625944,
+              "position_median_km": 40143138.4462717,
+              "position_over_100_km": 72,
+              "position_p95_km": 58027207.38456114,
+              "position_rmse_km": 43412576.24782655,
+              "rows": 72,
+              "velocity_max_km_s": 12.743843707691145,
+              "velocity_median_km_s": 6.894410826065787,
+              "velocity_over_0_001_km_s": 72,
+              "velocity_p95_km_s": 11.699904736048719,
+              "velocity_rmse_km_s": 7.372679088522024
+            }
+          }
+        },
+        "daily_minimum": {
+          "distance_mae_km": 10916289.711822674,
+          "distance_max_abs_km": 26228170.200303853,
+          "distance_median_abs_km": 11619281.054340124,
+          "distance_p95_abs_km": 23416128.945053153,
+          "mean_absolute_day_error": 4.166666666666667,
+          "mean_bias_km": 6086621.126274903,
+          "mismatched_days": 108,
+          "reference_boundary_count": 216,
+          "rows": 216
+        },
+        "daily_minimum_by_horizon": {
+          "4": {
+            "distance_mae_km": 8365876.486097898,
+            "distance_max_abs_km": 17853514.584422946,
+            "distance_median_abs_km": 7273931.030883178,
+            "distance_p95_abs_km": 17441269.82347601,
+            "mean_absolute_day_error": 1.5,
+            "mean_bias_km": 6550700.519480463,
+            "mismatched_days": 36,
+            "reference_boundary_count": 72,
+            "rows": 72
+          },
+          "10": {
+            "distance_mae_km": 11204931.188492125,
+            "distance_max_abs_km": 22606406.04490429,
+            "distance_median_abs_km": 12242243.868888184,
+            "distance_p95_abs_km": 22428641.61701271,
+            "mean_absolute_day_error": 4.5,
+            "mean_bias_km": 6073639.724935407,
+            "mismatched_days": 36,
+            "reference_boundary_count": 72,
+            "rows": 72
+          },
+          "14": {
+            "distance_mae_km": 13178061.460877998,
+            "distance_max_abs_km": 26228170.200303853,
+            "distance_median_abs_km": 13224773.981041297,
+            "distance_p95_abs_km": 25883463.240437634,
+            "mean_absolute_day_error": 6.5,
+            "mean_bias_km": 5635523.134408842,
+            "mismatched_days": 36,
+            "reference_boundary_count": 72,
+            "rows": 72
+          }
+        },
+        "daily_minimum_interior": {
+          "rows": 0
+        },
+        "meets_objectives": false,
+        "position_rmse_cluster_interval_against_horizons": {
+          "clusters": 8,
+          "lower_km": 28470793.812061124,
+          "replicates": 1000,
+          "seed": 707,
+          "upper_km": 39009989.71698103
+        },
+        "position_rmse_cluster_interval_against_teacher": {
+          "clusters": 8,
+          "lower_km": 28470793.795495734,
+          "replicates": 1000,
+          "seed": 707,
+          "upper_km": 39009989.70891246
+        },
+        "speedup_vs_teacher": 12394.752986392437,
+        "timing": {
+          "by_horizon_median_ms": {
+            "4": 0.019234,
+            "10": 0.0193495,
+            "14": 0.019124000000000002
+          },
+          "indices": {
+            "4": [
+              0,
+              213
+            ],
+            "10": [
+              1,
+              214
+            ],
+            "14": [
+              2,
+              215
+            ]
+          },
+          "pooled_median_ms": 0.019254,
+          "repeats": 3
+        },
+        "worst_horizons_position_cases": [
+          {
+            "horizon_days": 14,
+            "initial_jd_tdb": "2460676.5",
+            "position_error_km": 59224598.70284929,
+            "target": "4179",
+            "velocity_error_km_s": 8.498873158657249
+          },
+          {
+            "horizon_days": 14,
+            "initial_jd_tdb": "2460678.5",
+            "position_error_km": 58964767.04929291,
+            "target": "4179",
+            "velocity_error_km_s": 8.485124386337516
+          },
+          {
+            "horizon_days": 14,
+            "initial_jd_tdb": "2460680.5",
+            "position_error_km": 58674624.567324035,
+            "target": "4179",
+            "velocity_error_km_s": 8.454380111561463
+          },
+          {
+            "horizon_days": 14,
+            "initial_jd_tdb": "2460682.5",
+            "position_error_km": 58319832.47406295,
+            "target": "4179",
+            "velocity_error_km_s": 8.411024404448716
+          },
+          {
+            "horizon_days": 14,
+            "initial_jd_tdb": "2460684.5",
+            "position_error_km": 57787786.92202948,
+            "target": "4179",
+            "velocity_error_km_s": 8.366463426963982
+          }
+        ]
+      },
+      "residual": {
+        "against_horizons": {
+          "either_threshold_exceeded": 16,
+          "position_max_km": 149.99947228609898,
+          "position_median_km": 33.25034621171162,
+          "position_over_100_km": 16,
+          "position_p95_km": 126.99832712445436,
+          "position_rmse_km": 56.3465055627022,
+          "rows": 216,
+          "velocity_max_km_s": 0.0002820625978531022,
+          "velocity_median_km_s": 0.00011108404613742631,
+          "velocity_over_0_001_km_s": 0,
+          "velocity_p95_km_s": 0.00020288549665431206,
+          "velocity_rmse_km_s": 0.00013025163237554124
+        },
+        "against_teacher": {
+          "either_threshold_exceeded": 16,
+          "position_max_km": 149.97555162603715,
+          "position_median_km": 33.19729053276626,
+          "position_over_100_km": 16,
+          "position_p95_km": 127.12661394485558,
+          "position_rmse_km": 56.345306988241994,
+          "rows": 216,
+          "velocity_max_km_s": 0.00028233038979824936,
+          "velocity_median_km_s": 0.00011104764682958411,
+          "velocity_over_0_001_km_s": 0,
+          "velocity_p95_km_s": 0.00020306292867213014,
+          "velocity_rmse_km_s": 0.0001302567834703799
+        },
+        "by_horizon": {
+          "4": {
+            "against_horizons": {
+              "either_threshold_exceeded": 0,
+              "position_max_km": 28.70877284086795,
+              "position_median_km": 17.79167033263662,
+              "position_over_100_km": 0,
+              "position_p95_km": 26.843753745618994,
+              "position_rmse_km": 19.405398880516074,
+              "rows": 72,
+              "velocity_max_km_s": 0.00011441066971171718,
+              "velocity_median_km_s": 0.00008866399509842307,
+              "velocity_over_0_001_km_s": 0,
+              "velocity_p95_km_s": 0.00010756522305241293,
+              "velocity_rmse_km_s": 0.00008446176955263462
+            },
+            "against_teacher": {
+              "either_threshold_exceeded": 0,
+              "position_max_km": 28.706441444132743,
+              "position_median_km": 17.783841392935464,
+              "position_over_100_km": 0,
+              "position_p95_km": 26.84134509598642,
+              "position_rmse_km": 19.404389187203712,
+              "rows": 72,
+              "velocity_max_km_s": 0.00011440695106546629,
+              "velocity_median_km_s": 0.00008858587395377311,
+              "velocity_over_0_001_km_s": 0,
+              "velocity_p95_km_s": 0.00010756088838072592,
+              "velocity_rmse_km_s": 0.00008446392085543617
+            }
+          },
+          "10": {
+            "against_horizons": {
+              "either_threshold_exceeded": 0,
+              "position_max_km": 83.49377095433515,
+              "position_median_km": 34.20639208092035,
+              "position_over_100_km": 0,
+              "position_p95_km": 79.97719713146475,
+              "position_rmse_km": 44.41620252780654,
+              "rows": 72,
+              "velocity_max_km_s": 0.00020284320566386446,
+              "velocity_median_km_s": 0.00012493921457747291,
+              "velocity_over_0_001_km_s": 0,
+              "velocity_p95_km_s": 0.00017289129868476108,
+              "velocity_rmse_km_s": 0.00012891536470202738
+            },
+            "against_teacher": {
+              "either_threshold_exceeded": 0,
+              "position_max_km": 83.48151441666388,
+              "position_median_km": 34.196715751585636,
+              "position_over_100_km": 0,
+              "position_p95_km": 79.96394280860751,
+              "position_rmse_km": 44.41407824329047,
+              "rows": 72,
+              "velocity_max_km_s": 0.0002030351903124,
+              "velocity_median_km_s": 0.00012475802606461616,
+              "velocity_over_0_001_km_s": 0,
+              "velocity_p95_km_s": 0.00017297235920707004,
+              "velocity_rmse_km_s": 0.0001289199911202998
+            }
+          },
+          "14": {
+            "against_horizons": {
+              "either_threshold_exceeded": 16,
+              "position_max_km": 149.99947228609898,
+              "position_median_km": 69.41755588892879,
+              "position_over_100_km": 16,
+              "position_p95_km": 146.10208842450885,
+              "position_rmse_km": 84.70783620586603,
+              "rows": 72,
+              "velocity_max_km_s": 0.0002820625978531022,
+              "velocity_median_km_s": 0.00016317232189896387,
+              "velocity_over_0_001_km_s": 0,
+              "velocity_p95_km_s": 0.00023228506662379198,
+              "velocity_rmse_km_s": 0.0001647528495573304
+            },
+            "against_teacher": {
+              "either_threshold_exceeded": 16,
+              "position_max_km": 149.97555162603715,
+              "position_median_km": 69.40542829926947,
+              "position_over_100_km": 16,
+              "position_p95_km": 146.07728555503664,
+              "position_rmse_km": 84.7067895322925,
+              "rows": 72,
+              "velocity_max_km_s": 0.00028233038979824936,
+              "velocity_median_km_s": 0.00016300900582909712,
+              "velocity_over_0_001_km_s": 0,
+              "velocity_p95_km_s": 0.00023254883301655112,
+              "velocity_rmse_km_s": 0.0001647603437827705
+            }
+          }
+        },
+        "daily_minimum": {
+          "distance_mae_km": 18.59361065161863,
+          "distance_max_abs_km": 103.79661309719086,
+          "distance_median_abs_km": 16.82073351740837,
+          "distance_p95_abs_km": 43.498217418789864,
+          "mean_absolute_day_error": 0,
+          "mean_bias_km": -4.661199150779457,
+          "mismatched_days": 0,
+          "reference_boundary_count": 216,
+          "rows": 216
+        },
+        "daily_minimum_by_horizon": {
+          "4": {
+            "distance_mae_km": 12.049199868614474,
+            "distance_max_abs_km": 20.500230208039284,
+            "distance_median_abs_km": 12.659113675355911,
+            "distance_p95_abs_km": 20.16776884049177,
+            "mean_absolute_day_error": 0,
+            "mean_bias_km": -6.17067223518259,
+            "mismatched_days": 0,
+            "reference_boundary_count": 72,
+            "rows": 72
+          },
+          "10": {
+            "distance_mae_km": 17.997788672335446,
+            "distance_max_abs_km": 50.986285984516144,
+            "distance_median_abs_km": 17.21083550900221,
+            "distance_p95_abs_km": 35.09930856227876,
+            "mean_absolute_day_error": 0,
+            "mean_bias_km": -5.0076881118325725,
+            "mismatched_days": 0,
+            "reference_boundary_count": 72,
+            "rows": 72
+          },
+          "14": {
+            "distance_mae_km": 25.733843413905966,
+            "distance_max_abs_km": 103.79661309719086,
+            "distance_median_abs_km": 18.291067875921726,
+            "distance_p95_abs_km": 77.09748624414208,
+            "mean_absolute_day_error": 0,
+            "mean_bias_km": -2.805237105323209,
+            "mismatched_days": 0,
+            "reference_boundary_count": 72,
+            "rows": 72
+          }
+        },
+        "daily_minimum_interior": {
+          "rows": 0
+        },
+        "meets_objectives": true,
+        "position_rmse_cluster_interval_against_horizons": {
+          "clusters": 8,
+          "lower_km": 39.86212910180219,
+          "replicates": 1000,
+          "seed": 707,
+          "upper_km": 71.00458477793049
+        },
+        "position_rmse_cluster_interval_against_teacher": {
+          "clusters": 8,
+          "lower_km": 39.81700103381386,
+          "replicates": 1000,
+          "seed": 707,
+          "upper_km": 71.00661385304612
+        },
+        "speedup_vs_teacher": 120.45834206133645,
+        "timing": {
+          "by_horizon_median_ms": {
+            "4": 0.8095245,
+            "10": 1.981171,
+            "14": 2.756885
+          },
+          "indices": {
+            "4": [
+              0,
+              213
+            ],
+            "10": [
+              1,
+              214
+            ],
+            "14": [
+              2,
+              215
+            ]
+          },
+          "pooled_median_ms": 1.981171,
+          "repeats": 3
+        },
+        "worst_horizons_position_cases": [
+          {
+            "horizon_days": 14,
+            "initial_jd_tdb": "2460680.5",
+            "position_error_km": 149.99947228609898,
+            "target": "25143",
+            "velocity_error_km_s": 0.00017753032724326698
+          },
+          {
+            "horizon_days": 14,
+            "initial_jd_tdb": "2460678.5",
+            "position_error_km": 149.99424916303968,
+            "target": "25143",
+            "velocity_error_km_s": 0.0001785531678910872
+          },
+          {
+            "horizon_days": 14,
+            "initial_jd_tdb": "2460676.5",
+            "position_error_km": 149.90025554135562,
+            "target": "25143",
+            "velocity_error_km_s": 0.00017984946466613483
+          },
+          {
+            "horizon_days": 14,
+            "initial_jd_tdb": "2460682.5",
+            "position_error_km": 148.75569739256437,
+            "target": "25143",
+            "velocity_error_km_s": 0.00017559084796389126
+          },
+          {
+            "horizon_days": 14,
+            "initial_jd_tdb": "2460684.5",
+            "position_error_km": 143.9309538142816,
+            "target": "25143",
+            "velocity_error_km_s": 0.00017166514223695793
+          }
+        ]
+      },
+      "teacher": {
+        "against_horizons": {
+          "either_threshold_exceeded": 0,
+          "position_max_km": 0.28928518325160113,
+          "position_median_km": 0.03589486335903669,
+          "position_over_100_km": 0,
+          "position_p95_km": 0.18629666891676755,
+          "position_rmse_km": 0.09537103304386764,
+          "rows": 216,
+          "velocity_max_km_s": 4.913230325495249e-7,
+          "velocity_median_km_s": 1.0957457298251355e-7,
+          "velocity_over_0_001_km_s": 0,
+          "velocity_p95_km_s": 3.4022685661818323e-7,
+          "velocity_rmse_km_s": 1.79848457083324e-7
+        },
+        "against_teacher": {
+          "either_threshold_exceeded": 0,
+          "position_max_km": 0,
+          "position_median_km": 0,
+          "position_over_100_km": 0,
+          "position_p95_km": 0,
+          "position_rmse_km": 0,
+          "rows": 216,
+          "velocity_max_km_s": 0,
+          "velocity_median_km_s": 0,
+          "velocity_over_0_001_km_s": 0,
+          "velocity_p95_km_s": 0,
+          "velocity_rmse_km_s": 0
+        },
+        "by_horizon": {
+          "4": {
+            "against_horizons": {
+              "either_threshold_exceeded": 0,
+              "position_max_km": 0.022923285486965622,
+              "position_median_km": 0.009462200031963203,
+              "position_over_100_km": 0,
+              "position_p95_km": 0.021846038970344806,
+              "position_rmse_km": 0.011701275246102599,
+              "rows": 72,
+              "velocity_max_km_s": 1.333608229202605e-7,
+              "velocity_median_km_s": 5.475573226800981e-8,
+              "velocity_over_0_001_km_s": 0,
+              "velocity_p95_km_s": 1.2720632841391682e-7,
+              "velocity_rmse_km_s": 6.80091120062606e-8
+            },
+            "against_teacher": {
+              "either_threshold_exceeded": 0,
+              "position_max_km": 0,
+              "position_median_km": 0,
+              "position_over_100_km": 0,
+              "position_p95_km": 0,
+              "position_rmse_km": 0,
+              "rows": 72,
+              "velocity_max_km_s": 0,
+              "velocity_median_km_s": 0,
+              "velocity_over_0_001_km_s": 0,
+              "velocity_p95_km_s": 0,
+              "velocity_rmse_km_s": 0
+            }
+          },
+          "10": {
+            "against_horizons": {
+              "either_threshold_exceeded": 0,
+              "position_max_km": 0.14570987643982633,
+              "position_median_km": 0.05912207147575994,
+              "position_over_100_km": 0,
+              "position_p95_km": 0.13924415731079914,
+              "position_rmse_km": 0.07420376585804019,
+              "rows": 72,
+              "velocity_max_km_s": 3.4306045654903576e-7,
+              "velocity_median_km_s": 1.3707819357741417e-7,
+              "velocity_over_0_001_km_s": 0,
+              "velocity_p95_km_s": 3.2849933066136456e-7,
+              "velocity_rmse_km_s": 1.7430367688190216e-7
+            },
+            "against_teacher": {
+              "either_threshold_exceeded": 0,
+              "position_max_km": 0,
+              "position_median_km": 0,
+              "position_over_100_km": 0,
+              "position_p95_km": 0,
+              "position_rmse_km": 0,
+              "rows": 72,
+              "velocity_max_km_s": 0,
+              "velocity_median_km_s": 0,
+              "velocity_over_0_001_km_s": 0,
+              "velocity_p95_km_s": 0,
+              "velocity_rmse_km_s": 0
+            }
+          },
+          "14": {
+            "against_horizons": {
+              "either_threshold_exceeded": 0,
+              "position_max_km": 0.28928518325160113,
+              "position_median_km": 0.11592740656637002,
+              "position_over_100_km": 0,
+              "position_p95_km": 0.27694555678625243,
+              "position_rmse_km": 0.14711826236624595,
+              "rows": 72,
+              "velocity_max_km_s": 4.913230325495249e-7,
+              "velocity_median_km_s": 1.927745246883347e-7,
+              "velocity_over_0_001_km_s": 0,
+              "velocity_p95_km_s": 4.716093562399375e-7,
+              "velocity_rmse_km_s": 2.490570044293596e-7
+            },
+            "against_teacher": {
+              "either_threshold_exceeded": 0,
+              "position_max_km": 0,
+              "position_median_km": 0,
+              "position_over_100_km": 0,
+              "position_p95_km": 0,
+              "position_rmse_km": 0,
+              "rows": 72,
+              "velocity_max_km_s": 0,
+              "velocity_median_km_s": 0,
+              "velocity_over_0_001_km_s": 0,
+              "velocity_p95_km_s": 0,
+              "velocity_rmse_km_s": 0
+            }
+          }
+        },
+        "daily_minimum": {
+          "distance_mae_km": 0.03389381700091892,
+          "distance_max_abs_km": 0.26429232954978943,
+          "distance_median_abs_km": 0.0005157440900802612,
+          "distance_p95_abs_km": 0.1821526736021042,
+          "mean_absolute_day_error": 0,
+          "mean_bias_km": -0.03389381700091892,
+          "mismatched_days": 0,
+          "reference_boundary_count": 216,
+          "rows": 216
+        },
+        "daily_minimum_by_horizon": {
+          "4": {
+            "distance_mae_km": 0.005039312980241246,
+            "distance_max_abs_km": 0.02180159091949463,
+            "distance_median_abs_km": 0.0005157440900802612,
+            "distance_p95_abs_km": 0.020343813300132754,
+            "mean_absolute_day_error": 0,
+            "mean_bias_km": -0.005039312980241246,
+            "mismatched_days": 0,
+            "reference_boundary_count": 72,
+            "rows": 72
+          },
+          "10": {
+            "distance_mae_km": 0.03212798717949125,
+            "distance_max_abs_km": 0.13539522886276245,
+            "distance_median_abs_km": 0.0057416632771492004,
+            "distance_p95_abs_km": 0.12598395943641663,
+            "mean_absolute_day_error": 0,
+            "mean_bias_km": -0.03212798717949125,
+            "mismatched_days": 0,
+            "reference_boundary_count": 72,
+            "rows": 72
+          },
+          "14": {
+            "distance_mae_km": 0.06451415084302425,
+            "distance_max_abs_km": 0.26429232954978943,
+            "distance_median_abs_km": 0.01583108678460121,
+            "distance_p95_abs_km": 0.24540972262620928,
+            "mean_absolute_day_error": 0,
+            "mean_bias_km": -0.06451415084302425,
+            "mismatched_days": 0,
+            "reference_boundary_count": 72,
+            "rows": 72
+          }
+        },
+        "daily_minimum_interior": {
+          "rows": 0
+        },
+        "meets_objectives": false,
+        "position_rmse_cluster_interval_against_horizons": {
+          "clusters": 8,
+          "lower_km": 0.06042397045201297,
+          "replicates": 1000,
+          "seed": 707,
+          "upper_km": 0.13016568699233066
+        },
+        "position_rmse_cluster_interval_against_teacher": {
+          "clusters": 8,
+          "lower_km": 0,
+          "replicates": 1000,
+          "seed": 707,
+          "upper_km": 0
+        },
+        "speedup_vs_teacher": 1,
+        "timing": {
+          "by_horizon_median_ms": {
+            "4": 95.21074999999999,
+            "10": 238.648574,
+            "14": 336.3755705
+          },
+          "indices": {
+            "4": [
+              0,
+              213
+            ],
+            "10": [
+              1,
+              214
+            ],
+            "14": [
+              2,
+              215
+            ]
+          },
+          "pooled_median_ms": 238.648574,
+          "repeats": 3
+        },
+        "worst_horizons_position_cases": [
+          {
+            "horizon_days": 14,
+            "initial_jd_tdb": "2460692.5",
+            "position_error_km": 0.28928518325160113,
+            "target": "99942",
+            "velocity_error_km_s": 4.913230325495249e-7
+          },
+          {
+            "horizon_days": 14,
+            "initial_jd_tdb": "2460690.5",
+            "position_error_km": 0.28607869364166877,
+            "target": "99942",
+            "velocity_error_km_s": 4.862544655525759e-7
+          },
+          {
+            "horizon_days": 14,
+            "initial_jd_tdb": "2460688.5",
+            "position_error_km": 0.28265712891587075,
+            "target": "99942",
+            "velocity_error_km_s": 4.808013117831373e-7
+          },
+          {
+            "horizon_days": 14,
+            "initial_jd_tdb": "2460686.5",
+            "position_error_km": 0.27903690833387385,
+            "target": "99942",
+            "velocity_error_km_s": 4.749888357186276e-7
+          },
+          {
+            "horizon_days": 14,
+            "initial_jd_tdb": "2460684.5",
+            "position_error_km": 0.2752344509745622,
+            "target": "99942",
+            "velocity_error_km_s": 4.688443275755547e-7
+          }
+        ]
+      }
+    },
+    "artifact_sha256": {
+      "daily-minima.csv": "d56a982f1bac8f012e0190cef28a4fb42f7f1e231460bd62c5b651cda1408aa6",
+      "endpoints.csv": "bfabca658296ade8a125c03f3d31e0dfae33272682793949416618d3f0719f13"
+    },
+    "asteroids": 8,
+    "checkpoint_sha256": {
+      "direct": "1474bdcc20dc51ec295a224216c0d2aa53c26aa3c9a30a1da645a4087994175a",
+      "residual": "fdf5c5ad36cd3ad45c9e9941258e6929947a1c7871f0a912afca4d9588ed1ff1"
+    },
+    "dataset_manifest_sha256": "cab42738b693de5fcb1ae603a6fd6b6dd9ee433a094c31f551ec25132248a0d4",
+    "earth_center_source": {
+      "csv_sha256": "736a5d21367749c4cda62a47c25e76a0a95629fcab470cd515cb8de3d7c35478",
+      "manifest_sha256": "619862c5e68a5b8661ca7e9ffaa36731e1450089066e9925e5f3ec162e0ef934",
+      "raw_sha256": {
+        "399": "ae9c81c06c723a008a699b5eac2865834b8ddbf09f5b044300c7f7075661de52"
+      }
+    },
+    "horizons_days": [
+      4,
+      10,
+      14
+    ],
+    "initial_windows": 72,
+    "objectives": {
+      "position_rmse_km": 100,
+      "speedup": 2,
+      "velocity_rmse_km_s": 0.001
+    },
+    "residual_incremental_benefit": false,
+    "rows": 216,
+    "schema_version": 1
+  },
+  "supplemental": {
+    "events": [
+      {
+        "cad_calendar_tdb": "2025-May-12 23:35",
+        "cad_jd_tdb": "2460808.482671254",
+        "cad_nominal_distance_au": "0.0168032690978976",
+        "cad_nominal_distance_km": 2513733.2778445906,
+        "cad_orbit_id": "51",
+        "end": "2025-05-19",
+        "start": "2025-05-05",
+        "target": "797455"
+      },
+      {
+        "cad_calendar_tdb": "2025-Apr-01 13:19",
+        "cad_jd_tdb": "2460767.054521775",
+        "cad_nominal_distance_au": "0.0169277220049423",
+        "cad_nominal_distance_km": 2532351.167740903,
+        "cad_orbit_id": "47",
+        "end": "2025-04-08",
+        "start": "2025-03-25",
+        "target": "811221"
+      },
+      {
+        "cad_calendar_tdb": "2025-Sep-11 17:31",
+        "cad_jd_tdb": "2460930.229915979",
+        "cad_nominal_distance_au": "0.0174683957199696",
+        "cad_nominal_distance_km": 2613234.8042524457,
+        "cad_orbit_id": "58",
+        "end": "2025-09-18",
+        "start": "2025-09-04",
+        "target": "876954"
+      },
+      {
+        "cad_calendar_tdb": "2025-Aug-30 13:23",
+        "cad_jd_tdb": "2460918.057878599",
+        "cad_nominal_distance_au": "0.0207789343544966",
+        "cad_nominal_distance_km": 3108484.33484777,
+        "cad_orbit_id": "72",
+        "end": "2025-09-06",
+        "start": "2025-08-23",
+        "target": "875163"
+      },
+      {
+        "cad_calendar_tdb": "2025-Jun-05 23:59",
+        "cad_jd_tdb": "2460832.498977460",
+        "cad_nominal_distance_au": "0.0233478379829748",
+        "cad_nominal_distance_km": 3492786.847701613,
+        "cad_orbit_id": "183",
+        "end": "2025-06-12",
+        "start": "2025-05-29",
+        "target": "424482"
+      },
+      {
+        "cad_calendar_tdb": "2025-Mar-05 10:58",
+        "cad_jd_tdb": "2460739.956737104",
+        "cad_nominal_distance_au": "0.0245499635748889",
+        "cad_nominal_distance_km": 3672622.2765659397,
+        "cad_orbit_id": "166",
+        "end": "2025-03-12",
+        "start": "2025-02-26",
+        "target": "535844"
+      }
+    ],
+    "models": {
+      "persistence": {
+        "against_horizons": {
+          "either_threshold_exceeded": 6,
+          "position_max_km": 45878442.03206114,
+          "position_median_km": 41716026.89080109,
+          "position_over_100_km": 6,
+          "position_p95_km": 45404326.612126,
+          "position_rmse_km": 41877642.887220405,
+          "rows": 6,
+          "velocity_max_km_s": 7.155950537855481,
+          "velocity_median_km_s": 7.045845860491525,
+          "velocity_over_0_001_km_s": 6,
+          "velocity_p95_km_s": 7.155537224710836,
+          "velocity_rmse_km_s": 7.026521281607666
+        },
+        "against_teacher": {
+          "either_threshold_exceeded": 6,
+          "position_max_km": 45878442.03985634,
+          "position_median_km": 41716026.42135256,
+          "position_over_100_km": 6,
+          "position_p95_km": 45404325.90710427,
+          "position_rmse_km": 41877642.45492885,
+          "rows": 6,
+          "velocity_max_km_s": 7.1559510511757916,
+          "velocity_median_km_s": 7.045850371340048,
+          "velocity_over_0_001_km_s": 6,
+          "velocity_p95_km_s": 7.155537788509077,
+          "velocity_rmse_km_s": 7.026522991582954
+        },
+        "daily_minimum": {
+          "distance_mae_km": 6539682.1777836615,
+          "distance_max_abs_km": 9650652.496985488,
+          "distance_median_abs_km": 6339012.415650585,
+          "distance_p95_abs_km": 9490138.551815111,
+          "mean_absolute_day_error": 6.833333333333333,
+          "mean_bias_km": 6539682.1777836615,
+          "mismatched_days": 6,
+          "reference_boundary_count": 0,
+          "rows": 6
+        },
+        "daily_minimum_interior": {
+          "distance_mae_km": 6539682.1777836615,
+          "distance_max_abs_km": 9650652.496985488,
+          "distance_median_abs_km": 6339012.415650585,
+          "distance_p95_abs_km": 9490138.551815111,
+          "mean_absolute_day_error": 6.833333333333333,
+          "mean_bias_km": 6539682.1777836615,
+          "mismatched_days": 6,
+          "reference_boundary_count": 0,
+          "rows": 6
+        },
+        "events": [
+          {
+            "absolute_day_error": 7,
+            "absolute_distance_error_km": 9008596.716303982,
+            "daily_reference_minus_cad_nominal_km": 110.93327225605026,
+            "distance_bias_km": 9008596.716303982,
+            "predicted_day": 1,
+            "predicted_min_km": 11522440.927420828,
+            "reference_boundary": false,
+            "reference_day": 8,
+            "reference_min_km": 2513844.2111168467,
+            "target": "797455"
+          },
+          {
+            "absolute_day_error": 7,
+            "absolute_distance_error_km": 5385488.580449525,
+            "daily_reference_minus_cad_nominal_km": 16143.589884441812,
+            "distance_bias_km": 5385488.580449525,
+            "predicted_day": 1,
+            "predicted_min_km": 7933983.33807487,
+            "reference_boundary": false,
+            "reference_day": 8,
+            "reference_min_km": 2548494.7576253447,
+            "target": "811221"
+          },
+          {
+            "absolute_day_error": 7,
+            "absolute_distance_error_km": 7292536.250851644,
+            "daily_reference_minus_cad_nominal_km": 17305.415456024464,
+            "distance_bias_km": 7292536.250851644,
+            "predicted_day": 1,
+            "predicted_min_km": 9923076.470560115,
+            "reference_boundary": false,
+            "reference_day": 8,
+            "reference_min_km": 2630540.21970847,
+            "target": "876954"
+          },
+          {
+            "absolute_day_error": 7,
+            "absolute_distance_error_km": 9650652.496985488,
+            "daily_reference_minus_cad_nominal_km": 69363.98065276537,
+            "distance_bias_km": 9650652.496985488,
+            "predicted_day": 1,
+            "predicted_min_km": 12828500.812486023,
+            "reference_boundary": false,
+            "reference_day": 8,
+            "reference_min_km": 3177848.3155005355,
+            "target": "875163"
+          },
+          {
+            "absolute_day_error": 7,
+            "absolute_distance_error_km": 3744714.533476997,
+            "daily_reference_minus_cad_nominal_km": 0.11290963087230921,
+            "distance_bias_km": 3744714.533476997,
+            "predicted_day": 1,
+            "predicted_min_km": 7237501.494088241,
+            "reference_boundary": false,
+            "reference_day": 8,
+            "reference_min_km": 3492786.9606112437,
+            "target": "424482"
+          },
+          {
+            "absolute_day_error": 6,
+            "absolute_distance_error_km": 4156104.48863434,
+            "daily_reference_minus_cad_nominal_km": 12965.361195955426,
+            "distance_bias_km": 4156104.48863434,
+            "predicted_day": 1,
+            "predicted_min_km": 7841692.126396235,
+            "reference_boundary": false,
+            "reference_day": 7,
+            "reference_min_km": 3685587.637761895,
+            "target": "535844"
+          }
+        ]
+      },
+      "linear": {
+        "against_horizons": {
+          "either_threshold_exceeded": 6,
+          "position_max_km": 4477333.272447676,
+          "position_median_km": 4261631.521978311,
+          "position_over_100_km": 6,
+          "position_p95_km": 4475838.109418116,
+          "position_rmse_km": 4265696.492545193,
+          "rows": 6,
+          "velocity_max_km_s": 7.155950537855481,
+          "velocity_median_km_s": 7.045845860491525,
+          "velocity_over_0_001_km_s": 6,
+          "velocity_p95_km_s": 7.155537224710836,
+          "velocity_rmse_km_s": 7.026521281607666
+        },
+        "against_teacher": {
+          "either_threshold_exceeded": 6,
+          "position_max_km": 4477333.514198158,
+          "position_median_km": 4261634.250658838,
+          "position_over_100_km": 6,
+          "position_p95_km": 4475838.297370988,
+          "position_rmse_km": 4265697.468446011,
+          "rows": 6,
+          "velocity_max_km_s": 7.1559510511757916,
+          "velocity_median_km_s": 7.045850371340048,
+          "velocity_over_0_001_km_s": 6,
+          "velocity_p95_km_s": 7.155537788509077,
+          "velocity_rmse_km_s": 7.026522991582954
+        },
+        "daily_minimum": {
+          "distance_mae_km": 357578.89511658537,
+          "distance_max_abs_km": 771930.9992869133,
+          "distance_median_abs_km": 372647.0829679109,
+          "distance_p95_abs_km": 717432.4217549349,
+          "mean_absolute_day_error": 1,
+          "mean_bias_km": 342220.40343828447,
+          "mismatched_days": 5,
+          "reference_boundary_count": 0,
+          "rows": 6
+        },
+        "daily_minimum_interior": {
+          "distance_mae_km": 357578.89511658537,
+          "distance_max_abs_km": 771930.9992869133,
+          "distance_median_abs_km": 372647.0829679109,
+          "distance_p95_abs_km": 717432.4217549349,
+          "mean_absolute_day_error": 1,
+          "mean_bias_km": 342220.40343828447,
+          "mismatched_days": 5,
+          "reference_boundary_count": 0,
+          "rows": 6
+        },
+        "events": [
+          {
+            "absolute_day_error": 1,
+            "absolute_distance_error_km": 261509.0836844393,
+            "daily_reference_minus_cad_nominal_km": 110.93327225605026,
+            "distance_bias_km": 261509.0836844393,
+            "predicted_day": 9,
+            "predicted_min_km": 2775353.294801286,
+            "reference_boundary": false,
+            "reference_day": 8,
+            "reference_min_km": 2513844.2111168467,
+            "target": "797455"
+          },
+          {
+            "absolute_day_error": 2,
+            "absolute_distance_error_km": 771930.9992869133,
+            "daily_reference_minus_cad_nominal_km": 16143.589884441812,
+            "distance_bias_km": 771930.9992869133,
+            "predicted_day": 6,
+            "predicted_min_km": 3320425.756912258,
+            "reference_boundary": false,
+            "reference_day": 8,
+            "reference_min_km": 2548494.7576253447,
+            "target": "811221"
+          },
+          {
+            "absolute_day_error": 1,
+            "absolute_distance_error_km": 46075.4750349028,
+            "daily_reference_minus_cad_nominal_km": 17305.415456024464,
+            "distance_bias_km": -46075.4750349028,
+            "predicted_day": 7,
+            "predicted_min_km": 2584464.7446735674,
+            "reference_boundary": false,
+            "reference_day": 8,
+            "reference_min_km": 2630540.21970847,
+            "target": "876954"
+          },
+          {
+            "absolute_day_error": 1,
+            "absolute_distance_error_km": 28236.041282874532,
+            "daily_reference_minus_cad_nominal_km": 69363.98065276537,
+            "distance_bias_km": 28236.041282874532,
+            "predicted_day": 7,
+            "predicted_min_km": 3206084.35678341,
+            "reference_boundary": false,
+            "reference_day": 8,
+            "reference_min_km": 3177848.3155005355,
+            "target": "875163"
+          },
+          {
+            "absolute_day_error": 1,
+            "absolute_distance_error_km": 553936.6891589998,
+            "daily_reference_minus_cad_nominal_km": 0.11290963087230921,
+            "distance_bias_km": 553936.6891589998,
+            "predicted_day": 7,
+            "predicted_min_km": 4046723.6497702436,
+            "reference_boundary": false,
+            "reference_day": 8,
+            "reference_min_km": 3492786.9606112437,
+            "target": "424482"
+          },
+          {
+            "absolute_day_error": 0,
+            "absolute_distance_error_km": 483785.0822513825,
+            "daily_reference_minus_cad_nominal_km": 12965.361195955426,
+            "distance_bias_km": 483785.0822513825,
+            "predicted_day": 7,
+            "predicted_min_km": 4169372.7200132776,
+            "reference_boundary": false,
+            "reference_day": 7,
+            "reference_min_km": 3685587.637761895,
+            "target": "535844"
+          }
+        ]
+      },
+      "coarse_sun": {
+        "against_horizons": {
+          "either_threshold_exceeded": 6,
+          "position_max_km": 22629.24884273871,
+          "position_median_km": 13344.21279316264,
+          "position_over_100_km": 6,
+          "position_p95_km": 20977.081894918643,
+          "position_rmse_km": 14829.879785116778,
+          "rows": 6,
+          "velocity_max_km_s": 0.03758800887185853,
+          "velocity_median_km_s": 0.022294039692517517,
+          "velocity_over_0_001_km_s": 6,
+          "velocity_p95_km_s": 0.03495459757868286,
+          "velocity_rmse_km_s": 0.02492465966774126
+        },
+        "against_teacher": {
+          "either_threshold_exceeded": 6,
+          "position_max_km": 22631.115533420474,
+          "position_median_km": 13345.172186407472,
+          "position_over_100_km": 6,
+          "position_p95_km": 20978.73176993871,
+          "position_rmse_km": 14830.82937754472,
+          "rows": 6,
+          "velocity_max_km_s": 0.037593650541113625,
+          "velocity_median_km_s": 0.02229627898845339,
+          "velocity_over_0_001_km_s": 6,
+          "velocity_p95_km_s": 0.03495922804100678,
+          "velocity_rmse_km_s": 0.02492708141656748
+        },
+        "daily_minimum": {
+          "distance_mae_km": 2407.841725789864,
+          "distance_max_abs_km": 4267.764676479623,
+          "distance_median_abs_km": 2057.2138235676102,
+          "distance_p95_abs_km": 4166.3462114611175,
+          "mean_absolute_day_error": 0,
+          "mean_bias_km": 2407.841725789864,
+          "mismatched_days": 0,
+          "reference_boundary_count": 0,
+          "rows": 6
+        },
+        "daily_minimum_interior": {
+          "distance_mae_km": 2407.841725789864,
+          "distance_max_abs_km": 4267.764676479623,
+          "distance_median_abs_km": 2057.2138235676102,
+          "distance_p95_abs_km": 4166.3462114611175,
+          "mean_absolute_day_error": 0,
+          "mean_bias_km": 2407.841725789864,
+          "mismatched_days": 0,
+          "reference_boundary_count": 0,
+          "rows": 6
+        },
+        "events": [
+          {
+            "absolute_day_error": 0,
+            "absolute_distance_error_km": 1267.2148490231484,
+            "daily_reference_minus_cad_nominal_km": 110.93327225605026,
+            "distance_bias_km": 1267.2148490231484,
+            "predicted_day": 8,
+            "predicted_min_km": 2515111.42596587,
+            "reference_boundary": false,
+            "reference_day": 8,
+            "reference_min_km": 2513844.2111168467,
+            "target": "797455"
+          },
+          {
+            "absolute_day_error": 0,
+            "absolute_distance_error_km": 4267.764676479623,
+            "daily_reference_minus_cad_nominal_km": 16143.589884441812,
+            "distance_bias_km": 4267.764676479623,
+            "predicted_day": 8,
+            "predicted_min_km": 2552762.5223018243,
+            "reference_boundary": false,
+            "reference_day": 8,
+            "reference_min_km": 2548494.7576253447,
+            "target": "811221"
+          },
+          {
+            "absolute_day_error": 0,
+            "absolute_distance_error_km": 1691.8769874731079,
+            "daily_reference_minus_cad_nominal_km": 17305.415456024464,
+            "distance_bias_km": 1691.8769874731079,
+            "predicted_day": 8,
+            "predicted_min_km": 2632232.0966959433,
+            "reference_boundary": false,
+            "reference_day": 8,
+            "reference_min_km": 2630540.21970847,
+            "target": "876954"
+          },
+          {
+            "absolute_day_error": 0,
+            "absolute_distance_error_km": 935.552365695592,
+            "daily_reference_minus_cad_nominal_km": 69363.98065276537,
+            "distance_bias_km": 935.552365695592,
+            "predicted_day": 8,
+            "predicted_min_km": 3178783.867866231,
+            "reference_boundary": false,
+            "reference_day": 8,
+            "reference_min_km": 3177848.3155005355,
+            "target": "875163"
+          },
+          {
+            "absolute_day_error": 0,
+            "absolute_distance_error_km": 3862.090816405602,
+            "daily_reference_minus_cad_nominal_km": 0.11290963087230921,
+            "distance_bias_km": 3862.090816405602,
+            "predicted_day": 8,
+            "predicted_min_km": 3496649.0514276493,
+            "reference_boundary": false,
+            "reference_day": 8,
+            "reference_min_km": 3492786.9606112437,
+            "target": "424482"
+          },
+          {
+            "absolute_day_error": 0,
+            "absolute_distance_error_km": 2422.5506596621126,
+            "daily_reference_minus_cad_nominal_km": 12965.361195955426,
+            "distance_bias_km": 2422.5506596621126,
+            "predicted_day": 7,
+            "predicted_min_km": 3688010.188421557,
+            "reference_boundary": false,
+            "reference_day": 7,
+            "reference_min_km": 3685587.637761895,
+            "target": "535844"
+          }
+        ]
+      },
+      "coarse_nbody": {
+        "against_horizons": {
+          "either_threshold_exceeded": 0,
+          "position_max_km": 5.665718471576674,
+          "position_median_km": 1.2049244174824403,
+          "position_over_100_km": 0,
+          "position_p95_km": 4.752744443800135,
+          "position_rmse_km": 2.616840537600421,
+          "rows": 6,
+          "velocity_max_km_s": 0.000010099833275071242,
+          "velocity_median_km_s": 0.000002679128827702357,
+          "velocity_over_0_001_km_s": 0,
+          "velocity_p95_km_s": 0.000008355902054536312,
+          "velocity_rmse_km_s": 0.000004711250365638892
+        },
+        "against_teacher": {
+          "either_threshold_exceeded": 0,
+          "position_max_km": 0.00020439465409472857,
+          "position_median_km": 0.00011529749777258836,
+          "position_over_100_km": 0,
+          "position_p95_km": 0.00019125853400939392,
+          "position_rmse_km": 0.00012732698908746585,
+          "rows": 6,
+          "velocity_max_km_s": 7.396747458614778e-11,
+          "velocity_median_km_s": 4.589502700234339e-11,
+          "velocity_over_0_001_km_s": 0,
+          "velocity_p95_km_s": 6.79060631921331e-11,
+          "velocity_rmse_km_s": 4.769906067739453e-11
+        },
+        "daily_minimum": {
+          "distance_mae_km": 0.1987808543102195,
+          "distance_max_abs_km": 0.6364332363009453,
+          "distance_median_abs_km": 0.13065561396069825,
+          "distance_p95_abs_km": 0.5365667262813076,
+          "mean_absolute_day_error": 0,
+          "mean_bias_km": -0.06583887067002554,
+          "mismatched_days": 0,
+          "reference_boundary_count": 0,
+          "rows": 6
+        },
+        "daily_minimum_interior": {
+          "distance_mae_km": 0.1987808543102195,
+          "distance_max_abs_km": 0.6364332363009453,
+          "distance_median_abs_km": 0.13065561396069825,
+          "distance_p95_abs_km": 0.5365667262813076,
+          "mean_absolute_day_error": 0,
+          "mean_bias_km": -0.06583887067002554,
+          "mismatched_days": 0,
+          "reference_boundary_count": 0,
+          "rows": 6
+        },
+        "events": [
+          {
+            "absolute_day_error": 0,
+            "absolute_distance_error_km": 0.2369671962223947,
+            "daily_reference_minus_cad_nominal_km": 110.93327225605026,
+            "distance_bias_km": 0.2369671962223947,
+            "predicted_day": 8,
+            "predicted_min_km": 2513844.448084043,
+            "reference_boundary": false,
+            "reference_day": 8,
+            "reference_min_km": 2513844.2111168467,
+            "target": "797455"
+          },
+          {
+            "absolute_day_error": 0,
+            "absolute_distance_error_km": 0.6364332363009453,
+            "daily_reference_minus_cad_nominal_km": 16143.589884441812,
+            "distance_bias_km": -0.6364332363009453,
+            "predicted_day": 8,
+            "predicted_min_km": 2548494.1211921084,
+            "reference_boundary": false,
+            "reference_day": 8,
+            "reference_min_km": 2548494.7576253447,
+            "target": "811221"
+          },
+          {
+            "absolute_day_error": 0,
+            "absolute_distance_error_km": 0.12791885389015079,
+            "daily_reference_minus_cad_nominal_km": 17305.415456024464,
+            "distance_bias_km": 0.12791885389015079,
+            "predicted_day": 8,
+            "predicted_min_km": 2630540.347627324,
+            "reference_boundary": false,
+            "reference_day": 8,
+            "reference_min_km": 2630540.21970847,
+            "target": "876954"
+          },
+          {
+            "absolute_day_error": 0,
+            "absolute_distance_error_km": 0.02403356460854411,
+            "daily_reference_minus_cad_nominal_km": 69363.98065276537,
+            "distance_bias_km": -0.02403356460854411,
+            "predicted_day": 8,
+            "predicted_min_km": 3177848.291466971,
+            "reference_boundary": false,
+            "reference_day": 8,
+            "reference_min_km": 3177848.3155005355,
+            "target": "875163"
+          },
+          {
+            "absolute_day_error": 0,
+            "absolute_distance_error_km": 0.1333923740312457,
+            "daily_reference_minus_cad_nominal_km": 0.11290963087230921,
+            "distance_bias_km": -0.1333923740312457,
+            "predicted_day": 8,
+            "predicted_min_km": 3492786.8272188697,
+            "reference_boundary": false,
+            "reference_day": 8,
+            "reference_min_km": 3492786.9606112437,
+            "target": "424482"
+          },
+          {
+            "absolute_day_error": 0,
+            "absolute_distance_error_km": 0.03393990080803633,
+            "daily_reference_minus_cad_nominal_km": 12965.361195955426,
+            "distance_bias_km": 0.03393990080803633,
+            "predicted_day": 7,
+            "predicted_min_km": 3685587.671701796,
+            "reference_boundary": false,
+            "reference_day": 7,
+            "reference_min_km": 3685587.637761895,
+            "target": "535844"
+          }
+        ]
+      },
+      "direct": {
+        "against_horizons": {
+          "either_threshold_exceeded": 6,
+          "position_max_km": 66323386.87948036,
+          "position_median_km": 50877187.552323885,
+          "position_over_100_km": 6,
+          "position_p95_km": 65039409.21602691,
+          "position_rmse_km": 49947858.08337086,
+          "rows": 6,
+          "velocity_max_km_s": 8.562040190387867,
+          "velocity_median_km_s": 7.018279994139916,
+          "velocity_over_0_001_km_s": 6,
+          "velocity_p95_km_s": 8.220282566096387,
+          "velocity_rmse_km_s": 7.182626659862895
+        },
+        "against_teacher": {
+          "either_threshold_exceeded": 6,
+          "position_max_km": 66323386.878641926,
+          "position_median_km": 50877188.27985065,
+          "position_over_100_km": 6,
+          "position_p95_km": 65039409.02195731,
+          "position_rmse_km": 49947858.067750715,
+          "rows": 6,
+          "velocity_max_km_s": 8.562040241401904,
+          "velocity_median_km_s": 7.0182838023933,
+          "velocity_over_0_001_km_s": 6,
+          "velocity_p95_km_s": 8.220282677296574,
+          "velocity_rmse_km_s": 7.182627948705638
+        },
+        "daily_minimum": {
+          "distance_mae_km": 20225040.585274056,
+          "distance_max_abs_km": 30045882.100849852,
+          "distance_median_abs_km": 24399258.057538174,
+          "distance_p95_abs_km": 29580532.21158251,
+          "mean_absolute_day_error": 5.333333333333333,
+          "mean_bias_km": 20225040.585274056,
+          "mismatched_days": 6,
+          "reference_boundary_count": 0,
+          "rows": 6
+        },
+        "daily_minimum_interior": {
+          "distance_mae_km": 20225040.585274056,
+          "distance_max_abs_km": 30045882.100849852,
+          "distance_median_abs_km": 24399258.057538174,
+          "distance_p95_abs_km": 29580532.21158251,
+          "mean_absolute_day_error": 5.333333333333333,
+          "mean_bias_km": 20225040.585274056,
+          "mismatched_days": 6,
+          "reference_boundary_count": 0,
+          "rows": 6
+        },
+        "events": [
+          {
+            "absolute_day_error": 5,
+            "absolute_distance_error_km": 30045882.100849852,
+            "daily_reference_minus_cad_nominal_km": 110.93327225605026,
+            "distance_bias_km": 30045882.100849852,
+            "predicted_day": 3,
+            "predicted_min_km": 32559726.3119667,
+            "reference_boundary": false,
+            "reference_day": 8,
+            "reference_min_km": 2513844.2111168467,
+            "target": "797455"
+          },
+          {
+            "absolute_day_error": 5,
+            "absolute_distance_error_km": 8164367.0794932265,
+            "daily_reference_minus_cad_nominal_km": 16143.589884441812,
+            "distance_bias_km": 8164367.0794932265,
+            "predicted_day": 3,
+            "predicted_min_km": 10712861.837118572,
+            "reference_boundary": false,
+            "reference_day": 8,
+            "reference_min_km": 2548494.7576253447,
+            "target": "811221"
+          },
+          {
+            "absolute_day_error": 7,
+            "absolute_distance_error_km": 26675471.263780087,
+            "daily_reference_minus_cad_nominal_km": 17305.415456024464,
+            "distance_bias_km": 26675471.263780087,
+            "predicted_day": 1,
+            "predicted_min_km": 29306011.483488556,
+            "reference_boundary": false,
+            "reference_day": 8,
+            "reference_min_km": 2630540.21970847,
+            "target": "876954"
+          },
+          {
+            "absolute_day_error": 7,
+            "absolute_distance_error_km": 28184482.54378049,
+            "daily_reference_minus_cad_nominal_km": 69363.98065276537,
+            "distance_bias_km": 28184482.54378049,
+            "predicted_day": 1,
+            "predicted_min_km": 31362330.859281026,
+            "reference_boundary": false,
+            "reference_day": 8,
+            "reference_min_km": 3177848.3155005355,
+            "target": "875163"
+          },
+          {
+            "absolute_day_error": 7,
+            "absolute_distance_error_km": 22123044.851296257,
+            "daily_reference_minus_cad_nominal_km": 0.11290963087230921,
+            "distance_bias_km": 22123044.851296257,
+            "predicted_day": 1,
+            "predicted_min_km": 25615831.8119075,
+            "reference_boundary": false,
+            "reference_day": 8,
+            "reference_min_km": 3492786.9606112437,
+            "target": "424482"
+          },
+          {
+            "absolute_day_error": 1,
+            "absolute_distance_error_km": 6156995.6724444125,
+            "daily_reference_minus_cad_nominal_km": 12965.361195955426,
+            "distance_bias_km": 6156995.6724444125,
+            "predicted_day": 6,
+            "predicted_min_km": 9842583.310206307,
+            "reference_boundary": false,
+            "reference_day": 7,
+            "reference_min_km": 3685587.637761895,
+            "target": "535844"
+          }
+        ]
+      },
+      "residual": {
+        "against_horizons": {
+          "either_threshold_exceeded": 6,
+          "position_max_km": 22638.283128988518,
+          "position_median_km": 13347.754774835834,
+          "position_over_100_km": 6,
+          "position_p95_km": 20991.88210866636,
+          "position_rmse_km": 14842.496576599116,
+          "rows": 6,
+          "velocity_max_km_s": 0.037623531911834485,
+          "velocity_median_km_s": 0.022327598518828082,
+          "velocity_over_0_001_km_s": 6,
+          "velocity_p95_km_s": 0.03499207673257244,
+          "velocity_rmse_km_s": 0.024952467072542332
+        },
+        "against_teacher": {
+          "either_threshold_exceeded": 6,
+          "position_max_km": 22640.157380191766,
+          "position_median_km": 13348.713762540056,
+          "position_over_100_km": 6,
+          "position_p95_km": 20993.53799763758,
+          "position_rmse_km": 14843.447853816131,
+          "rows": 6,
+          "velocity_max_km_s": 0.03762917291993249,
+          "velocity_median_km_s": 0.022329836669090684,
+          "velocity_over_0_001_km_s": 6,
+          "velocity_p95_km_s": 0.034996707520744526,
+          "velocity_rmse_km_s": 0.02495488871354456
+        },
+        "daily_minimum": {
+          "distance_mae_km": 2414.8158675573454,
+          "distance_max_abs_km": 4287.706279392354,
+          "distance_median_abs_km": 2056.2601851192303,
+          "distance_p95_abs_km": 4186.6318915570155,
+          "mean_absolute_day_error": 0,
+          "mean_bias_km": 2414.8158675573454,
+          "mismatched_days": 0,
+          "reference_boundary_count": 0,
+          "rows": 6
+        },
+        "daily_minimum_interior": {
+          "distance_mae_km": 2414.8158675573454,
+          "distance_max_abs_km": 4287.706279392354,
+          "distance_median_abs_km": 2056.2601851192303,
+          "distance_p95_abs_km": 4186.6318915570155,
+          "mean_absolute_day_error": 0,
+          "mean_bias_km": 2414.8158675573454,
+          "mismatched_days": 0,
+          "reference_boundary_count": 0,
+          "rows": 6
+        },
+        "events": [
+          {
+            "absolute_day_error": 0,
+            "absolute_distance_error_km": 1279.0233842944726,
+            "daily_reference_minus_cad_nominal_km": 110.93327225605026,
+            "distance_bias_km": 1279.0233842944726,
+            "predicted_day": 8,
+            "predicted_min_km": 2515123.234501141,
+            "reference_boundary": false,
+            "reference_day": 8,
+            "reference_min_km": 2513844.2111168467,
+            "target": "797455"
+          },
+          {
+            "absolute_day_error": 0,
+            "absolute_distance_error_km": 4287.706279392354,
+            "daily_reference_minus_cad_nominal_km": 16143.589884441812,
+            "distance_bias_km": 4287.706279392354,
+            "predicted_day": 8,
+            "predicted_min_km": 2552782.463904737,
+            "reference_boundary": false,
+            "reference_day": 8,
+            "reference_min_km": 2548494.7576253447,
+            "target": "811221"
+          },
+          {
+            "absolute_day_error": 0,
+            "absolute_distance_error_km": 1686.4063839893788,
+            "daily_reference_minus_cad_nominal_km": 17305.415456024464,
+            "distance_bias_km": 1686.4063839893788,
+            "predicted_day": 8,
+            "predicted_min_km": 2632226.6260924595,
+            "reference_boundary": false,
+            "reference_day": 8,
+            "reference_min_km": 2630540.21970847,
+            "target": "876954"
+          },
+          {
+            "absolute_day_error": 0,
+            "absolute_distance_error_km": 926.2364433677867,
+            "daily_reference_minus_cad_nominal_km": 69363.98065276537,
+            "distance_bias_km": 926.2364433677867,
+            "predicted_day": 8,
+            "predicted_min_km": 3178774.5519439033,
+            "reference_boundary": false,
+            "reference_day": 8,
+            "reference_min_km": 3177848.3155005355,
+            "target": "875163"
+          },
+          {
+            "absolute_day_error": 0,
+            "absolute_distance_error_km": 3883.4087280509993,
+            "daily_reference_minus_cad_nominal_km": 0.11290963087230921,
+            "distance_bias_km": 3883.4087280509993,
+            "predicted_day": 8,
+            "predicted_min_km": 3496670.3693392947,
+            "reference_boundary": false,
+            "reference_day": 8,
+            "reference_min_km": 3492786.9606112437,
+            "target": "424482"
+          },
+          {
+            "absolute_day_error": 0,
+            "absolute_distance_error_km": 2426.113986249082,
+            "daily_reference_minus_cad_nominal_km": 12965.361195955426,
+            "distance_bias_km": 2426.113986249082,
+            "predicted_day": 7,
+            "predicted_min_km": 3688013.751748144,
+            "reference_boundary": false,
+            "reference_day": 7,
+            "reference_min_km": 3685587.637761895,
+            "target": "535844"
+          }
+        ]
+      },
+      "teacher": {
+        "against_horizons": {
+          "either_threshold_exceeded": 0,
+          "position_max_km": 5.665649901664382,
+          "position_median_km": 1.2049023810065491,
+          "position_over_100_km": 0,
+          "position_p95_km": 4.752718375207433,
+          "position_rmse_km": 2.6168264418663516,
+          "rows": 6,
+          "velocity_max_km_s": 0.000010099826075672128,
+          "velocity_median_km_s": 0.0000026791385991085543,
+          "velocity_over_0_001_km_s": 0,
+          "velocity_p95_km_s": 0.00000835589953761416,
+          "velocity_rmse_km_s": 0.000004711252474800171
+        },
+        "against_teacher": {
+          "either_threshold_exceeded": 0,
+          "position_max_km": 0,
+          "position_median_km": 0,
+          "position_over_100_km": 0,
+          "position_p95_km": 0,
+          "position_rmse_km": 0,
+          "rows": 6,
+          "velocity_max_km_s": 0,
+          "velocity_median_km_s": 0,
+          "velocity_over_0_001_km_s": 0,
+          "velocity_p95_km_s": 0,
+          "velocity_rmse_km_s": 0
+        },
+        "daily_minimum": {
+          "distance_mae_km": 0.19906519702635705,
+          "distance_max_abs_km": 0.6361164483241737,
+          "distance_median_abs_km": 0.13109769066795707,
+          "distance_p95_abs_km": 0.5367682852083817,
+          "mean_absolute_day_error": 0,
+          "mean_bias_km": -0.06519584427587688,
+          "mismatched_days": 0,
+          "reference_boundary_count": 0,
+          "rows": 6
+        },
+        "daily_minimum_interior": {
+          "distance_mae_km": 0.19906519702635705,
+          "distance_max_abs_km": 0.6361164483241737,
+          "distance_median_abs_km": 0.13109769066795707,
+          "distance_p95_abs_km": 0.5367682852083817,
+          "mean_absolute_day_error": 0,
+          "mean_bias_km": -0.06519584427587688,
+          "mismatched_days": 0,
+          "reference_boundary_count": 0,
+          "rows": 6
+        },
+        "events": [
+          {
+            "absolute_day_error": 0,
+            "absolute_distance_error_km": 0.23872379586100578,
+            "daily_reference_minus_cad_nominal_km": 110.93327225605026,
+            "distance_bias_km": 0.23872379586100578,
+            "predicted_day": 8,
+            "predicted_min_km": 2513844.4498406425,
+            "reference_boundary": false,
+            "reference_day": 8,
+            "reference_min_km": 2513844.2111168467,
+            "target": "797455"
+          },
+          {
+            "absolute_day_error": 0,
+            "absolute_distance_error_km": 0.6361164483241737,
+            "daily_reference_minus_cad_nominal_km": 16143.589884441812,
+            "distance_bias_km": -0.6361164483241737,
+            "predicted_day": 8,
+            "predicted_min_km": 2548494.1215088964,
+            "reference_boundary": false,
+            "reference_day": 8,
+            "reference_min_km": 2548494.7576253447,
+            "target": "811221"
+          },
+          {
+            "absolute_day_error": 0,
+            "absolute_distance_error_km": 0.12885629897937179,
+            "daily_reference_minus_cad_nominal_km": 17305.415456024464,
+            "distance_bias_km": 0.12885629897937179,
+            "predicted_day": 8,
+            "predicted_min_km": 2630540.348564769,
+            "reference_boundary": false,
+            "reference_day": 8,
+            "reference_min_km": 2630540.21970847,
+            "target": "876954"
+          },
+          {
+            "absolute_day_error": 0,
+            "absolute_distance_error_km": 0.023327593225985765,
+            "daily_reference_minus_cad_nominal_km": 69363.98065276537,
+            "distance_bias_km": -0.023327593225985765,
+            "predicted_day": 8,
+            "predicted_min_km": 3177848.2921729423,
+            "reference_boundary": false,
+            "reference_day": 8,
+            "reference_min_km": 3177848.3155005355,
+            "target": "875163"
+          },
+          {
+            "absolute_day_error": 0,
+            "absolute_distance_error_km": 0.13333908235654235,
+            "daily_reference_minus_cad_nominal_km": 0.11290963087230921,
+            "distance_bias_km": -0.13333908235654235,
+            "predicted_day": 8,
+            "predicted_min_km": 3492786.8272721614,
+            "reference_boundary": false,
+            "reference_day": 8,
+            "reference_min_km": 3492786.9606112437,
+            "target": "424482"
+          },
+          {
+            "absolute_day_error": 0,
+            "absolute_distance_error_km": 0.034027963411062956,
+            "daily_reference_minus_cad_nominal_km": 12965.361195955426,
+            "distance_bias_km": 0.034027963411062956,
+            "predicted_day": 7,
+            "predicted_min_km": 3685587.6717898585,
+            "reference_boundary": false,
+            "reference_day": 7,
+            "reference_min_km": 3685587.637761895,
+            "target": "535844"
+          }
+        ]
+      }
+    },
+    "cad_raw_sha256": "e7550153adbdfd0706d240066080d8c789fc756e23c7b88532796b9d469e9b7d",
+    "cad_selection_sha256": "87d09742c7794c52931769f2fd47b05c5f0ae5c9ca16f3e3852b2aed01579931",
+    "checkpoint_sha256": {
+      "direct": "1474bdcc20dc51ec295a224216c0d2aa53c26aa3c9a30a1da645a4087994175a",
+      "residual": "fdf5c5ad36cd3ad45c9e9941258e6929947a1c7871f0a912afca4d9588ed1ff1"
+    },
+    "dataset_manifest_sha256": "cab42738b693de5fcb1ae603a6fd6b6dd9ee433a094c31f551ec25132248a0d4",
+    "schema_version": 1
+  }
+}
