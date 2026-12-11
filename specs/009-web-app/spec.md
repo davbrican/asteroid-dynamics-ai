@@ -1,6 +1,6 @@
 # SPEC-009: Interactive asteroid prediction web application
 
-Issue #undefined. Deliver the local-first user interface on top of SPEC-008, without replacing the validated orbital engine.
+Issue #18. Deliver the local-first user interface on top of SPEC-008, without replacing the validated orbital engine.
 
 ## Acceptance criteria
 - Serve a responsive web app at / from the same FastAPI process; static assets served locally, no CDN, external runtime or API key. Existing API and OpenAPI remain accessible.

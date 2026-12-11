@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Asteroid Dynamics AI · Orbital laboratory</title>
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+<header class="topbar"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true">◎</span><span>ASTEROID<span class="brand-accent"> DYNAMICS</span><small>ORBITAL LABORATORY</small></span></a><nav aria-label="Resources"><span class="local">LOCAL WORKSPACE</span><a href="/docs">API docs ↗</a></nav></header>
+<main>
+<section class="intro"><div><p class="eyebrow">01 / PREDICTION WORKSPACE</p><h1>Explore asteroid trajectories.</h1><p>Simulate the motion of a known asteroid using a Newtonian N-body model and initial states from JPL Horizons.</p></div><div class="tag">EXPERIMENTAL · v0.9</div></section>
+<div class="workspace">
+<aside class="panel controls">
+<h2>Configure simulation</h2><p class="muted">Known numbered asteroids</p>
+<form id="prediction-form">
+<label for="asteroid">Asteroid name or number</label>
+<input id="asteroid" list="catalog" autocomplete="off" required maxlength="80" value="433" aria-describedby="catalog-note">
+<datalist id="catalog"></datalist>
+<small id="catalog-note">Search the curated list or enter any numbered asteroid.</small>
+<label for="epoch">Initial date <span class="unit">TDB</span></label>
+<input id="epoch" type="date" min="1900-01-01" max="2099-12-30" value="2025-01-01" required>
+<label for="horizon">Prediction horizon <span id="horizon-label" class="unit">14 days</span></label>
+<input id="horizon" type="range" min="1" max="30" value="14">
+<div class="range-ends"><span>1 day</span><span>30 days</span></div>
+<label for="resolution">Integrator resolution</label>
+<select id="resolution"><option value="4">Standard · 4 steps/day</option><option value="96">Fine · 96 steps/day</option></select>
+<button class="primary" type="submit" id="run">Run prediction <span aria-hidden="true">↗</span></button>
+</form>
+<p id="status" role="status" aria-live="polite">Ready. Run a prediction to load real orbital states.</p>
+<div id="error" role="alert" hidden></div>
+<div class="divider"></div>
+<h3>Reference frame</h3><dl class="facts"><dt>Origin</dt><dd>Sun</dd><dt>Axes</dt><dd>ICRF</dd><dt>Time scale</dt><dd>TDB</dd><dt>Model</dt><dd>Newtonian RK4</dd></dl>
+<p class="notice">No impact-risk estimates. The model is experimental and excludes orbital uncertainty.</p>
+</aside>
+<section class="panel viewer" aria-labelledby="viewer-title">
+<div class="panel-head"><div><p class="eyebrow">01 / ORBITAL VIEW</p><h2 id="viewer-title">Heliocentric trajectories</h2></div><label class="inline"><input type="checkbox" id="outer"> Outer planets</label></div>
+<div class="canvas-wrap">
+<canvas id="orbit" tabindex="0" aria-label="Interactive 3D orthographic projection. Arrow keys rotate, plus and minus zoom, Home resets." aria-describedby="orbit-note"></canvas>
+<div class="canvas-overlay"><span>ICRF · AU</span><span id="view-scale">—</span></div>
+<div class="zoom-buttons"><button id="zoom-in" type="button" aria-label="Zoom in">+</button><button id="zoom-out" type="button" aria-label="Zoom out">−</button><button id="reset-view" type="button" aria-label="Reset view">⌂</button></div>
+<div id="empty-view" class="empty"><span class="empty-orbit" aria-hidden="true">◎</span><strong>Awaiting orbital data</strong><span>Run a prediction to explore its sampled path.</span></div>
+</div>
+<div id="legend" class="legend"></div>
+<div class="timeline"><button id="play" type="button" disabled aria-label="Play daily samples">Play</button><label for="day" class="sr-only">Selected day</label><input id="day" type="range" min="0" max="0" value="0" disabled><output id="day-label" for="day">Day —</output></div>
+<p id="orbit-note" class="muted small">Drag to rotate, scroll to zoom. Equal axis scale; markers enlarged. Lines connect daily samples, not full orbits. Outer planet arcs are hidden by default.</p>
+</section>
+</div>
+<section class="metrics" aria-label="Prediction summary">
+<div class="panel metric"><p class="eyebrow">SAMPLED MINIMUM</p><strong id="min-distance">—</strong><span>km · Earth–Moon barycenter</span></div>
+<div class="panel metric"><p class="eyebrow">MINIMUM DATE · TDB</p><strong id="min-date">—</strong><span id="boundary">Daily samples only</span></div>
+<div class="panel metric"><p class="eyebrow">SELECTED SPEED</p><strong id="speed">—</strong><span>km/s · heliocentric</span></div>
+<div class="panel metric"><p class="eyebrow">SAMPLE COUNT</p><strong id="sample-count">—</strong><span id="method-label">Awaiting prediction</span></div>
+</section>
+<div class="analysis-grid">
+<section class="panel chart-panel"><div class="panel-head"><div><p class="eyebrow">02 / DISTANCE ANALYSIS</p><h2>Distance to Earth–Moon barycenter</h2></div><span class="unit">km</span></div><svg id="distance-chart" viewBox="0 0 640 230" role="img" aria-label="Daily sampled distance chart. No data loaded."></svg><p id="chart-summary" class="muted small">No samples yet.</p></section>
+<section class="panel inspector"><p class="eyebrow">03 / STATE INSPECTOR</p><h2 id="sample-title">Selected sample</h2><dl class="facts"><dt>Epoch · TDB</dt><dd id="sample-date">—</dd><dt>Julian date</dt><dd id="sample-jd">—</dd><dt>Distance · km</dt><dd id="sample-distance">—</dd></dl><table><thead><tr><th>Axis</th><th>Position · km</th><th>Velocity · km/s</th></tr></thead><tbody id="vectors"><tr><td>X</td><td>—</td><td>—</td></tr><tr><td>Y</td><td>—</td><td>—</td></tr><tr><td>Z</td><td>—</td><td>—</td></tr></tbody></table></section>
+</div>
+<section class="panel sources"><div class="panel-head"><div><p class="eyebrow">04 / REPRODUCIBILITY</p><h2>Data sources and exports</h2></div><div class="actions"><button id="export-json" disabled>JSON ↓</button><button id="export-csv" disabled>CSV ↓</button></div></div><details><summary>Model, source provenance and limitations</summary><ul id="warnings"><li>Run a prediction to inspect source details.</li></ul><pre id="provenance"></pre></details><p class="muted small">Daily sampled minima are not continuous closest-approach estimates. This software does not calculate impact probabilities or detect unknown asteroids yet.</p></section>
+</main><footer>Asteroid Dynamics AI · Independent experimental software · Not affiliated with NASA or ESA.</footer>
+</body></html>
