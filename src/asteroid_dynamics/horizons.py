@@ -85,12 +85,16 @@ def parse_response(payload, target, start, end, kind="asteroid"):
 
     target_name = header_value("Target body name").split("{", 1)[0].strip()
     if kind == "planetary_barycenter":
-        matches_target = re.search(r"\(" + re.escape(target) + r"\)$", target_name)
+        # Horizons treats Mercury and Venus centers as their barycenters.
+        # https://ssd.jpl.nasa.gov/horizons/manual.html
+        aliases = {"1": ("1", "199"), "2": ("2", "299")}.get(target, (target,))
+        matches_target = any(re.search(r"\(" + re.escape(alias) + r"\)$", target_name)
+                             for alias in aliases)
     else:
         matches_target = (re.match(r"^" + re.escape(target) + r"(?:\s|$)", target_name)
                           or re.search(r"\(" + re.escape(target) + r"\)$", target_name))
     if not matches_target:
-        raise ValueError("Target number mismatch.")
+        raise ValueError(f"Target number mismatch: requested {target}, got {target_name!r}.")
     if not re.match(r"^Sun \(10\)(?:\s|$)", header_value("Center body name")):
         raise ValueError("Expected Sun center.")
     if header_value("Center-site name") != "BODY CENTER":

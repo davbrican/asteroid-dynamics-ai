@@ -37,6 +37,12 @@ class PlanetaryTests(unittest.TestCase):
         payload = fixture()
         payload["result"] = payload["result"].replace("433 Test (A1234 AB)", "Earth-Moon Barycenter (3)")
         self.assertEqual(len(parse_response(payload, "3", start, end, "planetary_barycenter")), 2)
+        for target, label in (("1", "Mercury (199)"), ("2", "Venus (299)")):
+            alias = fixture()
+            alias["result"] = alias["result"].replace("433 Test (A1234 AB)", label)
+            self.assertEqual(len(parse_response(alias, target, start, end, "planetary_barycenter")), 2)
+            with self.assertRaises(ValueError):
+                parse_response(alias, "3", start, end, "planetary_barycenter")
         with self.assertRaises(ValueError):
             parse_response(payload, "4", start, end, "planetary_barycenter")
         with self.assertRaises(ValueError):
