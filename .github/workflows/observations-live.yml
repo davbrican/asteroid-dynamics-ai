@@ -1,0 +1,51 @@
+name: Observation ingestion validation
+on:
+  workflow_dispatch:
+  push:
+    branches: [feature/010-image-ingestion]
+    paths:
+      - "src/asteroid_dynamics/observations.py"
+      - "src/asteroid_dynamics/observation_api.py"
+      - "src/asteroid_dynamics/web/observations*"
+      - "tests/observation*"
+      - ".github/workflows/observations-live.yml"
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      PYTHONPATH: src
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements-api.txt playwright==1.51.0
+      - run: python -m playwright install --with-deps chromium
+      - run: python tests/observation_browser.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: observations-browser
+          path: data/observations-browser/
+          retention-days: 30
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      PYTHONPATH: src
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements-api.txt
+      - run: python tests/observation_live.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: real-archive-observation
+          path: data/observations-live/
+          retention-days: 30
