@@ -18,3 +18,6 @@ Issue #20. Build the observation-set input layer for the moving-object detector 
 
 ## Non-goals
 Blind plate solving, raw master-frame construction, photometric calibration, stacking, reprojection, motion detection, candidate attribution, observatory automation, orbit determination, public upload service. Unknown timing/WCS must be rejected, not inferred.
+
+## Acceptance status
+Implemented and validated on synthetic fixtures, Chromium and a real public HST calibrated exposure. See [validation.md](validation.md). Public archive search is deferred; the live validation acquires a fixed known archive product.

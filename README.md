@@ -18,7 +18,8 @@ NASA NeoWs is the initial data source, not a discovery image archive. Use JPL Ho
 - [x] Report position and velocity error, close-approach error and runtime, including failure cases (SPEC-007; frozen held-out and supplemental encounter evaluations).
 - [x] SPEC-008: Deliver the versioned orbital prediction API (local MVP; live HTTP smoke passed).
 - [x] SPEC-009: Interactive web app and 3D trajectory visualization (local MVP; browser validation passed).
-- [ ] SPEC-010–014: Image ingestion, candidate detection, orbit determination, integrated workflows and uncertainty.
+- [x] SPEC-010: FITS observation ingestion and calibration (local MVP; real archive and browser validated).
+- [ ] SPEC-011–014: Candidate detection, orbit determination, integrated workflows and uncertainty.
 - Deferred research publication: original issue #8 remains open; no publication is required for the product.
 
 See the [product roadmap](docs/roadmap.md).
@@ -120,3 +121,7 @@ See [API validation](specs/008-prediction-api/validation.md) for the actual smok
 ## Interactive web workspace (SPEC-009)
 
 Start the same local API command above and open http://127.0.0.1:8000. Search the curated known-asteroid catalog or enter any canonical numbered asteroid, choose a TDB date, 1–30 days and RK4 resolution, and run a real prediction. Rotate/zoom the equal-scale 3D projection, inspect daily state vectors and Earth–Moon barycenter distances, and export JSON or CSV. The UI is served locally, with no external frontend dependencies. See [browser validation](specs/009-web-app/validation.md), including real Eros smoke evidence, screenshots and limitations. The app does not discover unknown asteroids yet; image ingestion begins in SPEC-010.
+
+## Observation workspace (SPEC-010)
+
+Install the updated requirements-api.txt and start the same local server. Open http://127.0.0.1:8000/observations. Upload compatible uncompressed FITS science frames with valid UTC exposure metadata and equatorial WCS; declare calibrated inputs or supply bias, bias-subtracted dark rate and normalized flat masters. Original and calibrated FITS, manifests and PNG previews are saved in the bounded local store. See [validation and CLI instructions](specs/010-image-ingestion/validation.md). Real public MAST/Hubble ingestion and Chromium upload/reopen tests passed. No moving-object detection yet; SPEC-011 will consume these observation sets.
