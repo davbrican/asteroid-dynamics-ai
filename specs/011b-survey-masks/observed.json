@@ -1,0 +1,61 @@
+{
+  "implementation_commit": "79243d58bb370d25d437b73b1a7a8a48b4453bbb",
+  "workflow_runs": {
+    "offline": 49527255121,
+    "survey": 49527255019,
+    "prediction_browser": 49527267078
+  },
+  "survey": {
+    "frames": 4,
+    "width": 2423,
+    "height": 2434,
+    "invalid_counts": [
+      1949,
+      2344,
+      2294,
+      2197
+    ],
+    "ingest_seconds": 2.718708042000003,
+    "mid_utc": [
+      "2013-03-06T09:56:37.439055",
+      "2013-03-06T10:17:39.765866",
+      "2013-03-06T10:38:43.133268",
+      "2013-03-06T10:59:46.990191"
+    ],
+    "source_checksums": [
+      "f3b9d6373a811b67c6615ba9183cce8629dfbdebbd1cf523305a33edf0a582f1",
+      "bc1fa72e844d2da3ee0596b95efa2f68bb26cf2ad041f9d99408cddbde28b8f3",
+      "0a759d5fe2331e749abc94523310adb65575ff23ad9e9b3720ac8ef8daddf5a4",
+      "c5c2ee045a1c778e29d8893b2984f083ef69272872b6cb583a5746e645798618"
+    ],
+    "storage_bytes": 261984608,
+    "identity_validated": false,
+    "outcome": "detector_limit",
+    "blocker": "Source cap exceeded; use a less crowded field or higher threshold",
+    "detect_seconds": 1.4583911880000073,
+    "peak_rss_mib": 499.6171875
+  },
+  "regression": {
+    "synthetic_tp": 8,
+    "synthetic_fp": 0,
+    "synthetic_fn": 0,
+    "centroid_rms_arcsec": 0.24101999356430556,
+    "frozen_tolerance_arcsec": 1e-8,
+    "legacy_archive_tp": 1,
+    "mask_aware_archive_tp": 0,
+    "mask_aware_archive_fp": 0,
+    "mask_aware_archive_fn": 1,
+    "mask_overlap": [
+      4,
+      7,
+      4,
+      5
+    ]
+  },
+  "browser": {
+    "mask_pixel_preview": true,
+    "errors": []
+  },
+  "next_issue": 27,
+  "parent_issue": 24
+}
