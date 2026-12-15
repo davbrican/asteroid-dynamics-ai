@@ -21,7 +21,7 @@ NASA NeoWs is the initial data source, not a discovery image archive. Use JPL Ho
 - [x] SPEC-010: FITS observation ingestion and calibration (local MVP; real archive and browser validated).
 - [x] SPEC-011: Moving-source candidate detector and review (bounded local MVP; synthetic and archive-background injection validated).
 - [x] SPEC-011B.1: Survey-sized FITS and invalid-pixel masks (four real PS1 frames ingested and verified; issue #25).
-- [ ] SPEC-011B.2: Crowded survey-field association (source cap blocker; issue #27).
+- [x] SPEC-011B.2: Crowded survey-field association (full real PS1 report with six unverified candidates; issue #27).
 - [ ] SPEC-011B.3: Independent known-asteroid recovery (parent issue #24; required before orbit determination).
 - [ ] SPEC-012–014: Orbit determination, integrated workflows and uncertainty.
 - Deferred research publication: original issue #8 remains open; no publication is required for the product.
@@ -137,3 +137,7 @@ Install the updated requirements-api.txt, start the local server and open http:/
 ## Survey masks (SPEC-011B.1)
 
 The local observation workspace now accepts bounded survey frames (up to 3072px per side and 6,000,000 pixels) and preserves invalid science pixels as NaN plus a uint8 MASK extension. Pink preview pixels are invalid, not measured flux. Four real PS1 practice images now ingest and verify correctly. The unchanged detector stops at its source cap on these real images; crowded-field association and independent astrometric recovery remain pending. See [validation](specs/011b-survey-masks/validation.md). No known asteroid recovery is established.
+
+## Crowded-field detector (SPEC-011B.2)
+
+The local detector now scales to bounded crowded survey fields with global KD-tree searches and exact anchor pruning. Four real PS1 practice-set frames produced six unverified candidate tracklets from 11,167 source measurements in about 18 seconds on CI. The fixed synthetic and legacy regressions remain intact. See [validation](specs/011b2-crowded-fields/validation.md). Known-object matching and independent astrometric validation are still required (011B.3); these are not confirmed asteroid detections.

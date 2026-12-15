@@ -10,8 +10,8 @@ The primary goal is a usable asteroid detection and trajectory prediction applic
 | 010 | Astronomical image ingestion and calibration | Complete (local MVP) |
 | 011 | Moving-object candidate detection and association | Complete (bounded local MVP; synthetic/injection validation) |
 | 011B.1 | Survey-sized FITS and invalid-pixel masks | Complete (real PS1 input compatibility; issue #25) |
-| 011B.2 | Crowded survey-field association | Priority next (issue #27; real field exceeds source cap) |
-| 011B.3 | Independent known-asteroid recovery and astrometric validation | Pending (parent #24; required before SPEC-012) |
+| 011B.2 | Crowded survey-field association | Complete (six unverified tracks on real PS1 sequence; issue #27) |
+| 011B.3 | Independent known-asteroid recovery and astrometric validation | Priority next (parent #24; required before SPEC-012) |
 | 012 | Orbit determination from observations | Planned |
 | 013 | Integrated detection-to-prediction workflow | Planned |
 | 014 | Uncertainty propagation and experimental encounter notifications | Planned |

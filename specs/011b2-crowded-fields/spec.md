@@ -20,3 +20,6 @@ New photometry, deblending, independent plate solving, changing mask semantics, 
 
 ## First real-field checkpoint
 Run 49566453016 passed the fixed synthetic crowded and frozen regressions, but the PS1 detector failed at 5,000 accepted hypotheses before global conflict resolution (12.95 s, 503 MiB RSS). This is not a detection pass. Preserve the same hypothesis acceptance and conflict semantics; use a set of compact index tuples instead of storing a coefficient/residual NumPy array for every hypothesis, recompute fits only for selected candidates, and bound the set to 100,000 (at most 12 index pairs each, within the 1.5 GiB process budget). Retain the 2 million work caps and 100 accepted-track cap, no motion/photometric threshold changes. Record the observed hypothesis count, elapsed time and RSS; if another limit is reached, fail closed. No truth positions consulted.
+
+## Acceptance status
+Implemented and validated at the revised, documented hypothesis storage bound. Complete real PS1 report with six unverified candidates; independent identities and astrometry remain unvalidated. See [validation](validation.md) and [observed results](observed.json). Parent #24 remains open.
