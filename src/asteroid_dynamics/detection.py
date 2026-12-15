@@ -24,7 +24,7 @@ TOTAL_SOURCE_CAP = 60000
 DIRECT_PAIR_LIMIT = 250000
 WORK_CAP = 2000000
 TRACK_CAP = 100
-HYPOTHESIS_CAP = 5000
+HYPOTHESIS_CAP = 100000
 WARNINGS = [
     "Unverified moving-source candidates, not confirmed asteroids.",
     "Supplied WCS is not independently calibrated; catalog identification and observer location are not validated.",
@@ -225,7 +225,7 @@ def associate(frames,times,settings):
     mode="direct" if len(positions[0])*len(positions[-1])<=DIRECT_PAIR_LIMIT else "anchor_pruned"
     budget=SearchBudget()
     required=max(3,math.ceil(.75*count))
-    hypotheses={}
+    hypotheses=set()
     ambiguous_seeds=0
     for first,p0 in enumerate(positions[0]):
         last_ids=endpoint_seeds(first,positions,trees,times,settings,required,budget,mode)
@@ -259,9 +259,9 @@ def associate(frames,times,settings):
                 or fitted_rate*times[-1]/60<settings.min_displacement_arcsec):
                 continue
             key=tuple(indices)
-            hypotheses[key]=(coefficients,residuals,rms)
+            hypotheses.add(key)
             if len(hypotheses)>HYPOTHESIS_CAP:
-                raise ValueError("Track hypothesis cap exceeded")
+                raise ValueError(f"Track hypothesis cap exceeded ({HYPOTHESIS_CAP}); work={budget.counts}, sources={[len(f) for f in moving]}")
     # Prefer greater temporal support. Equally supported shared-source hypotheses
     # are all rejected; do not let an arbitrary residual tie invent identity.
     selected=[]
@@ -283,7 +283,8 @@ def associate(frames,times,settings):
         used.update(index for index,n in occurrences.items() if n>1)
     result=[]
     for key in selected:
-        coeff,residuals,rms=hypotheses[key]
+        coeff,residuals=fit_track(key,positions,times)
+        rms=float(np.sqrt(np.mean(residuals**2)))
         detections=[{**moving[i][j],"frame_index":i,"fit_residual_arcsec":float(res)}
                     for (i,j),res in zip(key,residuals)]
         result.append({"candidate_id":f"C{len(result)+1:03d}","status":"unverified",
@@ -296,7 +297,8 @@ def associate(frames,times,settings):
                  "hypotheses":len(hypotheses),"ambiguous_seeds":ambiguous_seeds,
                  "conflicting_hypotheses":conflicts,"search_mode":mode,
                  "search_work":budget.counts,"work_limit":WORK_CAP,
-                 "endpoint_cartesian_pairs":len(positions[0])*len(positions[-1])}
+                 "endpoint_cartesian_pairs":len(positions[0])*len(positions[-1]),
+                 "hypothesis_limit":HYPOTHESIS_CAP}
     return result,diagnostics
 
 
