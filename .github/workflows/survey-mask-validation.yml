@@ -52,7 +52,7 @@ jobs:
           path: data/frozen-hst
           github-token: ${{ github.token }}
           run-id: 49291423065
-      - run: python tests/survey_diagnostic.py
+      - run: python tests/detection_archive.py --legacy-background
       - run: python tests/detection_archive.py
       - uses: actions/upload-artifact@v4
         if: always()
