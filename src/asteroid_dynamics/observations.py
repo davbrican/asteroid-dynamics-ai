@@ -18,7 +18,7 @@ import numpy as np
 from astropy.coordinates import SkyCoord
 from astropy.io import fits
 from astropy.time import Time, TimeDelta
-from astropy.wcs import WCS
+from astropy.wcs import WCS, SingularMatrixError
 from astropy.wcs.utils import wcs_to_celestial_frame
 from PIL import Image
 
@@ -132,6 +132,39 @@ def read_image(raw, index=None, *, with_mask=False):
         raise ValueError("Invalid or unsupported FITS image") from error
 
 
+def celestial_wcs(header):
+    """Use source primary celestial WCS; narrow explicit PS1 legacy TAN fallback."""
+    try:
+        return WCS(header,naxis=2,relax=True),"source_primary"
+    except SingularMatrixError:
+        # Some IASC PS1 practice files carry alternate focal-plane/legacy
+        # polynomial cards which WCSLIB interprets as a singular primary
+        # solution. Only extract an explicitly supplied primary linear TAN
+        # convention, never synthesize coordinates or silently remove actual
+        # primary distortion terms. Original header remains archived.
+        if (str(header.get("TELESCOP","")).strip().upper()!="PS1"
+            or str(header.get("INSTRUME","")).strip().upper()!="GPC1"
+            or tuple(str(header.get(k,"")).strip().upper() for k in ("CTYPE1","CTYPE2"))!=("RA---TAN","DEC--TAN")):
+            raise
+        required=("CRPIX1","CRPIX2","CRVAL1","CRVAL2","CDELT1","CDELT2","CROTA2","EQUINOX")
+        if (not all(k in header and math.isfinite(float(header[k])) for k in required)
+            or float(header["CDELT1"])==0 or float(header["CDELT2"])==0
+            or float(header["EQUINOX"])!=2000
+            or any(str(header.get(k,"deg")).strip().lower()!="deg" for k in ("CUNIT1","CUNIT2"))
+            or ("CROTA1" in header and not math.isclose(float(header["CROTA1"]),float(header["CROTA2"]),abs_tol=1e-8,rel_tol=0))):
+            raise ValueError("Incomplete PS1 primary TAN convention")
+        if any(re.fullmatch(r"(?:PC|CD)\d+_\d+|(?:PC|CD)\d{6}|(?:PV|PS)\d+_\d+|(?:A|B|AP|BP)_.*|CPDIS\d+|DET2IM\d+|D2IMDIS\d+",key)
+               for key in header.keys()):
+            raise ValueError("Conflicting primary WCS transformation; not safe to isolate linear TAN")
+        primary=fits.Header()
+        for key in ("NAXIS","NAXIS1","NAXIS2","WCSAXES","CTYPE1","CTYPE2","CRPIX1","CRPIX2",
+                    "CRVAL1","CRVAL2","CUNIT1","CUNIT2","CDELT1","CDELT2","CROTA1","CROTA2",
+                    "RADESYS","RADECSYS","EQUINOX","LONPOLE","LATPOLE"):
+            if key in header:
+                primary[key]=header[key]
+        return WCS(primary,naxis=2,relax=False),"ps1_explicit_primary_linear_tan"
+
+
 def observation_metadata(header,array):
     try:
         start=str(header["DATE-OBS"]).strip()
@@ -146,7 +179,7 @@ def observation_metadata(header,array):
         if not math.isfinite(exposure) or not 0<exposure<=86400:
             raise ValueError("Invalid exposure seconds")
         mid=t+TimeDelta(exposure/2,format="sec")
-        wcs=WCS(header,naxis=2,relax=True)
+        wcs,wcs_source=celestial_wcs(header)
         if not wcs.has_celestial or wcs.pixel_n_dim!=2 or wcs.world_n_dim!=2 or not all(
                 str(c).upper().startswith(prefix) for c,prefix in zip(wcs.wcs.ctype,("RA","DEC"))):
             raise ValueError("Expected equatorial RA/DEC celestial WCS")
@@ -167,7 +200,7 @@ def observation_metadata(header,array):
         t.precision=3;mid.precision=3
         meta={"start_utc":t.utc.isot,"mid_utc":mid.utc.isot,
               "start_utc_precise":precise_start,"mid_utc_precise":precise_mid,"source_date_obs":str(header["DATE-OBS"]),"mid_jd_utc":float(mid.utc.jd),
-              "exposure_seconds":exposure,"width":nx,"height":ny,"wcs_frame":frame.name.upper(),
+              "exposure_seconds":exposure,"width":nx,"height":ny,"wcs_frame":frame.name.upper(),"wcs_source":wcs_source,
               "center_ra_icrs_deg":float(sky.ra.deg),"center_dec_icrs_deg":float(sky.dec.deg),
               "time_scale_assumption":"FITS TIMESYS or UTC default",
               "instrument":str(header.get("INSTRUME",""))[:100],"telescope":str(header.get("TELESCOP",""))[:100],
@@ -292,6 +325,8 @@ def ingest_set(root,science,mode="calibrated",masters=None,hdu=None,source=None)
                 out["EXPTIME"]=meta["exposure_seconds"]
                 out["BUNIT"]="ADU" if mode=="raw" else meta["input_bunit"]
                 out["HISTORY"]="Asteroid Dynamics AI: user-declared "+mode+" input."
+                if meta["wcs_source"]=="ps1_explicit_primary_linear_tan":
+                    out["HISTORY"]="PS1 primary linear TAN only; alternate/instrument solution not applied."
                 if mode=="raw":
                     out["HISTORY"]="(raw-bias-dark_rate*EXPTIME)/normalized_flat"
                 out["HISTORY"]="Invalid pixels are NaN; MASK extension 1=invalid, 0=valid."
@@ -322,6 +357,7 @@ def ingest_set(root,science,mode="calibrated",masters=None,hdu=None,source=None)
                                "master_units":{"bias":"ADU","dark":"ADU/s (bias subtracted)","flat":"normalized dimensionless"},
                                "masters":master_info},
                 "frames":frames,"warnings":["WCS is supplied by the FITS source; not independently plate solved.",
+                    "PS1 legacy primary TAN fallback, if flagged, excludes alternate/instrument polynomials; positional accuracy unverified.",
                     "Invalid science pixels preserved as NaN and explicit MASK; nonzero matching DQ is conservatively invalid. No image registration, photometric calibration or observer ephemerides validated.",
                     "No candidates or asteroid identifications have been computed."]}
             write_json(stage/"manifest.json",manifest)

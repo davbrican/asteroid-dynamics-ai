@@ -124,3 +124,30 @@ class SurveyMasks(unittest.TestCase):
             (base/"manifest.json").write_text(json.dumps(result))
             report=detect_set(root,result["set_id"])
             self.assertEqual(len(report["candidates"]),1)
+
+
+    def test_explicit_ps1_primary_wcs_fallback(self):
+        from astropy.wcs import SingularMatrixError
+        from asteroid_dynamics.observations import celestial_wcs
+        header=fits.Header()
+        for key,value in {"NAXIS":2,"NAXIS1":64,"NAXIS2":64,"TELESCOP":"PS1","INSTRUME":"GPC1",
+            "CTYPE1":"RA---TAN","CTYPE2":"DEC--TAN","CRPIX1":32.5,"CRPIX2":32.5,
+            "CRVAL1":171.34,"CRVAL2":3.296,"CDELT1":7.12e-5,"CDELT2":7.08e-5,
+            "CROTA1":84.17,"CROTA2":84.17,"EQUINOX":2000.}.items():
+            header[key]=value
+        def fail_full(h,*args,**kwargs):
+            if "TELESCOP" in h:
+                raise SingularMatrixError("synthetic full-header failure")
+            return WCS(h,*args,**kwargs)
+        with patch("asteroid_dynamics.observations.WCS",side_effect=fail_full):
+            w,source=celestial_wcs(header)
+            self.assertEqual(source,"ps1_explicit_primary_linear_tan")
+            np.testing.assert_allclose(w.all_pix2world([[31.5,31.5]],0),[[171.34,3.296]],atol=1e-9)
+            conflicting=header.copy()
+            conflicting["CD1_1"]=0
+            with self.assertRaises(ValueError):
+                celestial_wcs(conflicting)
+            other=header.copy()
+            other["TELESCOP"]="Other"
+            with self.assertRaises(SingularMatrixError):
+                celestial_wcs(other)
