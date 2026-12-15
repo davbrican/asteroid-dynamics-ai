@@ -1,0 +1,30 @@
+# SPEC-011B.1 validation
+
+## Completed scope
+
+The observation pipeline now supports up to 3072 pixels on either axis and 6,000,000 pixels per image, while retaining 16 MiB per input file, 64 MiB total input and 512 MiB store quota. It preserves original files and checksums; normalized float64 FITS now includes a uint8 MASK HDU. Integer BLANK is recognized before physical scaling; nonfinite physical values and nonzero matching DQ/MASK values are explicitly invalid. The union is represented by NaN in science pixels and 1 in the mask; other pixels remain unchanged in calibrated mode. At least 90% of pixels must be valid; masked calibration masters remain unsupported. Output staging is bounded incrementally. UTC midpoints are stored at microsecond precision, with legacy display fields retained. Old unmasked normalized files remain readable.
+
+The detector ignores masked samples in median/MAD background statistics and rejects peaks whose 17×17 support intersects invalid pixels; zero-filled convolution placeholders are never accepted as measured data. Pink in previews denotes invalid pixels; metadata shows the count. No interpolation or invented measurements.
+
+## Evidence
+
+- [Offline CI](https://github.com/davbrican/asteroid-dynamics-ai/actions/runs/49527255121): 76 tests passed on Python 3.10 and 3.12. Six new tests cover scaling/BLANK, floating NaN and unsigned DQ, incompatible/ambiguous DQ, invalid fraction and pixel limits, stored masks/preview/calibration, masked source exclusion, legacy normalized files and the restricted PS1 WCS fallback.
+- [Survey workflow](https://github.com/davbrican/asteroid-dynamics-ai/actions/runs/49527255019), implementation and tests commit `79243d58bb370d25d437b73b1a7a8a48b4453bbb`: all three jobs passed. The survey job checked pinned Git blob and SHA-256 digests, ingested and verified all four real PS1 practice-set 203 originals, and checked normalized NaN and mask equivalence pixel-for-pixel.
+- All four frames are 2423×2434 pixels. Their invalid counts are 1949, 2344, 2294 and 2197 (8784 total); no original pixels were silently replaced by estimated measurements. Precise exposure midpoints: 2013-03-06T09:56:37.439055; 2013-03-06T10:17:39.765866; 2013-03-06T10:38:43.133268; 2013-03-06T10:59:46.990191 UTC. The set occupied 261,984,608 bytes, ingestion took 2.719 s, and Linux peak RSS for ingestion plus attempted detection was 499.62 MiB (below 1536 MiB threshold). Timings are runner-specific. [Manifest and result](https://github.com/davbrican/asteroid-dynamics-ai/actions/runs/49527255019/artifacts/16870389583).
+- PS1 source WCS: the full original header failed WCSLIB with a singular transformation (49526305089). [Diagnostic](https://github.com/davbrican/asteroid-dynamics-ai/actions/runs/49526719469) showed all four headers explicitly contain a nonsingular primary RA/DEC TAN solution with CRPIX, CRVAL, CDELT, CROTA and EQUINOX=2000. A restricted PS1/GPC1-only fallback extracts these exact primary cards after the singular error, rejecting conflicting primary transformations, records `ps1_explicit_primary_linear_tan`, and preserves the original header. FK5 J2000 is converted to ICRS for measurements. Alternate/instrument polynomial astrometry is not applied; independent astrometric accuracy has not been established. This fallback is format compatibility, not plate solving or a claim of accuracy.
+- **Unchanged detector failed closed at its 500-source cap** on the real field (no full report or candidate count; 1.458 s to failure). No threshold increase, source truncation, reference truth or known-object recovery claim. The successful survey workflow means the compatibility/resource test passed, not that detection succeeded.
+- [Regression](https://github.com/davbrican/asteroid-dynamics-ai/actions/runs/49527255019/artifacts/16871483629): fixed SPEC-011 cohort remains 8 TP, 0 FP, 0 FN; 30 centroid discrepancies match all frozen case values within 1e-8 arcsec (RMS 0.241020 arcsec). The exact frozen legacy HST normalized background reproduces all four previous injection measurements within the same tolerance. Applying the previously ignored real HST DQ extension instead yields **0 TP, 0 FP, 1 FN** on the same simulated injection: all four 17×17 windows overlap DQ flags (4, 7, 4, 5 pixels). This is an explicit negative outcome of conservative mask handling, not a passed recovery. No location or threshold was retuned and no source mask was discarded. Historical SPEC-011 results are retained unchanged.
+- [Browser evidence](https://github.com/davbrican/asteroid-dynamics-ai/actions/runs/49527255019/artifacts/16871428942): raw upload, preview, export, reopen, mobile layout, and masked upload all passed; actual preview pixel (9,55) was pink RGB (255,40,120) and the displayed invalid count was 1. Detection review/overlay/export and mobile passed. No page exceptions. [Existing prediction browser regression](https://github.com/davbrican/asteroid-dynamics-ai/actions/runs/49527267078) also passed. Artifacts expire after 30 days.
+
+## Next iterations
+
+This closes only SPEC-011B.1 (#25). Parent #24 remains open, and SPEC-012 remains blocked. [SPEC-011B.2 (#27)](https://github.com/davbrican/asteroid-dynamics-ai/issues/27) must implement scalable, bounded crowded-field source association without silently dropping sources, test multi-object/edge/crowding cases and run the real sequence without truth-based tuning. SPEC-011B.3 must then independently query topocentric reference positions, check the source astrometry and define truth eligibility and matching tolerances before evaluation, including missed known objects and unmatched candidates. No scientific discovery or orbital accuracy is claimed.
+
+## Acceptance
+
+- [x] Larger bounded image ingestion and explicit mask/provenance
+- [x] Mask-aware detection with legacy regression
+- [x] Four real survey frames ingested, verified, resource budget met
+- [x] Actual unchanged-detector limit and mask-induced missed injection documented
+- [x] Offline, browser and prediction regressions validated
+- [x] Parent and crowded-field follow-up kept open

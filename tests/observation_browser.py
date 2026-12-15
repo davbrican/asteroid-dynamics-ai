@@ -8,6 +8,7 @@ import tempfile
 from playwright.sync_api import sync_playwright,expect
 from browser_smoke import wait_server,URL
 from test_observations import science_bytes,master
+from test_survey_masks import masked_fits
 
 
 def main():
@@ -51,8 +52,25 @@ def main():
                 page.set_viewport_size({"width":390,"height":844})
                 assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
                 page.screenshot(path=str(output/"mobile.png"),full_page=True)
+                page.locator("#mode").select_option("calibrated")
+                page.locator("#science").set_input_files({"name":"masked.fits","mimeType":"application/fits","buffer":masked_fits()})
+                page.locator("#ingest").click()
+                expect(page.locator("#obs-title")).to_have_text("masked.fits",timeout=30000)
+                expect(page.locator("#obs-status")).to_contain_text("Observation set saved")
+                expect(page.locator("#invalid-pixels")).to_have_text("1")
+                page.wait_for_function("document.getElementById('frame-preview').naturalWidth === 64")
+                assert page.evaluate("""async () => {
+                    const image=document.getElementById('frame-preview');
+                    await image.decode();
+                    const canvas=document.createElement('canvas');
+                    canvas.width=64;canvas.height=64;
+                    const ctx=canvas.getContext('2d');ctx.drawImage(image,0,0);
+                    const pixel=ctx.getImageData(9,55,1,1).data;
+                    return pixel[0]===255 && pixel[1]===40 && pixel[2]===120;
+                }""")
+                page.screenshot(path=str(output/"masked-mobile.png"),full_page=True)
                 assert not errors,errors
-                print("OBS_BROWSER_OK",{"frames":2,"errors":errors,"export":True,"reopen":True,"mobile":True})
+                print("OBS_BROWSER_OK",{"frames":2,"errors":errors,"export":True,"reopen":True,"mobile":True,"mask_pixel_preview":True})
                 browser.close()
         finally:
             process.terminate()

@@ -20,7 +20,9 @@ NASA NeoWs is the initial data source, not a discovery image archive. Use JPL Ho
 - [x] SPEC-009: Interactive web app and 3D trajectory visualization (local MVP; browser validation passed).
 - [x] SPEC-010: FITS observation ingestion and calibration (local MVP; real archive and browser validated).
 - [x] SPEC-011: Moving-source candidate detector and review (bounded local MVP; synthetic and archive-background injection validated).
-- [ ] SPEC-011B: Real survey image masks and known-asteroid recovery (priority before orbit determination; issue #24).
+- [x] SPEC-011B.1: Survey-sized FITS and invalid-pixel masks (four real PS1 frames ingested and verified; issue #25).
+- [ ] SPEC-011B.2: Crowded survey-field association (source cap blocker; issue #27).
+- [ ] SPEC-011B.3: Independent known-asteroid recovery (parent issue #24; required before orbit determination).
 - [ ] SPEC-012–014: Orbit determination, integrated workflows and uncertainty.
 - Deferred research publication: original issue #8 remains open; no publication is required for the product.
 
@@ -131,3 +133,7 @@ Install the updated requirements-api.txt and start the same local server. Open h
 ## Moving-source detection (SPEC-011)
 
 Install the updated requirements-api.txt, start the local server and open http://127.0.0.1:8000/observations. Open a compatible 3–12-exposure set, run the detector, inspect unverified moving-source tracklets and export JSON. Default processing uses robust source extraction, WCS-aware stationary rejection and bounded linear association. The fixed synthetic cohort recovered all 8 injected objects and returned no candidates in 4 null controls; real HST-background injection passed. The separate real Pan-STARRS1 input audit failed compatibility (dimensions and BLANK pixels), so real asteroid recovery is not established. See [validation](specs/011-moving-object-detection/validation.md) and [priority follow-up](https://github.com/davbrican/asteroid-dynamics-ai/issues/24). No discovery, orbital solution or risk claims.
+
+## Survey masks (SPEC-011B.1)
+
+The local observation workspace now accepts bounded survey frames (up to 3072px per side and 6,000,000 pixels) and preserves invalid science pixels as NaN plus a uint8 MASK extension. Pink preview pixels are invalid, not measured flux. Four real PS1 practice images now ingest and verify correctly. The unchanged detector stops at its source cap on these real images; crowded-field association and independent astrometric recovery remain pending. See [validation](specs/011b-survey-masks/validation.md). No known asteroid recovery is established.

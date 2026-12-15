@@ -15,7 +15,7 @@ function selectFrame(index){
   $("obs-title").textContent=f.original.original_name;
   $("ra").textContent=fmt(f.center_ra_icrs_deg)+"°";$("dec").textContent=fmt(f.center_dec_icrs_deg)+"°";
   $("jd").textContent=fmt(f.mid_jd_utc,8);$("instrument").textContent=f.instrument||f.telescope||"Unspecified";
-  $("frame-wcs").textContent=f.wcs_frame;drawOverlay(f);
+  $("frame-wcs").textContent=f.wcs_frame;$("invalid-pixels").textContent=String(f.mask?.invalid??0);drawOverlay(f);
 }
 function show(data){
   current=data;clearDetection();$("frame-select").replaceChildren(...data.frames.map((f,i)=>{
