@@ -1,24 +1,24 @@
 const $=id=>document.getElementById(id);
-let current=null,busy=false;
+let current=null,busy=false,detection=null,selectedCandidate=null;
 const fmt=(n,d=6)=>Number(n).toFixed(d);
 function error(message){$("obs-error").textContent=message;$("obs-error").hidden=!message;}
 function status(message){$("obs-status").textContent=message;}
-function setBusy(value){busy=value;for(const id of ["ingest","saved","refresh"])$(id).disabled=value;}
+function setBusy(value){busy=value;for(const id of ["ingest","saved","refresh"])$(id).disabled=value;$("detect").disabled=value||!current||current.frames.length<3;}
 function selectFrame(index){
   if(!current)return;
   const f=current.frames[index];
   if(!f)return;
   $("frame-select").value=String(index);
   const base="/v1/observations/"+current.set_id+"/frames/"+f.frame_id;
-  $("frame-preview").src=base+"/preview";$("frame-preview").hidden=false;
+  $("frame-preview").src=base+"/preview";$("frame-preview").hidden=false;$("preview-layer").hidden=false;
   $("preview-empty").hidden=true;$("download-frame").href=base+"/calibrated";$("download-frame").hidden=false;
   $("obs-title").textContent=f.original.original_name;
   $("ra").textContent=fmt(f.center_ra_icrs_deg)+"°";$("dec").textContent=fmt(f.center_dec_icrs_deg)+"°";
   $("jd").textContent=fmt(f.mid_jd_utc,8);$("instrument").textContent=f.instrument||f.telescope||"Unspecified";
-  $("frame-wcs").textContent=f.wcs_frame;
+  $("frame-wcs").textContent=f.wcs_frame;drawOverlay(f);
 }
 function show(data){
-  current=data;$("frame-select").replaceChildren(...data.frames.map((f,i)=>{
+  current=data;clearDetection();$("frame-select").replaceChildren(...data.frames.map((f,i)=>{
     const option=document.createElement("option");option.value=String(i);option.textContent=(i+1)+" · "+f.original.original_name;return option;
   }));
   $("frame-select").disabled=false;
@@ -71,3 +71,66 @@ $("observation-form").onsubmit=async e=>{
   catch(e){error(e.message);status("No new observation set saved.");}finally{setBusy(false);}
 };
 refresh().catch(e=>error(e.message));
+
+function drawOverlay(f){
+  const svg=$("candidate-overlay");svg.replaceChildren();
+  svg.setAttribute("viewBox","0 0 "+f.width+" "+f.height);
+  svg.setAttribute("preserveAspectRatio","none");
+  const point=selectedCandidate?.detections.find(d=>d.frame_id===f.frame_id);
+  if(!point)return;
+  const circle=document.createElementNS("http://www.w3.org/2000/svg","circle");
+  circle.setAttribute("cx",String(point.x_px+.5));circle.setAttribute("cy",String(f.height-point.y_px-.5));
+  circle.setAttribute("r",String(Math.max(5,f.width*.018)));
+  circle.setAttribute("fill","none");circle.setAttribute("stroke","#77e4c4");
+  circle.setAttribute("stroke-width","2");circle.setAttribute("vector-effect","non-scaling-stroke");svg.append(circle);
+}
+function clearDetection(){
+  detection=null;selectedCandidate=null;
+  $("candidate-table").replaceChildren();$("track-table").replaceChildren();
+  $("detection-diagnostics").replaceChildren();$("candidate-overlay").replaceChildren();
+  $("export-detection").disabled=true;$("detect-error").hidden=true;
+  $("detect-status").textContent=current?.frames.length>=3?"Ready to detect moving sources.":"Detection requires at least three exposures.";
+}
+function showCandidate(candidate){
+  selectedCandidate=candidate;
+  $("track-table").replaceChildren(...candidate.detections.map(d=>{
+    const row=document.createElement("tr"),first=document.createElement("td"),button=document.createElement("button");
+    button.type="button";button.textContent=d.mid_utc;button.onclick=()=>selectFrame(d.frame_index);
+    first.append(button);row.append(first);
+    for(const text of [fmt(d.ra_icrs_deg),fmt(d.dec_icrs_deg),fmt(d.snr_proxy,1)]){
+      const cell=document.createElement("td");cell.textContent=text;row.append(cell);
+    }return row;
+  }));
+  selectFrame(candidate.detections[0].frame_index);
+}
+$("detect").onclick=async()=>{
+  if(busy||!current||current.frames.length<3)return;
+  clearDetection();setBusy(true);$("detect-status").textContent="Extracting compact sources and associating tracklets…";
+  try{
+    detection=await request("/v1/observations/"+current.set_id+"/detect",{method:"POST",
+      headers:{"Content-Type":"application/json"},body:"{}"});
+    const report=detection.report;
+    $("candidate-table").replaceChildren(...report.candidates.map(c=>{
+      const row=document.createElement("tr"),first=document.createElement("td"),button=document.createElement("button");
+      button.type="button";button.textContent=c.candidate_id;button.onclick=()=>showCandidate(c);first.append(button);row.append(first);
+      for(const text of [c.detections.length,fmt(c.rate_arcsec_min,3),fmt(c.rms_arcsec,3)]){
+        const td=document.createElement("td");td.textContent=String(text);row.append(td);
+      }return row;
+    }));
+    $("detection-diagnostics").replaceChildren(...report.frames.map(f=>{
+      const p=document.createElement("p");p.textContent=f.mid_utc+": "+f.source_count+" compact sources, "+f.stationary_count+" stationary-like";return p;
+    }));
+    const summary=document.createElement("p");summary.textContent="Ambiguous seeds: "+report.diagnostics.ambiguous_seeds+" · Conflicts rejected: "+report.diagnostics.conflicting_hypotheses;
+    $("detection-diagnostics").append(summary);
+    $("detect-status").textContent=report.candidates.length+" unverified candidate(s).";
+    $("export-detection").disabled=false;
+    if(report.candidates.length)showCandidate(report.candidates[0]);
+  }catch(e){$("detect-error").textContent=e.message;$("detect-error").hidden=false;$("detect-status").textContent="Detection failed; no report loaded.";}
+  finally{setBusy(false);}
+};
+$("export-detection").onclick=()=>{
+  if(!detection)return;
+  const url=URL.createObjectURL(new Blob([JSON.stringify(detection.report,null,2)],{type:"application/json"}));
+  const a=document.createElement("a");a.href=url;a.download="detection-"+detection.report.set_id+".json";
+  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+};

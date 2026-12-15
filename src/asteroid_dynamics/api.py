@@ -10,13 +10,15 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, Field, StrictInt, StringConstraints, field_validator
 
 from .observation_api import router as observation_router
+from .detection_api import router as detection_router
 
 from .prediction import (PLANETS, UpstreamError, known_initial_states,
                          predict_trajectory, validate_epoch, validate_vector)
 
-app = FastAPI(title="Asteroid Dynamics AI",version="0.10.0",
+app = FastAPI(title="Asteroid Dynamics AI",version="0.11.0",
               description="Experimental asteroid trajectory prediction; not an impact-risk service.")
 app.include_router(observation_router)
+app.include_router(detection_router)
 _job_lock = Lock()
 Number = Annotated[str,StringConstraints(pattern=r"^[1-9][0-9]{0,8}$")]
 Vector = tuple[Annotated[float,Field(strict=True,allow_inf_nan=False)],

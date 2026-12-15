@@ -21,5 +21,5 @@ class WebAppTests(unittest.TestCase):
         self.assertNotIn("/", self.client.get("/openapi.json").json()["paths"])
 
     def test_api_remains_available(self):
-        self.assertEqual(self.client.get("/health").json()["version"], "0.10.0")
+        self.assertEqual(self.client.get("/health").json()["version"], "0.11.0")
         self.assertIn("/v1/propagate/state", self.client.get("/openapi.json").json()["paths"])
