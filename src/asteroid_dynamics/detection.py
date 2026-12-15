@@ -18,9 +18,11 @@ from scipy.spatial import cKDTree
 from .observations import get_set, store_root, digest_path, locked_store, MAX_STORE, MAX_SIDE, MAX_PIXELS
 
 ARCSEC = 180.0 / math.pi * 3600.0
-SOURCE_CAP = 500
-PEAK_CAP = 3000
-PAIR_CAP = 250000
+SOURCE_CAP = 12000
+PEAK_CAP = 30000
+TOTAL_SOURCE_CAP = 60000
+DIRECT_PAIR_LIMIT = 250000
+WORK_CAP = 2000000
 TRACK_CAP = 100
 HYPOTHESIS_CAP = 5000
 WARNINGS = [
@@ -171,20 +173,64 @@ def fit_track(indices,positions,times):
     return coefficients,residuals
 
 
+class SearchBudget:
+    """Count bounded work before allocating neighborhoods or fitting tracks."""
+    def __init__(self):
+        self.counts={"neighbor_visits":0,"endpoint_evaluations":0,"intermediate_queries":0}
+
+    def add(self,key,count=1):
+        self.counts[key]+=int(count)
+        if self.counts[key]>WORK_CAP:
+            raise ValueError(f"Association {key} budget exceeded ({WORK_CAP}); no partial report")
+
+    def neighbors(self,tree,point,radius):
+        # Count before materializing: never allocate an unbounded pair array.
+        count=tree.query_ball_point(point,radius,return_length=True)
+        self.add("neighbor_visits",count)
+        return tree.query_ball_point(point,radius) if count else []
+
+
+def endpoint_seeds(first, positions, trees, times, settings, required, budget, mode):
+    p0=positions[0][first]
+    span=times[-1]
+    max_distance=settings.max_rate_arcsec_min*span/60
+    if mode=="direct":
+        return sorted(budget.neighbors(trees[-1],p0,max_distance))
+    # Every track of the required support must hit one of these middle
+    # epochs. A valid endpoint at fraction f satisfies
+    # |anchor - (start + f*(endpoint-start))| <= association radius.
+    # This implies the endpoint lies in a radius r/f around the
+    # extrapolated anchor. Global KD queries include partition boundaries.
+    possible=set()
+    radius=settings.association_arcsec
+    pad=1e-8
+    for i in range(1,len(positions)-required+2):
+        f=times[i]/span
+        budget.add("intermediate_queries")
+        for j in budget.neighbors(trees[i],p0,max_distance*f+radius+pad):
+            endpoint=p0+(positions[i][j]-p0)/f
+            budget.add("intermediate_queries")
+            possible.update(budget.neighbors(trees[-1],endpoint,(radius+pad)/f))
+    return sorted(possible)
+
+
 def associate(frames,times,settings):
+    if any(len(f)>SOURCE_CAP for f in frames) or sum(map(len,frames))>TOTAL_SOURCE_CAP:
+        raise ValueError("Association source budget exceeded; no partial report")
     masks=stationary_masks(frames,settings.stationary_arcsec)
     moving=[[s for s,excluded in zip(f,mask) if not excluded] for f,mask in zip(frames,masks)]
     positions=[coordinates(f) for f in moving]
     trees=[cKDTree(p) for p in positions]
     count=len(frames)
-    if len(positions[0])*len(positions[-1])>PAIR_CAP:
-        raise ValueError("Association pair cap exceeded")
+    mode="direct" if len(positions[0])*len(positions[-1])<=DIRECT_PAIR_LIMIT else "anchor_pruned"
+    budget=SearchBudget()
     required=max(3,math.ceil(.75*count))
     hypotheses={}
     ambiguous_seeds=0
     for first,p0 in enumerate(positions[0]):
-        last_ids=trees[-1].query_ball_point(p0,settings.max_rate_arcsec_min*times[-1]/60)
-        for last in sorted(last_ids):
+        last_ids=endpoint_seeds(first,positions,trees,times,settings,required,budget,mode)
+        for last in last_ids:
+            budget.add("endpoint_evaluations")
             displacement=positions[-1][last]-p0
             distance=float(np.linalg.norm(displacement))
             rate=distance*60/times[-1]
@@ -194,7 +240,8 @@ def associate(frames,times,settings):
             ambiguous=False
             for i in range(1,count-1):
                 guess=p0+displacement*times[i]/times[-1]
-                matches=trees[i].query_ball_point(guess,settings.association_arcsec)
+                budget.add("intermediate_queries")
+                matches=budget.neighbors(trees[i],guess,settings.association_arcsec)
                 if len(matches)>1:
                     ambiguous=True;break
                 if matches:
@@ -247,7 +294,9 @@ def associate(frames,times,settings):
     diagnostics={"stationary_counts":[int(m.sum()) for m in masks],
                  "nonstationary_counts":[len(f) for f in moving],
                  "hypotheses":len(hypotheses),"ambiguous_seeds":ambiguous_seeds,
-                 "conflicting_hypotheses":conflicts}
+                 "conflicting_hypotheses":conflicts,"search_mode":mode,
+                 "search_work":budget.counts,"work_limit":WORK_CAP,
+                 "endpoint_cartesian_pairs":len(positions[0])*len(positions[-1])}
     return result,diagnostics
 
 
@@ -290,6 +339,8 @@ def detect_set(root,set_id,settings=Settings()):
             sources=extract_sources(image,wcs,center,settings,mask)
         epochs.append(t)
         source_lists.append(sources)
+        if sum(map(len,source_lists))>TOTAL_SOURCE_CAP:
+            raise ValueError("Total compact source cap exceeded; no partial report")
         metadata.append({"frame_id":frame["frame_id"],"mid_utc":frame["mid_utc"],
                          "width":frame["width"],"height":frame["height"],"source_count":len(sources),
                          "invalid_pixel_count":frame.get("mask",{}).get("invalid",0),
@@ -308,7 +359,7 @@ def detect_set(root,set_id,settings=Settings()):
             f=metadata[detection["frame_index"]]
             detection.update({"frame_id":f["frame_id"],"mid_utc":f["mid_utc"],
                               "elapsed_seconds":f["elapsed_seconds"],"mid_utc_precise":f["mid_utc_precise"]})
-    return {"schema_version":1,"algorithm":"compact-source-linear-tracklet-v1","set_id":set_id,
+    return {"schema_version":1,"algorithm":"compact-source-linear-tracklet-v2","set_id":set_id,
         "source_manifest_sha256":digest_path(directory/"manifest.json"),"settings":asdict(settings),
         "coordinate_system":{"sky":"ICRS","tangent_center_ra_deg":center[0],"tangent_center_dec_deg":center[1],
             "tangent_units":"arcsec","pixel_origin":0,"pixel_y_direction":"FITS upwards"},
