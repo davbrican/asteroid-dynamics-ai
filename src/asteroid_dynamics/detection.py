@@ -15,7 +15,7 @@ from astropy.wcs import WCS
 from scipy.ndimage import gaussian_filter, maximum_filter
 from scipy.spatial import cKDTree
 
-from .observations import get_set, store_root, digest_path, locked_store, MAX_STORE, MAX_SIDE
+from .observations import get_set, store_root, digest_path, locked_store, MAX_STORE, MAX_SIDE, MAX_PIXELS
 
 ARCSEC = 180.0 / math.pi * 3600.0
 SOURCE_CAP = 500
@@ -67,30 +67,46 @@ def tangent_xy(ra_deg, dec_deg, center_ra_deg, center_dec_deg):
             float(ARCSEC*(np.cos(dec0)*np.sin(dec)-np.sin(dec0)*np.cos(dec)*np.cos(delta))/denom))
 
 
-def robust_background(image, tile=64):
+def robust_background(image, tile=64, mask=None):
     """Piecewise local median/MAD. Noise floor prevents zero-noise divisions."""
     background=np.empty_like(image)
     noise=np.empty_like(image)
-    global_median=float(np.median(image))
-    floor=max(float(np.median(np.abs(image-global_median)))*1.4826*.1,
+    valid=image if mask is None else image[~mask]
+    global_median=float(np.median(valid))
+    floor=max(float(np.median(np.abs(valid-global_median)))*1.4826*.1,
               abs(global_median)*1e-12,1e-10)
     for y in range(0,image.shape[0],tile):
         for x in range(0,image.shape[1],tile):
             patch=image[y:y+tile,x:x+tile]
-            med=float(np.median(patch))
-            sigma=max(float(np.median(np.abs(patch-med)))*1.4826,floor)
+            if mask is not None:
+                patch=patch[~mask[y:y+tile,x:x+tile]]
+            med=float(np.median(patch)) if patch.size else global_median
+            sigma=max(float(np.median(np.abs(patch-med)))*1.4826,floor) if patch.size else floor
             background[y:y+tile,x:x+tile]=med
             noise[y:y+tile,x:x+tile]=sigma
     return background,noise
 
 
-def extract_sources(image, wcs, center, settings):
-    if image.ndim!=2 or min(image.shape)<11 or max(image.shape)>MAX_SIDE or not np.isfinite(image).all():
+def extract_sources(image, wcs, center, settings, mask=None):
+    if image.ndim!=2 or min(image.shape)<11 or max(image.shape)>MAX_SIDE or image.size>MAX_PIXELS:
         raise ValueError("Invalid calibrated image")
-    background,noise=robust_background(image)
+    if mask is not None:
+        if mask.shape!=image.shape or mask.dtype!=bool or not np.isfinite(image[~mask]).all() or mask.mean()>.10+1e-12:
+            raise ValueError("Invalid calibrated mask")
+        if not mask.any():
+            mask=None
+    if mask is None and not np.isfinite(image).all():
+        raise ValueError("Nonfinite pixels without explicit mask")
+    background,noise=robust_background(image,mask=mask)
     residual=image-background
+    if mask is not None:
+        # Zero is only a convolution placeholder; no accepted peak or
+        # aperture can touch its support, including the 4px Gaussian radius.
+        residual[mask]=0
     smoothed=gaussian_filter(residual,.9)
     peaks=(smoothed==maximum_filter(smoothed,size=5)) & (smoothed>=settings.peak_sigma*noise)
+    if mask is not None:
+        peaks &= ~maximum_filter(mask,size=17)
     peaks[:5,:]=False;peaks[-5:,:]=False;peaks[:,:5]=False;peaks[:,-5:]=False
     ys,xs=np.nonzero(peaks)
     if len(xs)>PEAK_CAP:
@@ -249,11 +265,21 @@ def detect_set(root,set_id,settings=Settings()):
         with fits.open(path,memmap=False,checksum=True) as hdus:
             header=hdus[0].header
             image=np.asarray(hdus[0].data,dtype=np.float64)
+            mask=None
+            if "MASK" in hdus:
+                raw_mask=hdus["MASK"].data
+                if raw_mask.shape!=image.shape or np.any((raw_mask!=0)&(raw_mask!=1)):
+                    raise ValueError("Invalid normalized MASK extension")
+                mask=raw_mask.astype(bool)
+                if not np.array_equal(mask,~np.isfinite(image)) or int(mask.sum())!=frame.get("mask",{}).get("invalid"):
+                    raise ValueError("Normalized image and manifest mask mismatch")
+            elif "mask" in frame:
+                raise ValueError("Missing normalized MASK extension")
             if image.shape!=(frame["height"],frame["width"]):
                 raise ValueError("Manifest/image dimension mismatch")
             wcs=WCS(header,naxis=2,relax=True)
             t=Time(header["DATE-OBS"],format="isot",scale="utc")+TimeDelta(float(header["EXPTIME"])/2,format="sec")
-            if abs((t-Time(frame["mid_utc"],format="isot",scale="utc")).sec)>.002:
+            if abs((t-Time(frame.get("mid_utc_precise",frame["mid_utc"]),format="isot",scale="utc")).sec)>.002:
                 raise ValueError("Manifest/image epoch mismatch")
             x,y=wcs.world_to_pixel(origin)
             if not (math.isfinite(x) and math.isfinite(y) and 5<=x<image.shape[1]-5 and 5<=y<image.shape[0]-5):
@@ -261,11 +287,13 @@ def detect_set(root,set_id,settings=Settings()):
             for x1,y1 in [(0,0),(image.shape[1]-1,0),(0,image.shape[0]-1),(image.shape[1]-1,image.shape[0]-1)]:
                 sky=wcs.pixel_to_world(x1,y1).icrs
                 tangent_xy(float(sky.ra.deg),float(sky.dec.deg),*center)
-            sources=extract_sources(image,wcs,center,settings)
+            sources=extract_sources(image,wcs,center,settings,mask)
         epochs.append(t)
         source_lists.append(sources)
         metadata.append({"frame_id":frame["frame_id"],"mid_utc":frame["mid_utc"],
                          "width":frame["width"],"height":frame["height"],"source_count":len(sources),
+                         "invalid_pixel_count":frame.get("mask",{}).get("invalid",0),
+                         "mid_utc_precise":frame.get("mid_utc_precise",frame["mid_utc"]),
                          "calibrated_sha256":frame["calibrated"]["sha256"]})
     times=np.array([(t-epochs[0]).sec for t in epochs])
     if not np.isfinite(times).all() or times[-1]>21600 or np.any(np.diff(times)<5-1e-6):
@@ -279,7 +307,7 @@ def detect_set(root,set_id,settings=Settings()):
         for detection in candidate["detections"]:
             f=metadata[detection["frame_index"]]
             detection.update({"frame_id":f["frame_id"],"mid_utc":f["mid_utc"],
-                              "elapsed_seconds":f["elapsed_seconds"]})
+                              "elapsed_seconds":f["elapsed_seconds"],"mid_utc_precise":f["mid_utc_precise"]})
     return {"schema_version":1,"algorithm":"compact-source-linear-tracklet-v1","set_id":set_id,
         "source_manifest_sha256":digest_path(directory/"manifest.json"),"settings":asdict(settings),
         "coordinate_system":{"sky":"ICRS","tangent_center_ra_deg":center[0],"tangent_center_dec_deg":center[1],
