@@ -1,0 +1,77 @@
+name: Moving-source detection validation
+on:
+  workflow_dispatch:
+  push:
+    branches: [feature/011-moving-object-detection]
+    paths:
+      - "src/asteroid_dynamics/detection*.py"
+      - "src/asteroid_dynamics/web/observations*"
+      - "src/asteroid_dynamics/web/detection.css"
+      - "tests/detection*"
+      - "tests/test_detection.py"
+      - ".github/workflows/detection-validation.yml"
+permissions:
+  contents: read
+  actions: read
+jobs:
+  synthetic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      PYTHONPATH: src
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements-api.txt
+      - run: python tests/detection_evaluation.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: detection-fixed-cohort
+          path: data/detection-evaluation/
+          retention-days: 30
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      PYTHONPATH: src
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements-api.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: real-archive-observation
+          path: data/frozen-hst
+          github-token: ${{ github.token }}
+          run-id: 49291423065
+      - run: python tests/detection_archive.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: detection-archive-injection
+          path: data/detection-archive/
+          retention-days: 30
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      PYTHONPATH: src
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements-api.txt playwright==1.51.0
+      - run: python -m playwright install --with-deps chromium
+      - run: python tests/detection_browser.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: detection-browser
+          path: data/detection-browser/
+          retention-days: 30

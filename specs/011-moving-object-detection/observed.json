@@ -1,0 +1,257 @@
+{
+  "schema_version": 1,
+  "implementation_commit": "2abb15eafc6b57a7b8ced9e76d8e963ad9b95dfb",
+  "workflow_runs": {
+    "offline": 49496824058,
+    "detection": 49496824096,
+    "real_audit": 49496824219
+  },
+  "synthetic": {
+    "cohort": 12,
+    "positive_sequences": 8,
+    "null_sequences": 4,
+    "tp": 8,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1,
+    "recall": 1,
+    "null_fp": 0,
+    "centroid_rms_arcsec": 0.2410199935643056,
+    "max_centroid_error_arcsec": 1.262124761238912,
+    "median_runtime_s": 0.08325441449999715
+  },
+  "cases": [
+    {
+      "seed": 1101,
+      "motion_px_per_120s": [
+        4,
+        2
+      ],
+      "brightness_sigma": 40,
+      "missing_frame": null,
+      "runtime_s": 0.08898981200000122,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "centroid_errors_arcsec": [
+        0.05481963600742463,
+        0.1300510731291637,
+        0.08535056091090157,
+        0.03184308137166433
+      ]
+    },
+    {
+      "seed": 1102,
+      "motion_px_per_120s": [
+        -4.2,
+        2.4
+      ],
+      "brightness_sigma": 35,
+      "missing_frame": null,
+      "runtime_s": 0.085217458999999,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "centroid_errors_arcsec": [
+        0.044605556823198375,
+        1.262124761238912,
+        0.02976382075526385,
+        0.04655879104346788
+      ]
+    },
+    {
+      "seed": 1103,
+      "motion_px_per_120s": [
+        5,
+        -3
+      ],
+      "brightness_sigma": 50,
+      "missing_frame": null,
+      "runtime_s": 0.0845698509999977,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "centroid_errors_arcsec": [
+        0.014357019845880305,
+        0.00842031969660616,
+        0.02111136194988481,
+        0.04011550212433156
+      ]
+    },
+    {
+      "seed": 1104,
+      "motion_px_per_120s": [
+        -5.5,
+        -1.7
+      ],
+      "brightness_sigma": 45,
+      "missing_frame": null,
+      "runtime_s": 0.08410911899999718,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "centroid_errors_arcsec": [
+        0.00822678499793529,
+        0.026664914962313574,
+        0.02103952797647497,
+        0.027372258814195666
+      ]
+    },
+    {
+      "seed": 1105,
+      "motion_px_per_120s": [
+        2.3,
+        4
+      ],
+      "brightness_sigma": 32,
+      "missing_frame": null,
+      "runtime_s": 0.08337732599999725,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "centroid_errors_arcsec": [
+        0.1455706119797387,
+        0.039132728871626374,
+        0.05022174608658672,
+        0.03175951990225248
+      ]
+    },
+    {
+      "seed": 1106,
+      "motion_px_per_120s": [
+        6,
+        0.4
+      ],
+      "brightness_sigma": 26,
+      "missing_frame": null,
+      "runtime_s": 0.08313150299999705,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "centroid_errors_arcsec": [
+        0.05201641084670364,
+        0.18069608981048862,
+        0.06704719744609042,
+        0.07828673091590867
+      ]
+    },
+    {
+      "seed": 1107,
+      "motion_px_per_120s": [
+        -3.7,
+        3.8
+      ],
+      "brightness_sigma": 38,
+      "missing_frame": 1,
+      "runtime_s": 0.08274411000000015,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "centroid_errors_arcsec": [
+        0.01723014051952502,
+        0.06551576282589251,
+        0.03419774270681539
+      ]
+    },
+    {
+      "seed": 1108,
+      "motion_px_per_120s": [
+        3.4,
+        -5
+      ],
+      "brightness_sigma": 33,
+      "missing_frame": 2,
+      "runtime_s": 0.08451804499999582,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "centroid_errors_arcsec": [
+        0.1630895333841115,
+        0.04676080495154651,
+        0.07361906441079367
+      ]
+    },
+    {
+      "seed": 1109,
+      "motion_px_per_120s": null,
+      "brightness_sigma": 0,
+      "missing_frame": null,
+      "runtime_s": 0.08118694400000237,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "centroid_errors_arcsec": []
+    },
+    {
+      "seed": 1110,
+      "motion_px_per_120s": null,
+      "brightness_sigma": 0,
+      "missing_frame": null,
+      "runtime_s": 0.08121510699999845,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "centroid_errors_arcsec": []
+    },
+    {
+      "seed": 1111,
+      "motion_px_per_120s": null,
+      "brightness_sigma": 0,
+      "missing_frame": null,
+      "runtime_s": 0.08226778400000256,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "centroid_errors_arcsec": []
+    },
+    {
+      "seed": 1112,
+      "motion_px_per_120s": null,
+      "brightness_sigma": 0,
+      "missing_frame": null,
+      "runtime_s": 0.08240256399999879,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "centroid_errors_arcsec": []
+    }
+  ],
+  "archive_injection": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "centroid_errors_arcsec": [
+      0.004524909823149884,
+      0.0027068863273206362,
+      0.0022988653660742536,
+      0.00427886250774986
+    ],
+    "original_single_exposure_rejected": true,
+    "synthetic": true
+  },
+  "real_sequence_audit": {
+    "dataset": "IASC practice set 203 (public mirror)",
+    "mirror_commit": "9fa26e574d3ff47d6665b2a78c4aff1a995db9fa",
+    "frames": 4,
+    "compatible_frames": 0,
+    "width": 2423,
+    "height": 2434,
+    "blank_pixels": [
+      1949,
+      2344,
+      2294,
+      2197
+    ],
+    "blocker": "Image dimensions exceed supported limits",
+    "candidate_identity_validation": false,
+    "followup_issue": 24
+  },
+  "browser": {
+    "candidate_count": 1,
+    "detections": 4,
+    "overlay": true,
+    "export": true,
+    "mobile": true,
+    "errors": []
+  }
+}

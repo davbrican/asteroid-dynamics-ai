@@ -6,3 +6,4 @@ numpy==1.26.4
 astropy==6.1.7
 Pillow==11.1.0
 python-multipart==0.0.20
+scipy==1.13.1

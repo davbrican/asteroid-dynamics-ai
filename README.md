@@ -19,7 +19,9 @@ NASA NeoWs is the initial data source, not a discovery image archive. Use JPL Ho
 - [x] SPEC-008: Deliver the versioned orbital prediction API (local MVP; live HTTP smoke passed).
 - [x] SPEC-009: Interactive web app and 3D trajectory visualization (local MVP; browser validation passed).
 - [x] SPEC-010: FITS observation ingestion and calibration (local MVP; real archive and browser validated).
-- [ ] SPEC-011–014: Candidate detection, orbit determination, integrated workflows and uncertainty.
+- [x] SPEC-011: Moving-source candidate detector and review (bounded local MVP; synthetic and archive-background injection validated).
+- [ ] SPEC-011B: Real survey image masks and known-asteroid recovery (priority before orbit determination; issue #24).
+- [ ] SPEC-012–014: Orbit determination, integrated workflows and uncertainty.
 - Deferred research publication: original issue #8 remains open; no publication is required for the product.
 
 See the [product roadmap](docs/roadmap.md).
@@ -125,3 +127,7 @@ Start the same local API command above and open http://127.0.0.1:8000. Search th
 ## Observation workspace (SPEC-010)
 
 Install the updated requirements-api.txt and start the same local server. Open http://127.0.0.1:8000/observations. Upload compatible uncompressed FITS science frames with valid UTC exposure metadata and equatorial WCS; declare calibrated inputs or supply bias, bias-subtracted dark rate and normalized flat masters. Original and calibrated FITS, manifests and PNG previews are saved in the bounded local store. See [validation and CLI instructions](specs/010-image-ingestion/validation.md). Real public MAST/Hubble ingestion and Chromium upload/reopen tests passed. No moving-object detection yet; SPEC-011 will consume these observation sets.
+
+## Moving-source detection (SPEC-011)
+
+Install the updated requirements-api.txt, start the local server and open http://127.0.0.1:8000/observations. Open a compatible 3–12-exposure set, run the detector, inspect unverified moving-source tracklets and export JSON. Default processing uses robust source extraction, WCS-aware stationary rejection and bounded linear association. The fixed synthetic cohort recovered all 8 injected objects and returned no candidates in 4 null controls; real HST-background injection passed. The separate real Pan-STARRS1 input audit failed compatibility (dimensions and BLANK pixels), so real asteroid recovery is not established. See [validation](specs/011-moving-object-detection/validation.md) and [priority follow-up](https://github.com/davbrican/asteroid-dynamics-ai/issues/24). No discovery, orbital solution or risk claims.
