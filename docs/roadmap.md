@@ -8,7 +8,8 @@ The primary goal is a usable asteroid detection and trajectory prediction applic
 | 008 | Versioned known-asteroid prediction API | Complete (local MVP) |
 | 009 | Interactive web app, asteroid search and 3D orbital visualization | Complete (local MVP) |
 | 010 | Astronomical image ingestion and calibration | Complete (local MVP) |
-| 011 | Moving-object candidate detection and association | Planned |
+| 011 | Moving-object candidate detection and association | Complete (bounded local MVP; synthetic/injection validation) |
+| 011B | Real survey input masks and known-asteroid recovery | Priority next (issue #24; required before SPEC-012) |
 | 012 | Orbit determination from observations | Planned |
 | 013 | Integrated detection-to-prediction workflow | Planned |
 | 014 | Uncertainty propagation and experimental encounter notifications | Planned |

@@ -21,3 +21,6 @@ Real-time surveys, ML classification, extended streak detection, forced photomet
 
 ## Supplemental real-sequence compatibility audit (predeclared before running)
 After the synthetic cohort passed, run a separate compatibility audit on the four independent Pan-STARRS1 IASC practice-set 203 FITS files mirrored in sid6767-nemo/asteroid-hunter at commit 9fa26e574d3ff47d6665b2a78c4aff1a995db9fa. Verify Git blob SHA-1 and preserve downloaded-source provenance. Do not repair invalid pixels, missing WCS/time, or silently change the original detector settings; if incompatible, report the exact blocker and record follow-up work. If compatible, run the unchanged detector and retain candidates as unverified. No catalog match or real recall claim without independent epoch-by-epoch reference astrometry. This supplementary audit is not a new acceptance threshold and cannot alter the fixed synthetic cohort.
+
+## Acceptance status
+Bounded detector MVP implemented and validated against predeclared synthetic and real-background injection criteria; browser review passed. The supplemental real Pan-STARRS1 audit identified unsupported larger and masked inputs; no real known-object recovery claim. [Validation](validation.md), [observed metrics](observed.json), priority follow-up SPEC-011B issue #24 before SPEC-012.
