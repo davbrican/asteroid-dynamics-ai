@@ -6,6 +6,7 @@ on:
     paths:
       - "src/asteroid_dynamics/**"
       - "tests/survey_mask_validation.py"
+      - "tests/survey_diagnostic.py"
       - "tests/test_survey_masks.py"
       - "tests/detection_archive.py"
       - ".github/workflows/survey-mask-validation.yml"
@@ -24,6 +25,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -r requirements-api.txt
+      - run: python tests/survey_diagnostic.py
       - run: python tests/survey_mask_validation.py
       - uses: actions/upload-artifact@v4
         if: always()
@@ -49,6 +51,7 @@ jobs:
           path: data/frozen-hst
           github-token: ${{ github.token }}
           run-id: 49291423065
+      - run: python tests/survey_diagnostic.py
       - run: python tests/detection_archive.py
       - uses: actions/upload-artifact@v4
         if: always()
