@@ -18,3 +18,6 @@ Issue #undefined. Consume immutable SPEC-010 observation sets. Classical explain
 
 ## Non-goals
 Real-time surveys, ML classification, extended streak detection, forced photometry, catalog cross-identification, independent astrometric calibration, orbit determination, topocentric observer positions, uncertainty/risk, public deployment or publication.
+
+## Supplemental real-sequence compatibility audit (predeclared before running)
+After the synthetic cohort passed, run a separate compatibility audit on the four independent Pan-STARRS1 IASC practice-set 203 FITS files mirrored in sid6767-nemo/asteroid-hunter at commit 9fa26e574d3ff47d6665b2a78c4aff1a995db9fa. Verify Git blob SHA-1 and preserve downloaded-source provenance. Do not repair invalid pixels, missing WCS/time, or silently change the original detector settings; if incompatible, report the exact blocker and record follow-up work. If compatible, run the unchanged detector and retain candidates as unverified. No catalog match or real recall claim without independent epoch-by-epoch reference astrometry. This supplementary audit is not a new acceptance threshold and cannot alter the fixed synthetic cohort.

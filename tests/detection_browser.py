@@ -48,7 +48,7 @@ def main():
                 assert len(json.loads((output/"report.json").read_text())["candidates"])==1
                 page.screenshot(path=str(output/"desktop.png"),full_page=True)
                 page.set_viewport_size({"width":390,"height":844})
-                assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+                assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth"),page.evaluate("({viewport:innerWidth,scroll:document.documentElement.scrollWidth,overflow:[...document.querySelectorAll(\"body *\")].filter(e=>e.getBoundingClientRect().right>innerWidth+1).slice(0,20).map(e=>[e.tagName,e.id,e.className])})")
                 page.screenshot(path=str(output/"mobile.png"),full_page=True)
                 assert not errors,errors
                 print("DETECTION_BROWSER_OK",json.dumps({"candidates":1,"detections":4,"overlay":True,"export":True,"mobile":True,"errors":errors}))
