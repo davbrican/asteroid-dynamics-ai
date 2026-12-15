@@ -41,8 +41,8 @@ def main():
             y0=x0=411
             background=np.array(hdus[0].data[y0:y0+192,x0:x0+192],dtype=float)
             wcs=WCS(hdus[0].header).slice((slice(y0,y0+192),slice(x0,x0+192)))
-        med=float(np.median(background))
-        sigma=max(float(np.median(np.abs(background-med)))*1.4826,1e-8)
+        med=float(np.nanmedian(background))
+        sigma=max(float(np.nanmedian(np.abs(background-med)))*1.4826,1e-8)
         yy,xx=np.indices(background.shape,dtype=float)
         inputs,truth=[],[]
         start=datetime(2015,11,13,9,0,0)

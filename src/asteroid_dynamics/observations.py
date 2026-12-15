@@ -114,6 +114,8 @@ def read_image(raw, index=None, *, with_mask=False):
                 # Unsigned FITS integer storage uses BZERO. A physical zero
                 # corresponds to raw -BZERO; compare without float rounding.
                 dq=q.data!= -int(q.header.get("BZERO",0))
+                if "BLANK" in q.header:
+                    dq |= q.data==q.header["BLANK"]
             mask=blank|nonfinite|dq
             counts={"blank":int(blank.sum()),"nonfinite":int(nonfinite.sum()),
                     "dq_nonzero":int(dq.sum()),"invalid":int(mask.sum()),

@@ -88,7 +88,7 @@ class ObservationTests(unittest.TestCase):
             ([("bad.fits",science_bytes(valid_wcs=False))],"calibrated",{}),
             ([("bad.fits",science_bytes(epoch="2025-01-01"))],"calibrated",{}),
             ([("bad.fits",science_bytes(value=float("nan")))],"calibrated",{}),
-            ([("bad.fits",science_bytes(shape=(2,2049)))],"calibrated",{}),
+            ([("bad.fits",science_bytes(shape=(2,3073)))],"calibrated",{}),
             ([("a.fits",science_bytes()),("b.fits",science_bytes(value=101.))],"calibrated",{}),
             ([("a.fits",science_bytes()),("b.fits",science_bytes("2025-01-02T00:00:00",shape=(8,8)))],"calibrated",{}),
             ([("../evil.fits",science_bytes())],"calibrated",{}),
