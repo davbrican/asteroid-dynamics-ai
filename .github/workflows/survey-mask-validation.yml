@@ -7,6 +7,7 @@ on:
       - "src/asteroid_dynamics/**"
       - "tests/survey_mask_validation.py"
       - "tests/survey_diagnostic.py"
+      - "tests/survey_wcs_diagnostic.py"
       - "tests/test_survey_masks.py"
       - "tests/detection_archive.py"
       - ".github/workflows/survey-mask-validation.yml"
@@ -25,7 +26,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -r requirements-api.txt
-      - run: python tests/survey_diagnostic.py
+      - run: python tests/survey_wcs_diagnostic.py
       - run: python tests/survey_mask_validation.py
       - uses: actions/upload-artifact@v4
         if: always()

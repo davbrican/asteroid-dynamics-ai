@@ -17,3 +17,6 @@ Issue #25; parent #24 remains open for independent known-object recovery (011B.2
 
 ## Non-goals
 DQ-bit-specific instrument policies, masked master-frame calibration, plate solving, larger mosaics, catalog matching, orbit fitting, scientific publication.
+
+## Iteration checkpoint after first live run
+The first run (49526305089) demonstrated the masks and larger frame support in unit tests but uncovered two independent blockers: the full PS1 header is rejected by WCSLIB as singular, and applying the previously ignored HST DQ extension masks pixels inside all four historical injection apertures (4/7/4/5 masked pixels within 17x17 windows). Do not remove DQ masks or retune injection locations to make the earlier experiment pass. Preserve the earlier experiment as an explicit legacy regression using the exact frozen normalized background without DQ (historical input contract), and record the mask-aware replay separately as a missed injected object if it remains blocked. The PS1 WCS interpretation needs a bounded diagnostic and documented source-coordinate convention before compatibility can be accepted; do not infer missing coefficients or silently replace a failed solution. If necessary, separate WCS normalization into a further iteration. Parent #24 remains open.
