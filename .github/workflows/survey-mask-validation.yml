@@ -6,6 +6,8 @@ on:
     paths:
       - "src/asteroid_dynamics/**"
       - "tests/survey_mask_validation.py"
+      - "tests/observation_browser.py"
+      - "tests/compare_survey_regression.py"
       - "tests/survey_diagnostic.py"
       - "tests/survey_wcs_diagnostic.py"
       - "tests/test_survey_masks.py"
@@ -26,7 +28,6 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -r requirements-api.txt
-      - run: python tests/survey_wcs_diagnostic.py
       - run: python tests/survey_mask_validation.py
       - uses: actions/upload-artifact@v4
         if: always()
@@ -54,6 +55,7 @@ jobs:
           run-id: 49291423065
       - run: python tests/detection_archive.py --legacy-background
       - run: python tests/detection_archive.py
+      - run: python tests/compare_survey_regression.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
