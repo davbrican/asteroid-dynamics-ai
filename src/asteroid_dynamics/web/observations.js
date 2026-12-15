@@ -122,6 +122,7 @@ $("detect").onclick=async()=>{
     }));
     const summary=document.createElement("p");summary.textContent="Ambiguous seeds: "+report.diagnostics.ambiguous_seeds+" · Conflicts rejected: "+report.diagnostics.conflicting_hypotheses;
     $("detection-diagnostics").append(summary);
+    if(report.diagnostics.search_work){const work=document.createElement("p");work.textContent="Search: "+report.diagnostics.search_mode+" · Endpoint evaluations: "+report.diagnostics.search_work.endpoint_evaluations+" / "+report.diagnostics.work_limit;$("detection-diagnostics").append(work);}
     $("detect-status").textContent=report.candidates.length+" unverified candidate(s).";
     $("export-detection").disabled=false;
     if(report.candidates.length)showCandidate(report.candidates[0]);

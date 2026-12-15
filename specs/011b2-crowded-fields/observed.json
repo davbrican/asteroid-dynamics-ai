@@ -1,0 +1,178 @@
+{
+  "implementation_commit": "c19871b484d9f7c7ce89cd418bb6fdb6aaa3af32",
+  "workflow_runs": {
+    "offline": 49566772413,
+    "crowded": 49566772417,
+    "prediction_browser": 49566466253
+  },
+  "survey": {
+    "frames": 4,
+    "width": 2423,
+    "height": 2434,
+    "invalid_counts": [
+      1949,
+      2344,
+      2294,
+      2197
+    ],
+    "ingest_seconds": 2.906099538999996,
+    "mid_utc": [
+      "2013-03-06T09:56:37.439055",
+      "2013-03-06T10:17:39.765866",
+      "2013-03-06T10:38:43.133268",
+      "2013-03-06T10:59:46.990191"
+    ],
+    "source_checksums": [
+      "f3b9d6373a811b67c6615ba9183cce8629dfbdebbd1cf523305a33edf0a582f1",
+      "bc1fa72e844d2da3ee0596b95efa2f68bb26cf2ad041f9d99408cddbde28b8f3",
+      "0a759d5fe2331e749abc94523310adb65575ff23ad9e9b3720ac8ef8daddf5a4",
+      "c5c2ee045a1c778e29d8893b2984f083ef69272872b6cb583a5746e645798618"
+    ],
+    "storage_bytes": 261984608,
+    "identity_validated": false,
+    "outcome": "unverified_candidates",
+    "candidates": 6,
+    "source_counts": [
+      2463,
+      2694,
+      2845,
+      3165
+    ],
+    "diagnostics": {
+      "stationary_counts": [
+        2062,
+        2344,
+        2427,
+        2447
+      ],
+      "nonstationary_counts": [
+        401,
+        350,
+        418,
+        718
+      ],
+      "hypotheses": 17440,
+      "ambiguous_seeds": 7350,
+      "conflicting_hypotheses": 2421,
+      "search_mode": "anchor_pruned",
+      "search_work": {
+        "neighbor_visits": 384664,
+        "endpoint_evaluations": 26507,
+        "intermediate_queries": 355374
+      },
+      "work_limit": 2000000,
+      "endpoint_cartesian_pairs": 287918,
+      "hypothesis_limit": 100000
+    },
+    "detect_seconds": 18.060829041999966,
+    "peak_rss_mib": 502.76171875
+  },
+  "crowded_cases": [
+    {
+      "seed": 27001,
+      "source_counts": [
+        721,
+        721,
+        720,
+        721
+      ],
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "diagnostics": {
+        "stationary_counts": [
+          718,
+          718,
+          718,
+          718
+        ],
+        "nonstationary_counts": [
+          3,
+          3,
+          2,
+          3
+        ],
+        "hypotheses": 2,
+        "ambiguous_seeds": 0,
+        "conflicting_hypotheses": 0,
+        "search_mode": "direct",
+        "search_work": {
+          "neighbor_visits": 12,
+          "endpoint_evaluations": 9,
+          "intermediate_queries": 18
+        },
+        "work_limit": 2000000,
+        "endpoint_cartesian_pairs": 9,
+        "hypothesis_limit": 100000
+      }
+    },
+    {
+      "seed": 27002,
+      "source_counts": [
+        718,
+        720,
+        718,
+        720
+      ],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "diagnostics": {
+        "stationary_counts": [
+          717,
+          718,
+          717,
+          718
+        ],
+        "nonstationary_counts": [
+          1,
+          2,
+          1,
+          2
+        ],
+        "hypotheses": 0,
+        "ambiguous_seeds": 0,
+        "conflicting_hypotheses": 0,
+        "search_mode": "direct",
+        "search_work": {
+          "neighbor_visits": 2,
+          "endpoint_evaluations": 2,
+          "intermediate_queries": 4
+        },
+        "work_limit": 2000000,
+        "endpoint_cartesian_pairs": 2,
+        "hypothesis_limit": 100000
+      }
+    }
+  ],
+  "frozen_synthetic": {
+    "cohort": 12,
+    "positive_sequences": 8,
+    "null_sequences": 4,
+    "tp": 8,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1,
+    "recall": 1,
+    "null_fp": 0,
+    "centroid_rms_arcsec": 0.2410199935643056,
+    "max_centroid_error_arcsec": 1.262124761238912,
+    "median_runtime_s": 0.09164430899999942
+  },
+  "legacy_hst": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0
+  },
+  "mask_aware_hst": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1
+  },
+  "browser": {
+    "diagnostics": true,
+    "errors": []
+  },
+  "identity_validated": false,
+  "parent_issue": 24
+}

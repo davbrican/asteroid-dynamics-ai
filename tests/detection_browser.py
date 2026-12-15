@@ -35,6 +35,7 @@ def main():
                 page.locator("#detect").click()
                 expect(page.locator("#detect-status")).to_have_text("1 unverified candidate(s).",timeout=30000)
                 expect(page.locator("#candidate-table tr")).to_have_count(1)
+                expect(page.locator("#detection-diagnostics")).to_contain_text("Endpoint evaluations:")
                 expect(page.locator("#track-table tr")).to_have_count(4)
                 expect(page.locator("#candidate-overlay circle")).to_have_count(1)
                 page.wait_for_function("document.getElementById('frame-preview').naturalWidth > 0")
